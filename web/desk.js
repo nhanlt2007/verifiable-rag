@@ -27,6 +27,7 @@ function inspect(k,scroll=false) {
     const mark=document.createElement('mark');mark.textContent=value;
     quote.append(raw.slice(0,pos),mark,raw.slice(pos+value.length));
   }
+  for(const b of el('kpis').children)b.setAttribute('aria-pressed',String(+b.dataset.code===code));
   document.querySelectorAll('.flow').forEach(g=>g.setAttribute('aria-pressed',String(+g.dataset.code===code)));
   if(scroll && matchMedia('(max-width:960px)').matches)box.scrollIntoView({block:'nearest'});
 }
@@ -61,6 +62,7 @@ function chart(){
     g.onclick=()=>inspect(g.dataset.code,true);
     g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}};
   });
+  el('balance').classList.toggle('alert',Boolean(diff)||!f[24]);
   el('balance').textContent=(diff?'Lệch '+fmt(diff)+' ₫':'Cân bằng đến từng đồng')+' · Xem phép tính mã 30'+(f[24]?'':' (thiếu dòng 24)');
   const sum=el('sum'); sum.replaceChildren('Đối chiếu riêng ngoài 133 phép kiểm tra. ');
   if(!f[24])sum.append('Không có dòng 24 đủ điều kiện nên phép tính chỉ dùng các dòng hiện có. ');
@@ -81,6 +83,8 @@ function render(){
   for(const k of keys){
     const n=facts()[k].value, change=100*(n/data[co]['2023'][k].value-1);
     const b=button(el('kpis'),'',()=>inspect(k,true));
+    b.dataset.code=k;
+
     b.innerHTML='<span>'+labels[k]+'</span><b>'+bn(n)+'</b><em class="'+(change<0?'down':'')+'">'+(year==='2024'?(change<0?'↘ ':'↗ ')+fmt(+change.toFixed(1))+'% so với 2023':'Kỳ đối chiếu')+'</em>';
   }
   bridge(); chart(); inspect(facts()[code]?code:30);
@@ -110,7 +114,7 @@ function compare(){
 function audit(i){
   const v=errors[i], names=['Lợi nhuận sau thuế','Cổ đông công ty mẹ','Cổ đông không kiểm soát'];
   [...el('cases').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  el('equation').innerHTML=v.items.map((f,j)=>'<div class="row"><a href="'+link(f.line)+'" target="_blank" rel="noopener">'+f.line_code+' · '+names[j]+' ↗</a><b>'+fmt(f.value_vnd)+'</b></div>').join('')+'<div class="row">60 − 61 − 62<b>'+fmt(v.delta)+' ₫</b></div>';
+  el('equation').innerHTML='<div class="proof">'+v.company+' · '+v.period+' · Đơn vị đồng</div>'+v.items.map((f,j)=>'<div class="row"><a href="'+link(f.line)+'" target="_blank" rel="noopener">'+f.line_code+' · '+names[j]+' ↗</a><b>'+fmt(f.value_vnd)+'</b></div>').join('')+'<div class="row">60 − 61 − 62<b>'+fmt(v.delta)+' ₫</b></div>';
 }
 fetch('./ledger.json').then(r=>r.json()).then(d=>{
   data=d.data;errors=d.errors;

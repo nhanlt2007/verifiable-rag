@@ -71,3 +71,52 @@ details{padding:20px 0}summary{cursor:pointer;font-weight:500;font-size:15px}
 #steps span:last-child{text-align:right;font:14px var(--mono)}
 #caveat{font-size:13px;margin-top:20px}
 @media(max-width:620px){#steps button{grid-template-columns:96px 1fr 65px;gap:4px;font-size:12px}#steps span:last-child{font-size:12px}}
+:root{--amber:#ffc16d;--card:#211f1c;--dim:#c5bfb3;--rule:#403d37}
+html{scroll-padding-top:18px}
+header div{padding:10px 0}
+header a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.title{margin-top:29px}
+#kpis{margin:23px 0;border:1px solid var(--rule);border-radius:10px;background:#1f1e1c;overflow:hidden}
+#kpis button,#kpis button+button{padding:16px 22px;position:relative}
+#kpis button[aria-pressed=true]{background:linear-gradient(110deg,#342c21,#24211c);box-shadow:inset 0 -3px var(--amber)}
+#kpis button[aria-pressed=true] b{color:#ffcc84}
+#kpis button::after{content:"↗";position:absolute;right:15px;top:14px;font-size:15px;color:#aa9c87}
+#kpis button:hover{background:#2e2922}
+#kpis button:focus-visible{outline-offset:-4px}
+button,select,summary,.pair button,#steps button,.switch button,aside a{min-height:44px}
+button,a{transition:background-color .16s,color .16s}
+.switch button:active{background:#ead2ac;color:#221e18}
+#inspector{background:linear-gradient(140deg,#302b23,#25231f);gap:11px}
+#inspector a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #514941;padding-top:9px}
+.chart{padding:21px 28px 18px}
+#inspector .key{font-weight:600;letter-spacing:.08em}
+#inspector h3{font-size:16px;font-weight:500;color:#e1d7c2}
+#inspector b{font-size:clamp(21px,2.1vw,31px)}
+#balance.alert{color:#ffc26e}
+#math{padding:14px 0 4px}
+#bars{margin-top:0}
+.series,.audit-summary{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
+.series span{display:flex;align-items:center;gap:8px;font-size:14px}
+.series span:before{content:"";width:15px;height:8px;background:#998b78}
+.series span+span:before{background:var(--amber)}
+.pair button:hover,#steps button:hover{background:#302b23}
+.audit-summary{margin:20px 0 25px;padding:20px;background:var(--card);border-radius:9px;color:var(--dim)}
+.audit-summary b{font-size:26px;color:var(--ink);padding-right:6px}
+.audit-summary div:nth-child(2) b,.proof{color:var(--amber)}
+.audit-summary meter{flex:1;min-width:140px;height:16px}
+.audit-summary meter::-webkit-meter-bar{background:#fc9869}
+.audit-summary meter::-webkit-meter-optimum-value{background:#b7ce9a}
+.proof{font:13px var(--mono);padding-bottom:12px}
+.row a{padding:8px 0;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:720px){
+ header nav a:first-child{display:none}
+ #kpis button,#kpis button+button{padding:13px}
+ #kpis button:after{display:none}
+ .chart{padding:18px 13px}
+ .audit-summary{padding:14px;gap:14px;font-size:13px}
+ .audit-summary meter{flex-basis:100%}
+ .switch button{min-width:44px}
+ .row{align-items:center}#cases button{min-height:44px}
+}
+@media(max-width:410px){#kpis button,#kpis button+button{padding:12px 8px}#kpis em{font-size:10px}#kpis span{font-size:12px}nav{gap:9px}.brand{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
