@@ -22,7 +22,7 @@ def pytest_configure() -> None:
     except Exception:  # noqa: BLE001
         return
 
-    if CollectionPersistence.CHECK_SAME_THREAD is None:
+    if getattr(CollectionPersistence, "CHECK_SAME_THREAD", False) is None:
         with contextlib.closing(sqlite3.connect(":memory:")) as tmp_conn:
             row = tmp_conn.execute(
                 "select * from pragma_compile_options where compile_options like 'THREADSAFE=%'"
