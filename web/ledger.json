@@ -1,0 +1,585 @@
+{
+ "data": {
+  "DMN": {
+   "2024": {
+    "10": {
+     "value": 804254065280,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Doanh thu thuần | 10 | 6.1 | 804.254.065.280 | 718.844.770.881 |"
+    },
+    "11": {
+     "value": 728825178710,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Giá vốn hàng bán | 11 | 6.2 | 728.825.178.710 | 685.652.516.092 |"
+    },
+    "20": {
+     "value": 75428886570,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Lợi nhuận gộp | 20 | | 75.428.886.570 | 33.192.254.789 |"
+    },
+    "21": {
+     "value": 4290422666,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Doanh thu hoạt động tài chính | 21 | 6.3 | 4.290.422.666 | 2.350.841.499 |"
+    },
+    "22": {
+     "value": 28098427431,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Chi phí tài chính | 22 | 6.4 | 28.098.427.431 | 17.779.564.192 |"
+    },
+    "24": {
+     "value": 1664560437,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Lãi/ lỗ trong công ty liên doanh, liên kết | 24 | | 1.664.560.437 | (659.837.563) |"
+    },
+    "25": {
+     "value": 16962261550,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Chi phí bán hàng | 25 | 6.5 | 16.962.261.550 | 623.628.840 |"
+    },
+    "26": {
+     "value": 32041811609,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Chi phí quản lý doanh nghiệp | 26 | 6.6 | 32.041.811.609 | 3.759.335.553 |"
+    },
+    "30": {
+     "value": 4281369083,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Lợi nhuận từ hoạt động kinh doanh | 30 | | 4.281.369.083 | 12.720.730.140 |"
+    },
+    "50": {
+     "value": 4042589355,
+     "page": 14,
+     "line": 1081,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0044",
+     "source": "| Tổng lợi nhuận kế toán trước thuế | 50 | | 4.042.589.355 | 12.235.916.386 |"
+    }
+   },
+   "2023": {
+    "10": {
+     "value": 718844770881,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Doanh thu thuần | 10 | 6.1 | 804.254.065.280 | 718.844.770.881 |"
+    },
+    "11": {
+     "value": 685652516092,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Giá vốn hàng bán | 11 | 6.2 | 728.825.178.710 | 685.652.516.092 |"
+    },
+    "20": {
+     "value": 33192254789,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Lợi nhuận gộp | 20 | | 75.428.886.570 | 33.192.254.789 |"
+    },
+    "21": {
+     "value": 2350841499,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Doanh thu hoạt động tài chính | 21 | 6.3 | 4.290.422.666 | 2.350.841.499 |"
+    },
+    "22": {
+     "value": 17779564192,
+     "page": 14,
+     "line": 1059,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+     "source": "| Chi phí tài chính | 22 | 6.4 | 28.098.427.431 | 17.779.564.192 |"
+    },
+    "24": {
+     "value": -659837563,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Lãi/ lỗ trong công ty liên doanh, liên kết | 24 | | 1.664.560.437 | (659.837.563) |"
+    },
+    "25": {
+     "value": 623628840,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Chi phí bán hàng | 25 | 6.5 | 16.962.261.550 | 623.628.840 |"
+    },
+    "26": {
+     "value": 3759335553,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Chi phí quản lý doanh nghiệp | 26 | 6.6 | 32.041.811.609 | 3.759.335.553 |"
+    },
+    "30": {
+     "value": 12720730140,
+     "page": 14,
+     "line": 1070,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0043",
+     "source": "| Lợi nhuận từ hoạt động kinh doanh | 30 | | 4.281.369.083 | 12.720.730.140 |"
+    },
+    "50": {
+     "value": 12235916386,
+     "page": 14,
+     "line": 1081,
+     "file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+     "chunk": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0044",
+     "source": "| Tổng lợi nhuận kế toán trước thuế | 50 | | 4.042.589.355 | 12.235.916.386 |"
+    }
+   }
+  },
+  "ITC": {
+   "2024": {
+    "10": {
+     "value": 575626468075,
+     "page": 5,
+     "line": 1400,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0021",
+     "source": "| 3. Doanh thu thuần về bán hàng và cung cấp dịch vụ (10 = 01 - 02) | 10 | | 168.133.114.441 | 128.435.611.804 | 575.626.468.075 | 529.016.363.232 |"
+    },
+    "11": {
+     "value": 382244920385,
+     "page": 5,
+     "line": 1400,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0021",
+     "source": "| 4. Giá vốn hàng bán | 11 | VII.3 | 106.832.931.673 | 58.512.526.562 | 382.244.920.385 | 303.979.121.090 |"
+    },
+    "20": {
+     "value": 193381547690,
+     "page": 5,
+     "line": 1411,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0022",
+     "source": "| 5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ (20 = 10 - 11) | 20 | | 61.300.182.768 | 69.923.085.242 | 193.381.547.690 | 225.037.242.142 |"
+    },
+    "21": {
+     "value": 1147352490,
+     "page": 5,
+     "line": 1411,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0022",
+     "source": "| 6. Doanh thu hoạt động tài chính | 21 | VII.4 | 58.040.741 | (102.705.276) | 1.147.352.490 | 2.577.988.197 |"
+    },
+    "22": {
+     "value": 76925402961,
+     "page": 5,
+     "line": 1422,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0023",
+     "source": "| 7. Chi phí tài chính | 22 | VII.5 | 19.024.898.033 | 19.851.732.507 | 76.925.402.961 | 83.903.468.433 |"
+    },
+    "25": {
+     "value": 8940598914,
+     "page": 5,
+     "line": 1433,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0024",
+     "source": "| 9. Chi phí bán hàng | 25 | | 4.143.977.664 | 1.787.747.111 | 8.940.598.914 | 6.681.066.118 |"
+    },
+    "26": {
+     "value": 58079516156,
+     "page": 5,
+     "line": 1444,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0025",
+     "source": "| 10. Chi phí quản lý doanh nghiệp | 26 | | 15.065.802.795 | 9.533.177.887 | 58.079.516.156 | 57.988.863.111 |"
+    },
+    "30": {
+     "value": 50583382149,
+     "page": 5,
+     "line": 1444,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0025",
+     "source": "| 11. Lợi nhuận thuần từ hoạt động kinh doanh (30 = 20 + (21 - 22) +24- (25+ 26) | 30 | | 23.123.545.017 | 38.297.008.423 | 50.583.382.149 | 78.079.488.279 |"
+    },
+    "50": {
+     "value": 62724822320,
+     "page": 6,
+     "line": 1477,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0028",
+     "source": "| 15. Tông lợi nhuận kế toán trước thuế (50 = 30 + 40 + 45) | 50 | | 21.357.213.347 | 84.859.231.770 | 62.724.822.320 | 124.772.918.635 |"
+    }
+   },
+   "2023": {
+    "10": {
+     "value": 529016363232,
+     "page": 5,
+     "line": 1400,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0021",
+     "source": "| 3. Doanh thu thuần về bán hàng và cung cấp dịch vụ (10 = 01 - 02) | 10 | | 168.133.114.441 | 128.435.611.804 | 575.626.468.075 | 529.016.363.232 |"
+    },
+    "11": {
+     "value": 303979121090,
+     "page": 5,
+     "line": 1400,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0021",
+     "source": "| 4. Giá vốn hàng bán | 11 | VII.3 | 106.832.931.673 | 58.512.526.562 | 382.244.920.385 | 303.979.121.090 |"
+    },
+    "20": {
+     "value": 225037242142,
+     "page": 5,
+     "line": 1411,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0022",
+     "source": "| 5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ (20 = 10 - 11) | 20 | | 61.300.182.768 | 69.923.085.242 | 193.381.547.690 | 225.037.242.142 |"
+    },
+    "21": {
+     "value": 2577988197,
+     "page": 5,
+     "line": 1411,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0022",
+     "source": "| 6. Doanh thu hoạt động tài chính | 21 | VII.4 | 58.040.741 | (102.705.276) | 1.147.352.490 | 2.577.988.197 |"
+    },
+    "22": {
+     "value": 83903468433,
+     "page": 5,
+     "line": 1422,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0023",
+     "source": "| 7. Chi phí tài chính | 22 | VII.5 | 19.024.898.033 | 19.851.732.507 | 76.925.402.961 | 83.903.468.433 |"
+    },
+    "24": {
+     "value": -962344398,
+     "page": 5,
+     "line": 1433,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0024",
+     "source": "| 8. Phần lãi (lỗ) từ công ty liên kết, liên doanh | 24 | | - | (350.714.038) | - | (962.344.398) |"
+    },
+    "25": {
+     "value": 6681066118,
+     "page": 5,
+     "line": 1433,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0024",
+     "source": "| 9. Chi phí bán hàng | 25 | | 4.143.977.664 | 1.787.747.111 | 8.940.598.914 | 6.681.066.118 |"
+    },
+    "26": {
+     "value": 57988863111,
+     "page": 5,
+     "line": 1444,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0025",
+     "source": "| 10. Chi phí quản lý doanh nghiệp | 26 | | 15.065.802.795 | 9.533.177.887 | 58.079.516.156 | 57.988.863.111 |"
+    },
+    "30": {
+     "value": 78079488279,
+     "page": 5,
+     "line": 1444,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0025",
+     "source": "| 11. Lợi nhuận thuần từ hoạt động kinh doanh (30 = 20 + (21 - 22) +24- (25+ 26) | 30 | | 23.123.545.017 | 38.297.008.423 | 50.583.382.149 | 78.079.488.279 |"
+    },
+    "50": {
+     "value": 124772918635,
+     "page": 6,
+     "line": 1477,
+     "file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+     "chunk": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0028",
+     "source": "| 15. Tông lợi nhuận kế toán trước thuế (50 = 30 + 40 + 45) | 50 | | 21.357.213.347 | 84.859.231.770 | 62.724.822.320 | 124.772.918.635 |"
+    }
+   }
+  },
+  "SVC": {
+   "2024": {
+    "10": {
+     "value": 16229226976963,
+     "page": 8,
+     "line": 3325,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0025",
+     "source": "| 3. Doanh thu thuần về bán hàng và cung cấp dịch vụ | 10 | | 6.776.355.450.335 | 5.030.598.484.400 | 16.229.226.976.963 | 14.276.750.342.388 |"
+    },
+    "11": {
+     "value": 15050105891598,
+     "page": 8,
+     "line": 3325,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0025",
+     "source": "| 4. Giá vốn hàng bán | 11 | VI.3 | 6.322.903.951.089 | 4.676.330.697.321 | 15.050.105.891.598 | 13.254.559.108.513 |"
+    },
+    "20": {
+     "value": 1179121085365,
+     "page": 8,
+     "line": 3336,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0026",
+     "source": "| 5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ (20 = 10 -11) | 20 | | 453.451.499.246 | 354.267.787.079 | 1.179.121.085.365 | 1.022.191.233.875 |"
+    },
+    "21": {
+     "value": 119877676338,
+     "page": 8,
+     "line": 3336,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0026",
+     "source": "| 6. Doanh thu hoạt động tài chính | 21 | VI.4 | 20.299.655.280 | 9.400.141.366 | 119.877.676.338 | 21.420.570.715 |"
+    },
+    "22": {
+     "value": 148568137493,
+     "page": 8,
+     "line": 3347,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0027",
+     "source": "| 7. Chi phí tài chính | 22 | VI.5 | 60.362.414.384 | 49.262.437.702 | 148.568.137.493 | 146.665.342.106 |"
+    },
+    "24": {
+     "value": 33085693086,
+     "page": 8,
+     "line": 3358,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0028",
+     "source": "| 8. Lợi nhuận/(lỗ) trong công ty liên kết, liên doanh | 24 | | 10.270.210.589 | (17.723.911.977) | 33.085.693.086 | (8.403.352.936) |"
+    },
+    "25": {
+     "value": 646045135119,
+     "page": 8,
+     "line": 3358,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0028",
+     "source": "| 9. Chi phí bán hàng | 25 | VI.6 | 240.365.783.738 | 180.889.501.407 | 646.045.135.119 | 518.851.747.974 |"
+    },
+    "26": {
+     "value": 424051522816,
+     "page": 8,
+     "line": 3369,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0029",
+     "source": "| 10. Chi phí quản lý doanh nghiệp | 26 | VI.7 | 154.512.343.006 | 115.027.255.586 | 424.051.522.816 | 352.006.434.464 |"
+    },
+    "30": {
+     "value": 113419659361,
+     "page": 8,
+     "line": 3369,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0029",
+     "source": "| 11. Lợi nhuận thuần từ hoạt động kinh doanh (30 = 20 + (21 - 22) - (25 + 26)) | 30 | | 28.780.823.987 | 764.821.773 | 113.419.659.361 | 17.684.927.109 |"
+    },
+    "50": {
+     "value": 137737811605,
+     "page": 9,
+     "line": 3402,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0032",
+     "source": "| 15. Tổng lợi nhuận kế toán trước thuế (50 = 30 + 40 + 45) | 50 | | 38.288.118.128 | 7.009.198.839 | 137.737.811.605 | 35.615.684.293 |"
+    }
+   },
+   "2023": {
+    "10": {
+     "value": 14276750342388,
+     "page": 8,
+     "line": 3325,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0025",
+     "source": "| 3. Doanh thu thuần về bán hàng và cung cấp dịch vụ | 10 | | 6.776.355.450.335 | 5.030.598.484.400 | 16.229.226.976.963 | 14.276.750.342.388 |"
+    },
+    "11": {
+     "value": 13254559108513,
+     "page": 8,
+     "line": 3325,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0025",
+     "source": "| 4. Giá vốn hàng bán | 11 | VI.3 | 6.322.903.951.089 | 4.676.330.697.321 | 15.050.105.891.598 | 13.254.559.108.513 |"
+    },
+    "20": {
+     "value": 1022191233875,
+     "page": 8,
+     "line": 3336,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0026",
+     "source": "| 5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ (20 = 10 -11) | 20 | | 453.451.499.246 | 354.267.787.079 | 1.179.121.085.365 | 1.022.191.233.875 |"
+    },
+    "21": {
+     "value": 21420570715,
+     "page": 8,
+     "line": 3336,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0026",
+     "source": "| 6. Doanh thu hoạt động tài chính | 21 | VI.4 | 20.299.655.280 | 9.400.141.366 | 119.877.676.338 | 21.420.570.715 |"
+    },
+    "22": {
+     "value": 146665342106,
+     "page": 8,
+     "line": 3347,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0027",
+     "source": "| 7. Chi phí tài chính | 22 | VI.5 | 60.362.414.384 | 49.262.437.702 | 148.568.137.493 | 146.665.342.106 |"
+    },
+    "24": {
+     "value": -8403352936,
+     "page": 8,
+     "line": 3358,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0028",
+     "source": "| 8. Lợi nhuận/(lỗ) trong công ty liên kết, liên doanh | 24 | | 10.270.210.589 | (17.723.911.977) | 33.085.693.086 | (8.403.352.936) |"
+    },
+    "25": {
+     "value": 518851747974,
+     "page": 8,
+     "line": 3358,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0028",
+     "source": "| 9. Chi phí bán hàng | 25 | VI.6 | 240.365.783.738 | 180.889.501.407 | 646.045.135.119 | 518.851.747.974 |"
+    },
+    "26": {
+     "value": 352006434464,
+     "page": 8,
+     "line": 3369,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0029",
+     "source": "| 10. Chi phí quản lý doanh nghiệp | 26 | VI.7 | 154.512.343.006 | 115.027.255.586 | 424.051.522.816 | 352.006.434.464 |"
+    },
+    "30": {
+     "value": 17684927109,
+     "page": 8,
+     "line": 3369,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0029",
+     "source": "| 11. Lợi nhuận thuần từ hoạt động kinh doanh (30 = 20 + (21 - 22) - (25 + 26)) | 30 | | 28.780.823.987 | 764.821.773 | 113.419.659.361 | 17.684.927.109 |"
+    },
+    "50": {
+     "value": 35615684293,
+     "page": 9,
+     "line": 3402,
+     "file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+     "chunk": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0032",
+     "source": "| 15. Tổng lợi nhuận kế toán trước thuế (50 = 30 + 40 + 45) | 50 | | 38.288.118.128 | 7.009.198.839 | 137.737.811.605 | 35.615.684.293 |"
+    }
+   }
+  }
+ },
+ "errors": [
+  {
+   "company": "ITC",
+   "period": "2024-12-31",
+   "role": "cumulative_current",
+   "delta": 1,
+   "items": [
+    {
+     "line_code": "60",
+     "value_vnd": 34287291182,
+     "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0029",
+     "page": 6,
+     "line": 1488
+    },
+    {
+     "line_code": "61",
+     "value_vnd": 35805487293,
+     "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0030",
+     "page": 6,
+     "line": 1499
+    },
+    {
+     "line_code": "62",
+     "value_vnd": -1518196112,
+     "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0031",
+     "page": 6,
+     "line": 1510
+    }
+   ]
+  },
+  {
+   "company": "SVC",
+   "period": "2023-09-30",
+   "role": "quarter_prior",
+   "delta": 91,
+   "items": [
+    {
+     "line_code": "60",
+     "value_vnd": 8612078214,
+     "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0033",
+     "page": 9,
+     "line": 3413
+    },
+    {
+     "line_code": "61",
+     "value_vnd": 2843928174,
+     "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0034",
+     "page": 9,
+     "line": 3424
+    },
+    {
+     "line_code": "62",
+     "value_vnd": 5768149949,
+     "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0034",
+     "page": 9,
+     "line": 3424
+    }
+   ]
+  },
+  {
+   "company": "SVC",
+   "period": "2024-09-30",
+   "role": "quarter_current",
+   "delta": -1,
+   "items": [
+    {
+     "line_code": "60",
+     "value_vnd": 25433298130,
+     "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0033",
+     "page": 9,
+     "line": 3413
+    },
+    {
+     "line_code": "61",
+     "value_vnd": 6183548746,
+     "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0034",
+     "page": 9,
+     "line": 3424
+    },
+    {
+     "line_code": "62",
+     "value_vnd": 19249749385,
+     "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0034",
+     "page": 9,
+     "line": 3424
+    }
+   ]
+  }
+ ],
+ "checks": 133,
+ "passed": 130
+}

@@ -4,6 +4,14 @@
 
 [![CI](https://github.com/nhanlt2007/verifiable-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/nhanlt2007/verifiable-rag/actions/workflows/ci.yml)　[10 câu mẫu](demo/examples.json) · [Kiểm tra bảng](docs/table-audit.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Bảo mật](SECURITY.md)
 
+[**Mở Đối Chiếu ↗**](https://nhanlt2007.github.io/verifiable-rag/) · [Biến động lợi nhuận](https://nhanlt2007.github.io/verifiable-rag/#bridge) · [Ba ngoại lệ](https://nhanlt2007.github.io/verifiable-rag/#audit)
+
+[![Đối Chiếu — phân bổ lợi nhuận DMN và dòng gốc](docs/preview.jpg)](https://nhanlt2007.github.io/verifiable-rag/)
+
+**Vì sao doanh thu DMN tăng trong khi lãi hoạt động giảm?** Trong biểu đồ thác nước, lần theo chi phí quản lý và bán hàng từ 2023 sang 2024. Bấm vào dải màu để mở trang, mã và dòng số liệu. Tải CSV để kiểm tra bằng số nguyên VND.
+
+Biểu đồ dùng 59 giá trị B02 của DMN, ITC và SVC. SVC chỉ có 9 tháng mỗi kỳ. ITC thiếu mã 24 đủ điều kiện năm 2024 nên phần chưa giải thích được hiển thị riêng. Phép đối chiếu mã 30 phát hiện lệch 1 đồng ở SVC năm 2023, độc lập với bộ kiểm tra bên dưới. Đây là dữ liệu lịch sử đã lọc. Demo tĩnh chỉ tải dữ liệu từ cùng trang.
+
 | Dữ liệu kiểm tra | Kết quả |
 |:---|---:|
 | Báo cáo trong bộ gốc | 8 |
@@ -39,6 +47,19 @@ LLM_PROVIDER=facts RAG_ENV=production python -m uvicorn src.api.app:app --host 1
 Mở [giao diện trên máy](http://127.0.0.1:8000/). Sau yêu cầu đầu tiên, nhập khóa cục bộ vào ô X-API-Key. Nếu dùng giao diện, hãy lưu khóa riêng khi tạo, trước khi chạy máy chủ. Trên Mac có thể chuyển khóa sang clipboard bằng `printf %s "$RAG_API_KEY" | pbcopy` trong cùng terminal. Không đưa khóa lên GitHub. Dùng Ctrl+C để dừng. Lệnh cài dữ liệu giữ nguyên cơ sở dữ liệu đã tồn tại.
 
 Chế độ `facts` đọc bảng qua SQLite và từ chối câu ngoài phạm vi. Nó bỏ qua mô hình nhúng, Qdrant, reranker và dịch vụ sinh văn bản. [Bản kiểm tra](tests/test_offline_release.py) gọi API với và không có khóa.
+
+### Tái tạo demo và chạy bằng Docker
+
+Chạy `python -m demo.publish` rồi `python -m http.server 8080 --bind 127.0.0.1 --directory web` để mở phiên bản tĩnh. [Kiểm thử đối chiếu](tests/test_desk.py) dựng lại SQLite, kiểm tra từng giá trị trong trích đoạn và tính lại ba sai lệch.
+
+Để dùng API với biến môi trường RAG_API_KEY vừa tạo, chạy từ thư mục gốc.
+
+```bash
+docker build -f Dockerfile.facts -t verifiable-facts .
+docker run --rm -e RAG_API_KEY -p 127.0.0.1:8000:8000 --read-only --tmpfs /tmp verifiable-facts
+```
+
+Bản này chạy với người dùng không có đặc quyền. CI gọi /health và kiểm tra kết quả truy vấn có xác thực trước khi phát hành riêng thư mục web lên Pages.
 
 ## Hai đường xử lý
 

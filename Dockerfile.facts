@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+WORKDIR /srv
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 LLM_PROVIDER=facts RAG_ENV=production RAG_API_LOG_PATH=/tmp/api_calls.jsonl
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+COPY src/ src/
+COPY config/ config/
+COPY demo/ demo/
+COPY data/facts_repair/ data/facts_repair/
+RUN python -m demo.rebuild --install && chmod 444 data/facts.db
+USER 10001:10001
+HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+CMD ["python","-m","uvicorn","src.api.app:app","--host","0.0.0.0","--port","8000","--no-proxy-headers","--no-access-log"]

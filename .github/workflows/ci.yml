@@ -57,3 +57,38 @@ jobs:
           GEMINI_API_KEY: ""
           OPENAI_API_KEY: ""
         run: python -m pytest -q
+
+      - name: Check the chart and the offline container
+        run: |
+          node --check web/desk.js
+          python -m demo.publish
+          git diff --exit-code -- web/ledger.json
+          docker build -f Dockerfile.facts -t facts .
+          export RAG_API_KEY="$(openssl rand -hex 32)"
+          docker run -d --name offline -e RAG_API_KEY --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 facts
+          trap 'docker rm -f offline' EXIT
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health || (docker logs offline; exit 1)
+          curl -fsS -H "X-API-Key: $RAG_API_KEY" -H 'Content-Type: application/json' \
+            -d '{"question":"Tài sản ngắn hạn của Domenal (DMN) tại ngày 31/12/2024 là bao nhiêu?"}' \
+            http://127.0.0.1:8000/query | grep -F '318.266.412.492'
+
+  pages:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: web
+      - id: release
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

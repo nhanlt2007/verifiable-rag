@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Đối Chiếu · Verifiable RAG</title>
+<link rel="stylesheet" href="./desk.css"><script src="./desk.js" defer></script>
+</head><body>
+<header><div class="wrap"><a class="brand" href="./"><i></i> Đối Chiếu</a><nav><a href="#compare">So sánh</a><a href="#audit">Sai lệch</a><a href="https://github.com/nhanlt2007/verifiable-rag">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<section class="title"><div><small>Verifiable RAG &nbsp; / &nbsp; Báo cáo hợp nhất</small><h1>Lợi nhuận đến từ đâu<span>?</span></h1></div><div class="controls"><div class="switch" id="companies" aria-label="Doanh nghiệp"></div><div class="switch" id="years" aria-label="Năm báo cáo"></div></div></section>
+<div id="byline" aria-live="polite">Đang tải các bảng số liệu…</div>
+<div id="kpis"></div>
+<section class="panel">
+<div class="chart"><div class="heading"><h2>Kết quả hoạt động</h2><small>Tỷ đồng</small></div>
+<div id="stream"></div><div id="legend">Chọn dải màu hoặc tên chỉ tiêu để xem dòng nguồn.</div>
+</div>
+<aside id="inspector" aria-live="polite"></aside>
+</section>
+<details id="math"><summary id="balance"></summary><div id="sum"></div></details>
+<section id="bridge">
+<small>Phân tích biến động &nbsp; / &nbsp; 2023 → 2024</small>
+<h2 id="change"></h2>
+<p id="explain"></p><div id="steps"></div>
+<p id="caveat"></p></section>
+<section id="compare"><small>01 &nbsp; / &nbsp; Đối chiếu hai kỳ</small><div class="heading"><h2>Ba doanh nghiệp</h2><select id="metric" aria-label="Chỉ tiêu so sánh"></select></div>
+<p>DMN và ITC báo cáo cả năm. SVC chỉ gồm 9 tháng đầu năm. Mỗi thanh dùng chung thang đo, đơn vị tỷ đồng.</p>
+<div id="bars"></div><button id="csv">Tải bảng so sánh CSV ↓</button>
+</section>
+<section id="audit"><small>02 &nbsp; / &nbsp; Kiểm tra đẳng thức</small><h2>Khi các dòng lệch nhau</h2>
+<p>Trong bộ 8 báo cáo, 130/133 phép kiểm tra khớp. Ba trường hợp còn lại đều liên quan đến phân bổ lợi nhuận sau thuế. Chọn một trường hợp để kiểm tra theo đơn vị đồng.</p>
+<div id="cases"></div><div id="equation"></div>
+</section>
+<details><summary>Dữ liệu và phạm vi sử dụng</summary>
+<p>Ảnh chụp dữ liệu lịch sử B02 từ ba báo cáo VAS, được tạo bằng SQLite từ các bảng đã lọc. Các liên kết mở đúng đoạn trích công khai. Không có dữ liệu trực tiếp từ sàn giao dịch, cuộc gọi LLM hay khuyến nghị đầu tư.</p>
+<a href="https://github.com/nhanlt2007/verifiable-rag/blob/main/docs/table-audit.md">Cách kiểm tra nguồn ↗</a></details>
+<noscript>Bật JavaScript để xem biểu đồ.</noscript>
+</main>
+<footer class="wrap"><a href="https://github.com/nhanlt2007">Lâm Thành Nhân ↗</a><a href="https://nhanlt2007.github.io/minh-chung-rag/">Minh Chứng Lab ↗</a></footer>
+</body></html>
