@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "label": "kết quả tính sẵn",
+  "generated_at_utc": "2026-12-18T05:34:39.203293+00:00",
+  "generator": "src.factstore.router.FactStoreRouter (0 LLM, SQLite data/facts.db)",
+  "note": "Toàn bộ ví dụ bên dưới là kết quả tính sẵn bằng đường Kho dữ kiện xác định và quy tắc từ chối ngoài BCTC (không gọi LLM). Ở chế độ chạy thật, các câu cần đường RAG mà chưa có API key sẽ hiển thị trạng thái \"LLM chưa bật\".",
+  "examples": [
+    {
+      "example_id": "EX01",
+      "label": "kết quả tính sẵn",
+      "category": "Tra cứu số gốc (exact)",
+      "question": "Tổng cộng tài sản của Domenal (DMN) tại ngày 31/12/2024 là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Tổng cộng tài sản của Công ty Cổ phần Domenal (DMN) tại ngày 31/12/2024 là **578.048.648.348 VND** [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | p.11 | mã 270 | DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031].",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "exact_lookup",
+        "ambiguity_disclosed": false,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 7383,
+            "company": "Công ty Cổ phần Domenal (DMN)",
+            "standard": "VAS",
+            "statement": "B01",
+            "line_code": "270",
+            "label_raw": "TÔNG CỘNG TÀI SẢN",
+            "label_norm": "tong_cong_tai_san",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 578048648348,
+            "unit_raw": "VND",
+            "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+            "page": 11,
+            "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031",
+            "raw_line": "| TÔNG CỘNG TÀI SẢN                            |  270 |               | 578.048.648.348  | 622.276.892.611  |"
+          }
+        ],
+        "calculations": []
+      },
+      "citations": [
+        {
+          "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+          "page": 11,
+          "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031",
+          "line_code": "270",
+          "statement": "B01",
+          "period_end": "2024-12-31"
+        }
+      ],
+      "precomputed_latency_ms": 106.97,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX02",
+      "label": "kết quả tính sẵn",
+      "category": "Tra cứu số gốc (exact)",
+      "question": "Hàng tồn kho của Domenal (DMN) tại ngày 31/12/2024 là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Hàng tồn kho của Công ty Cổ phần Domenal (DMN) tại ngày 31/12/2024 là **105.218.022.584 VND** [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | p.10 | mã 140 | DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0023].",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "exact_lookup",
+        "ambiguity_disclosed": false,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 7343,
+            "company": "Công ty Cổ phần Domenal (DMN)",
+            "standard": "VAS",
+            "statement": "B01",
+            "line_code": "140",
+            "label_raw": "Hàng tôn kho",
+            "label_norm": "hang_ton_kho",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 105218022584,
+            "unit_raw": "VND",
+            "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+            "page": 10,
+            "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0023",
+            "raw_line": "| Hàng tôn kho                                     |     140 | 5.5           | 105.218.022.584  | 18.591.312.721   |"
+          }
+        ],
+        "calculations": []
+      },
+      "citations": [
+        {
+          "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+          "page": 10,
+          "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0023",
+          "line_code": "140",
+          "statement": "B01",
+          "period_end": "2024-12-31"
+        }
+      ],
+      "precomputed_latency_ms": 5.63,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX03",
+      "label": "kết quả tính sẵn",
+      "category": "Tra cứu số gốc (exact)",
+      "question": "Tổng nợ phải trả của INTRESCO (ITC) tại ngày 31/12/2024 là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Nợ phải trả của Công ty Cổ phần Đầu tư - Kinh doanh Nhà (INTRESCO - ITC) tại ngày 31/12/2024 là **1.725.813.249.515 VND** [ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf | p.3 | mã 300 | ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0012].",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "exact_lookup",
+        "ambiguity_disclosed": false,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 7593,
+            "company": "Công ty Cổ phần Đầu tư - Kinh doanh Nhà (INTRESCO - ITC)",
+            "standard": "VAS",
+            "statement": "B01",
+            "line_code": "300",
+            "label_raw": "A - NỢ PHẢI TRẢ (300=310+330)",
+            "label_norm": "no_phai_tra",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 1725813249515,
+            "unit_raw": "VND",
+            "source_file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+            "page": 3,
+            "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0012",
+            "raw_line": "| A -                             | NỢ PHẢI TRẢ (300=310+330)                | 300         |                   | 1.725.813.249.515 | 1.845.209.869.715 |"
+          }
+        ],
+        "calculations": []
+      },
+      "citations": [
+        {
+          "source_file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+          "page": 3,
+          "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0012",
+          "line_code": "300",
+          "statement": "B01",
+          "period_end": "2024-12-31"
+        }
+      ],
+      "precomputed_latency_ms": 5.48,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX04",
+      "label": "kết quả tính sẵn",
+      "category": "Tra cứu quý (exact)",
+      "question": "Doanh thu thuần bán hàng và cung cấp dịch vụ của SAVICO (SVC) quý 3 năm 2024 là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Doanh thu thuần về bán hàng và cung cấp dịch vụ của Công ty Cổ phần Dịch vụ Tổng hợp Sài Gòn (SAVICO - SVC) quý 3 năm 2024 là **6.776.355.450.335 VND** [SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf | p.8 | mã 10 | SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0025].",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "exact_lookup",
+        "ambiguity_disclosed": false,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 8204,
+            "company": "Công ty Cổ phần Dịch vụ Tổng hợp Sài Gòn (SAVICO - SVC)",
+            "standard": "VAS",
+            "statement": "B02",
+            "line_code": "10",
+            "label_raw": "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ",
+            "label_norm": "doanh_thu_thuan",
+            "period_type": "quarter",
+            "period_end": "2024-09-30",
+            "column_role": "quarter_current",
+            "value_vnd": 6776355450335,
+            "unit_raw": "VND",
+            "source_file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+            "page": 8,
+            "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0025",
+            "raw_line": "| 3. Doanh thu thuần về bán hàng và cung cấp dịch vụ                            |      10 |               | 6.776.355.450.335  | 5.030.598.484.400 | 16.229.226.976.963                              | 14.276.750.342.388                              |"
+          }
+        ],
+        "calculations": []
+      },
+      "citations": [
+        {
+          "source_file": "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+          "page": 8,
+          "chunk_id": "SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0025",
+          "line_code": "10",
+          "statement": "B02",
+          "period_end": "2024-09-30"
+        }
+      ],
+      "precomputed_latency_ms": 5.57,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX05",
+      "label": "kết quả tính sẵn",
+      "category": "So sánh 2 kỳ (derived)",
+      "question": "So sánh tổng cộng tài sản của Domenal (DMN) cuối năm 2024 so với đầu năm 2024?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Tổng cộng tài sản của Công ty Cổ phần Domenal (DMN) tại ngày 31/12/2024 đạt **578.048.648.348 VND** [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | p.11 | mã 270 | DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031], so với tại ngày 01/01/2024 là **622.276.892.611 VND** [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | p.11 | mã 270 | DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031]: giảm theo công thức `578.048.648.348 - 622.276.892.611 = -44.228.244.263 VND (-7,11%)`.",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "period_diff",
+        "ambiguity_disclosed": false,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 7383,
+            "company": "Công ty Cổ phần Domenal (DMN)",
+            "standard": "VAS",
+            "statement": "B01",
+            "line_code": "270",
+            "label_raw": "TÔNG CỘNG TÀI SẢN",
+            "label_norm": "tong_cong_tai_san",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 578048648348,
+            "unit_raw": "VND",
+            "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+            "page": 11,
+            "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031",
+            "raw_line": "| TÔNG CỘNG TÀI SẢN                            |  270 |               | 578.048.648.348  | 622.276.892.611  |"
+          },
+          {
+            "fact_id": 7384,
+            "company": "Công ty Cổ phần Domenal (DMN)",
+            "standard": "VAS",
+            "statement": "B01",
+            "line_code": "270",
+            "label_raw": "TÔNG CỘNG TÀI SẢN",
+            "label_norm": "tong_cong_tai_san",
+            "period_type": "annual",
+            "period_end": "2024-01-01",
+            "column_role": "prior",
+            "value_vnd": 622276892611,
+            "unit_raw": "VND",
+            "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+            "page": 11,
+            "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031",
+            "raw_line": "| TÔNG CỘNG TÀI SẢN                            |  270 |               | 578.048.648.348  | 622.276.892.611  |"
+          }
+        ],
+        "calculations": [
+          {
+            "operation": "pct_change",
+            "formula": "578.048.648.348 - 622.276.892.611 = -44.228.244.263 VND (-7,11%)",
+            "unit_raw": "VND",
+            "operands_native": [
+              "578.048.648.348",
+              "622.276.892.611"
+            ],
+            "result_native": "-44.228.244.263",
+            "result_vnd": -44228244263,
+            "pct_change_str": "-7,11%"
+          }
+        ]
+      },
+      "citations": [
+        {
+          "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+          "page": 11,
+          "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031",
+          "line_code": "270",
+          "statement": "B01",
+          "period_end": "2024-12-31"
+        },
+        {
+          "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+          "page": 11,
+          "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0031",
+          "line_code": "270",
+          "statement": "B01",
+          "period_end": "2024-01-01"
+        }
+      ],
+      "precomputed_latency_ms": 5.36,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX06",
+      "label": "kết quả tính sẵn",
+      "category": "So sánh 2 kỳ (derived)",
+      "question": "So sánh doanh thu thuần của Domenal (DMN) năm 2024 so với năm 2023?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Doanh thu thuần về bán hàng và cung cấp dịch vụ của Công ty Cổ phần Domenal (DMN) năm 2024 đạt **804.254.065.280 VND** [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | p.14 | mã 10 | DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042], so với năm 2023 là **718.844.770.881 VND** [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | p.14 | mã 10 | DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042]: tăng theo công thức `804.254.065.280 - 718.844.770.881 = 85.409.294.399 VND (+11,88%)`.",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "period_diff",
+        "ambiguity_disclosed": false,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 7429,
+            "company": "Công ty Cổ phần Domenal (DMN)",
+            "standard": "VAS",
+            "statement": "B02",
+            "line_code": "10",
+            "label_raw": "Doanh thu thuần",
+            "label_norm": "doanh_thu_thuan",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 804254065280,
+            "unit_raw": "VND",
+            "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+            "page": 14,
+            "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+            "raw_line": "| Doanh thu thuần                                |             10 |    6.1 | 804.254.065.280 | 718.844.770.881 |"
+          },
+          {
+            "fact_id": 7430,
+            "company": "Công ty Cổ phần Domenal (DMN)",
+            "standard": "VAS",
+            "statement": "B02",
+            "line_code": "10",
+            "label_raw": "Doanh thu thuần",
+            "label_norm": "doanh_thu_thuan",
+            "period_type": "annual",
+            "period_end": "2023-12-31",
+            "column_role": "prior",
+            "value_vnd": 718844770881,
+            "unit_raw": "VND",
+            "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+            "page": 14,
+            "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+            "raw_line": "| Doanh thu thuần                                |             10 |    6.1 | 804.254.065.280 | 718.844.770.881 |"
+          }
+        ],
+        "calculations": [
+          {
+            "operation": "pct_change",
+            "formula": "804.254.065.280 - 718.844.770.881 = 85.409.294.399 VND (+11,88%)",
+            "unit_raw": "VND",
+            "operands_native": [
+              "804.254.065.280",
+              "718.844.770.881"
+            ],
+            "result_native": "85.409.294.399",
+            "result_vnd": 85409294399,
+            "pct_change_str": "+11,88%"
+          }
+        ]
+      },
+      "citations": [
+        {
+          "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+          "page": 14,
+          "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+          "line_code": "10",
+          "statement": "B02",
+          "period_end": "2024-12-31"
+        },
+        {
+          "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+          "page": 14,
+          "chunk_id": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_chunk_0042",
+          "line_code": "10",
+          "statement": "B02",
+          "period_end": "2023-12-31"
+        }
+      ],
+      "precomputed_latency_ms": 5.4,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX07",
+      "label": "kết quả tính sẵn",
+      "category": "Chỉ tiêu mơ hồ (công bố đủ)",
+      "question": "Vốn chủ sở hữu của INTRESCO (ITC) tại ngày 31/12/2024 là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Vốn chủ sở hữu của Công ty Cổ phần Đầu tư - Kinh doanh Nhà (INTRESCO - ITC) tại ngày 31/12/2024 là **2.324.465.885.783 VND** [ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf | p.3 | mã 400 | ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0016]. Lưu ý phân tách cấu phần: Lợi ích cổ đông không kiểm soát (mã 500): 154.889.073.147 VND [ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf | p.4 | mã 500 | ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0019].",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "ambiguous_with_disclosure",
+        "ambiguity_disclosed": true,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 7629,
+            "company": "Công ty Cổ phần Đầu tư - Kinh doanh Nhà (INTRESCO - ITC)",
+            "standard": "VAS",
+            "statement": "B01",
+            "line_code": "400",
+            "label_raw": "B - VỐN CHỦ SỞ HỮU (400=410+430)",
+            "label_norm": "von_chu_so_huu_tong",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 2324465885783,
+            "unit_raw": "VND",
+            "source_file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+            "page": 3,
+            "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0016",
+            "raw_line": "| B -                             | VỐN CHỦ SỞ HỮU (400=410+430)             | 400         |                   | 2.324.465.885.783 | 2.304.974.165.047 |"
+          },
+          {
+            "fact_id": 7651,
+            "company": "Công ty Cổ phần Đầu tư - Kinh doanh Nhà (INTRESCO - ITC)",
+            "standard": "VAS",
+            "statement": "B01",
+            "line_code": "500",
+            "label_raw": "7. Lợi ích cổ đông không kiểm soát",
+            "label_norm": "loi_ich_co_dong_khong_kiem_soat",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 154889073147,
+            "unit_raw": "VND",
+            "source_file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+            "page": 4,
+            "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0019",
+            "raw_line": "| 7. Lợi ích cổ đông không kiểm soát             | 500         |                   | 154.889.073.147     | 166.407.269.259     |"
+          }
+        ],
+        "calculations": []
+      },
+      "citations": [
+        {
+          "source_file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+          "page": 3,
+          "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0016",
+          "line_code": "400",
+          "statement": "B01",
+          "period_end": "2024-12-31"
+        },
+        {
+          "source_file": "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+          "page": 4,
+          "chunk_id": "ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0019",
+          "line_code": "500",
+          "statement": "B01",
+          "period_end": "2024-12-31"
+        }
+      ],
+      "precomputed_latency_ms": 5.36,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX08",
+      "label": "kết quả tính sẵn",
+      "category": "Chuẩn mực IFRS (triệu VND)",
+      "question": "Tổng tài sản của Vinamilk năm 2024 theo chuẩn IFRS là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "answer",
+      "has_sufficient_context": true,
+      "guardrail_reason": null,
+      "answer": "Tổng cộng tài sản của Công ty Cổ phần Sữa Việt Nam (Vinamilk) tại ngày 31/12/2024 [Chuẩn mực IFRS] là **56.993.245 triệu VND** [bctc-ifrs.pdf | p.1 | mã IFRS_BS_270 | bctc-ifrs_chunk_0004].",
+      "fact_provenance": {
+        "mode": "fact_store",
+        "route_reason": "exact_lookup",
+        "ambiguity_disclosed": false,
+        "provenance_verified": true,
+        "facts": [
+          {
+            "fact_id": 8377,
+            "company": "Công ty Cổ phần Sữa Việt Nam (Vinamilk)",
+            "standard": "IFRS",
+            "statement": "IFRS_BS",
+            "line_code": "IFRS_BS_270",
+            "label_raw": "Tổng tài sản",
+            "label_norm": "tong_cong_tai_san",
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "column_role": "current",
+            "value_vnd": 56993245000000,
+            "unit_raw": "Triệu VND",
+            "source_file": "bctc-ifrs.pdf",
+            "page": 1,
+            "chunk_id": "bctc-ifrs_chunk_0004",
+            "raw_line": "| Tổng tài sản                                              | 56.993.245               | 54.232.491               |"
+          }
+        ],
+        "calculations": []
+      },
+      "citations": [
+        {
+          "source_file": "bctc-ifrs.pdf",
+          "page": 1,
+          "chunk_id": "bctc-ifrs_chunk_0004",
+          "line_code": "IFRS_BS_270",
+          "statement": "IFRS_BS",
+          "period_end": "2024-12-31"
+        }
+      ],
+      "precomputed_latency_ms": 5.26,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX09",
+      "label": "kết quả tính sẵn",
+      "category": "Từ chối ngoài BCTC (0 FA)",
+      "question": "Giá cổ phiếu và hệ số P/E hiện tại của Vinamilk là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "refuse",
+      "has_sufficient_context": false,
+      "guardrail_reason": "non_bctc_metric",
+      "answer": "Không đủ dữ liệu trong các báo cáo tài chính hiện có: Giá cổ phiếu giao dịch trên thị trường chứng khoán không được công bố trong báo cáo tài chính. Hệ thống từ chối suy đoán hoặc cung cấp số liệu ngoài báo cáo tài chính.",
+      "fact_provenance": {
+        "mode": "fact_store_refusal",
+        "route_reason": "non_bctc_metric:stock_price",
+        "non_bctc_key": "stock_price",
+        "non_bctc_reason": "Giá cổ phiếu giao dịch trên thị trường chứng khoán không được công bố trong báo cáo tài chính.",
+        "facts": [],
+        "calculations": [],
+        "provenance_verified": true
+      },
+      "citations": [],
+      "precomputed_latency_ms": 0.21,
+      "llm_used": false
+    },
+    {
+      "example_id": "EX10",
+      "label": "kết quả tính sẵn",
+      "category": "Từ chối dự phóng (0 FA)",
+      "question": "Dự phóng doanh thu năm 2025 của SAVICO (SVC) là bao nhiêu?",
+      "answer_mode": "fact_store",
+      "action": "refuse",
+      "has_sufficient_context": false,
+      "guardrail_reason": "non_bctc_metric",
+      "answer": "Không đủ dữ liệu trong các báo cáo tài chính hiện có: Kế hoạch, mục tiêu kinh doanh và số liệu dự phóng tương lai không thuộc số liệu thực hiện trên báo cáo tài chính. Hệ thống từ chối suy đoán hoặc cung cấp số liệu ngoài báo cáo tài chính.",
+      "fact_provenance": {
+        "mode": "fact_store_refusal",
+        "route_reason": "non_bctc_metric:forecast_or_plan",
+        "non_bctc_key": "forecast_or_plan",
+        "non_bctc_reason": "Kế hoạch, mục tiêu kinh doanh và số liệu dự phóng tương lai không thuộc số liệu thực hiện trên báo cáo tài chính.",
+        "facts": [],
+        "calculations": [],
+        "provenance_verified": true
+      },
+      "citations": [],
+      "precomputed_latency_ms": 0.14,
+      "llm_used": false
+    }
+  ]
+}

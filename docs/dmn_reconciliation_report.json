@@ -1,0 +1,784 @@
+{
+  "passed": true,
+  "checked_at_utc": "2026-12-16T16:00:53.212198+00:00",
+  "corpus_signature": "f74bf3eb6f0804e2dc3b8f990291e09e228a8b4890af0e175bd338992c1a2379",
+  "manifest_files": 8,
+  "manifest_chunks": 1357,
+  "chunks_json_count": 1357,
+  "qdrant_count": 1357,
+  "checks": {
+    "store_parity_ok": true,
+    "metadata_hygiene_ok": true,
+    "source_pdf_integrity_ok": true,
+    "reference_reconciliation_ok": true,
+    "accounting_identities_ok": true
+  },
+  "errors": [],
+  "warnings": [],
+  "store_parity_details": {
+    "only_in_chunks": [],
+    "only_in_qdrant": [],
+    "only_in_manifest": [],
+    "missing_from_manifest": [],
+    "field_mismatch_count": 0,
+    "field_mismatch_samples": []
+  },
+  "metadata_by_file": {
+    "BCTC-hop-nhat-2024-1747907886.pdf": {
+      "chunk_count": 226,
+      "company": "Công ty TNHH FPT IS",
+      "standard": "VAS",
+      "unit": "VND",
+      "report_period_type": "annual",
+      "report_year": 2024,
+      "report_quarter": null,
+      "doc_tags": [
+        "fpt"
+      ]
+    },
+    "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf": {
+      "chunk_count": 209,
+      "company": "Công ty Cổ phần Domenal (DMN)",
+      "standard": "VAS",
+      "unit": "VND",
+      "report_period_type": "annual",
+      "report_year": 2024,
+      "report_quarter": null,
+      "doc_tags": [
+        "dmn"
+      ]
+    },
+    "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf": {
+      "chunk_count": 137,
+      "company": "Công ty Cổ phần Đầu tư - Kinh doanh Nhà (INTRESCO - ITC)",
+      "standard": "VAS",
+      "unit": "VND",
+      "report_period_type": "quarter",
+      "report_year": 2024,
+      "report_quarter": 4,
+      "doc_tags": [
+        "itc"
+      ]
+    },
+    "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf": {
+      "chunk_count": 258,
+      "company": "Công ty Cổ phần Đầu tư Thế Giới Di Động (MWG)",
+      "standard": "VAS",
+      "unit": "VND",
+      "report_period_type": "quarter",
+      "report_year": 2024,
+      "report_quarter": 1,
+      "doc_tags": [
+        "mwg"
+      ]
+    },
+    "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf": {
+      "chunk_count": 264,
+      "company": "Công ty Cổ phần Đầu tư Thế Giới Di Động (MWG)",
+      "standard": "VAS",
+      "unit": "VND",
+      "report_period_type": "quarter",
+      "report_year": 2024,
+      "report_quarter": 2,
+      "doc_tags": [
+        "mwg"
+      ]
+    },
+    "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf": {
+      "chunk_count": 228,
+      "company": "Công ty Cổ phần Dịch vụ Tổng hợp Sài Gòn (SAVICO - SVC)",
+      "standard": "VAS",
+      "unit": "VND",
+      "report_period_type": "quarter",
+      "report_year": 2024,
+      "report_quarter": 3,
+      "doc_tags": [
+        "svc"
+      ]
+    },
+    "bctc-ifrs.pdf": {
+      "chunk_count": 21,
+      "company": "Công ty Cổ phần Sữa Việt Nam (Vinamilk)",
+      "standard": "IFRS",
+      "unit": "Triệu VND",
+      "report_period_type": "annual",
+      "report_year": 2024,
+      "report_quarter": null,
+      "doc_tags": [
+        "ifrs",
+        "vinamilk"
+      ]
+    },
+    "vinamilk_bctc-vas.pdf": {
+      "chunk_count": 14,
+      "company": "Công ty Cổ phần Sữa Việt Nam (Vinamilk)",
+      "standard": "VAS",
+      "unit": "Không nêu rõ",
+      "report_period_type": "annual",
+      "report_year": 2024,
+      "report_quarter": null,
+      "doc_tags": [
+        "vinamilk"
+      ]
+    }
+  },
+  "source_pdf_details": {
+    "BCTC-hop-nhat-2024-1747907886.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 48,
+      "manifest_pages": 48,
+      "pages_match": true
+    },
+    "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 41,
+      "manifest_pages": 41,
+      "pages_match": true
+    },
+    "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 28,
+      "manifest_pages": 28,
+      "pages_match": true
+    },
+    "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 39,
+      "manifest_pages": 39,
+      "pages_match": true
+    },
+    "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 41,
+      "manifest_pages": 41,
+      "pages_match": true
+    },
+    "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 36,
+      "manifest_pages": 36,
+      "pages_match": true
+    },
+    "bctc-ifrs.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 3,
+      "manifest_pages": 3,
+      "pages_match": true
+    },
+    "vinamilk_bctc-vas.pdf": {
+      "exists": true,
+      "sha256_match": true,
+      "pdf_pages": 2,
+      "manifest_pages": 2,
+      "pages_match": true
+    }
+  },
+  "reference_checks": [
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "100",
+      "label": "Tài sản ngắn hạn",
+      "pdf_current": 318266412492,
+      "pdf_prior": 367532969509,
+      "chunks_current": 318266412492,
+      "chunks_prior": 367532969509,
+      "qdrant_current": 318266412492,
+      "qdrant_prior": 367532969509,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "110",
+      "label": "Tiền và các khoản tương đương tiền",
+      "pdf_current": 551264095,
+      "pdf_prior": 2687845853,
+      "chunks_current": 551264095,
+      "chunks_prior": 2687845853,
+      "qdrant_current": 551264095,
+      "qdrant_prior": 2687845853,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "130",
+      "label": "Các khoản phải thu ngắn hạn",
+      "pdf_current": 204264227824,
+      "pdf_prior": 329768159582,
+      "chunks_current": 204264227824,
+      "chunks_prior": 329768159582,
+      "qdrant_current": 204264227824,
+      "qdrant_prior": 329768159582,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "131",
+      "label": "Phải thu ngắn hạn của khách hàng",
+      "pdf_current": 144953901493,
+      "pdf_prior": 249933567031,
+      "chunks_current": 144953901493,
+      "chunks_prior": 249933567031,
+      "qdrant_current": 144953901493,
+      "qdrant_prior": 249933567031,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "132",
+      "label": "Trả trước cho người bán ngắn hạn",
+      "pdf_current": 57702869331,
+      "pdf_prior": 78324005551,
+      "chunks_current": 57702869331,
+      "chunks_prior": 78324005551,
+      "qdrant_current": 57702869331,
+      "qdrant_prior": 78324005551,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "140",
+      "label": "Hàng tồn kho",
+      "pdf_current": 105218022584,
+      "pdf_prior": 18591312721,
+      "chunks_current": 105218022584,
+      "chunks_prior": 18591312721,
+      "qdrant_current": 105218022584,
+      "qdrant_prior": 18591312721,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "150",
+      "label": "Tài sản ngắn hạn khác",
+      "pdf_current": 8232897989,
+      "pdf_prior": 16485651353,
+      "chunks_current": 8232897989,
+      "chunks_prior": 16485651353,
+      "qdrant_current": 8232897989,
+      "qdrant_prior": 16485651353,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 11,
+      "code": "200",
+      "label": "Tài sản dài hạn",
+      "pdf_current": 259782235856,
+      "pdf_prior": 254743923102,
+      "chunks_current": 259782235856,
+      "chunks_prior": 254743923102,
+      "qdrant_current": 259782235856,
+      "qdrant_prior": 254743923102,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 11,
+      "code": "220",
+      "label": "Tài sản cố định",
+      "pdf_current": 160845766893,
+      "pdf_prior": 111750533730,
+      "chunks_current": 160845766893,
+      "chunks_prior": 111750533730,
+      "qdrant_current": 160845766893,
+      "qdrant_prior": 111750533730,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 11,
+      "code": "270",
+      "label": "Tổng cộng tài sản",
+      "pdf_current": 578048648348,
+      "pdf_prior": 622276892611,
+      "chunks_current": 578048648348,
+      "chunks_prior": 622276892611,
+      "qdrant_current": 578048648348,
+      "qdrant_prior": 622276892611,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "300",
+      "label": "Nợ phải trả",
+      "pdf_current": 422864626488,
+      "pdf_prior": 470883723511,
+      "chunks_current": 422864626488,
+      "chunks_prior": 470883723511,
+      "qdrant_current": 422864626488,
+      "qdrant_prior": 470883723511,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "310",
+      "label": "Nợ ngắn hạn",
+      "pdf_current": 252771458240,
+      "pdf_prior": 298590555263,
+      "chunks_current": 252771458240,
+      "chunks_prior": 298590555263,
+      "qdrant_current": 252771458240,
+      "qdrant_prior": 298590555263,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "314",
+      "label": "Phải trả người lao động",
+      "pdf_current": 3544303410,
+      "pdf_prior": 1093294651,
+      "chunks_current": 3544303410,
+      "chunks_prior": 1093294651,
+      "qdrant_current": 3544303410,
+      "qdrant_prior": 1093294651,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "320",
+      "label": "Vay và nợ thuê tài chính ngắn hạn",
+      "pdf_current": 203915330761,
+      "pdf_prior": 179998894552,
+      "chunks_current": 203915330761,
+      "chunks_prior": 179998894552,
+      "qdrant_current": 203915330761,
+      "qdrant_prior": 179998894552,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "330",
+      "label": "Nợ dài hạn",
+      "pdf_current": 170093168248,
+      "pdf_prior": 172293168248,
+      "chunks_current": 170093168248,
+      "chunks_prior": 172293168248,
+      "qdrant_current": 170093168248,
+      "qdrant_prior": 172293168248,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "338",
+      "label": "Vay và nợ thuê tài chính dài hạn",
+      "pdf_current": 163593168248,
+      "pdf_prior": 165793168248,
+      "chunks_current": 163593168248,
+      "chunks_prior": 165793168248,
+      "qdrant_current": 163593168248,
+      "qdrant_prior": 165793168248,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "400",
+      "label": "Vốn chủ sở hữu",
+      "pdf_current": 155184021860,
+      "pdf_prior": 151393169100,
+      "chunks_current": 155184021860,
+      "chunks_prior": 151393169100,
+      "qdrant_current": 155184021860,
+      "qdrant_prior": 151393169100,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "411",
+      "label": "Vốn đầu tư của chủ sở hữu",
+      "pdf_current": 125000000000,
+      "pdf_prior": 125000000000,
+      "chunks_current": 125000000000,
+      "chunks_prior": 125000000000,
+      "qdrant_current": 125000000000,
+      "qdrant_prior": 125000000000,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "421",
+      "label": "Lợi nhuận sau thuế chưa phân phối",
+      "pdf_current": 24209873289,
+      "pdf_prior": 20419020529,
+      "chunks_current": 24209873289,
+      "chunks_prior": 20419020529,
+      "qdrant_current": 24209873289,
+      "qdrant_prior": 20419020529,
+      "ok": true
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "440",
+      "label": "Tổng cộng nguồn vốn",
+      "pdf_current": 578048648348,
+      "pdf_prior": 622276892611,
+      "chunks_current": 578048648348,
+      "chunks_prior": 622276892611,
+      "qdrant_current": 578048648348,
+      "qdrant_prior": 622276892611,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "01",
+      "label": "Doanh thu bán hàng và cung cấp dịch vụ",
+      "pdf_current": 804254065280,
+      "pdf_prior": 718844770881,
+      "chunks_current": 804254065280,
+      "chunks_prior": 718844770881,
+      "qdrant_current": 804254065280,
+      "qdrant_prior": 718844770881,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "10",
+      "label": "Doanh thu thuần",
+      "pdf_current": 804254065280,
+      "pdf_prior": 718844770881,
+      "chunks_current": 804254065280,
+      "chunks_prior": 718844770881,
+      "qdrant_current": 804254065280,
+      "qdrant_prior": 718844770881,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "11",
+      "label": "Giá vốn hàng bán",
+      "pdf_current": 728825178710,
+      "pdf_prior": 685652516092,
+      "chunks_current": 728825178710,
+      "chunks_prior": 685652516092,
+      "qdrant_current": 728825178710,
+      "qdrant_prior": 685652516092,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "20",
+      "label": "Lợi nhuận gộp",
+      "pdf_current": 75428886570,
+      "pdf_prior": 33192254789,
+      "chunks_current": 75428886570,
+      "chunks_prior": 33192254789,
+      "qdrant_current": 75428886570,
+      "qdrant_prior": 33192254789,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "21",
+      "label": "Doanh thu hoạt động tài chính",
+      "pdf_current": 4290422666,
+      "pdf_prior": 2350841499,
+      "chunks_current": 4290422666,
+      "chunks_prior": 2350841499,
+      "qdrant_current": 4290422666,
+      "qdrant_prior": 2350841499,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "22",
+      "label": "Chi phí tài chính",
+      "pdf_current": 28098427431,
+      "pdf_prior": 17779564192,
+      "chunks_current": 28098427431,
+      "chunks_prior": 17779564192,
+      "qdrant_current": 28098427431,
+      "qdrant_prior": 17779564192,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "25",
+      "label": "Chi phí bán hàng",
+      "pdf_current": 16962261550,
+      "pdf_prior": 623628840,
+      "chunks_current": 16962261550,
+      "chunks_prior": 623628840,
+      "qdrant_current": 16962261550,
+      "qdrant_prior": 623628840,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "26",
+      "label": "Chi phí quản lý doanh nghiệp",
+      "pdf_current": 32041811609,
+      "pdf_prior": 3759335553,
+      "chunks_current": 32041811609,
+      "chunks_prior": 3759335553,
+      "qdrant_current": 32041811609,
+      "qdrant_prior": 3759335553,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "30",
+      "label": "Lợi nhuận từ hoạt động kinh doanh",
+      "pdf_current": 4281369083,
+      "pdf_prior": 12720730140,
+      "chunks_current": 4281369083,
+      "chunks_prior": 12720730140,
+      "qdrant_current": 4281369083,
+      "qdrant_prior": 12720730140,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "40",
+      "label": "Lợi nhuận khác",
+      "pdf_current": -238779728,
+      "pdf_prior": -484813754,
+      "chunks_current": -238779728,
+      "chunks_prior": -484813754,
+      "qdrant_current": -238779728,
+      "qdrant_prior": -484813754,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "50",
+      "label": "Tổng lợi nhuận kế toán trước thuế",
+      "pdf_current": 4042589355,
+      "pdf_prior": 12235916386,
+      "chunks_current": 4042589355,
+      "chunks_prior": 12235916386,
+      "qdrant_current": 4042589355,
+      "qdrant_prior": 12235916386,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "51",
+      "label": "Chi phí thuế thu nhập doanh nghiệp hiện hành",
+      "pdf_current": 251736595,
+      "pdf_prior": 5067493574,
+      "chunks_current": 251736595,
+      "chunks_prior": 5067493574,
+      "qdrant_current": 251736595,
+      "qdrant_prior": 5067493574,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "60",
+      "label": "Lợi nhuận sau thuế thu nhập doanh nghiệp",
+      "pdf_current": 3790852760,
+      "pdf_prior": 7168422812,
+      "chunks_current": 3790852760,
+      "chunks_prior": 7168422812,
+      "qdrant_current": 3790852760,
+      "qdrant_prior": 7168422812,
+      "ok": true
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "70",
+      "label": "Lãi cơ bản trên cổ phiếu",
+      "pdf_current": 303,
+      "pdf_prior": 573,
+      "chunks_current": 303,
+      "chunks_prior": 573,
+      "qdrant_current": 303,
+      "qdrant_prior": 573,
+      "ok": true
+    }
+  ],
+  "accounting_identities": [
+    {
+      "identity": "B01_total_assets",
+      "expression": "100 + 200 == 270",
+      "column": "current",
+      "lhs_values": [
+        318266412492,
+        259782235856
+      ],
+      "computed": 578048648348,
+      "rhs_value": 578048648348,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B01_total_assets",
+      "expression": "100 + 200 == 270",
+      "column": "prior",
+      "lhs_values": [
+        367532969509,
+        254743923102
+      ],
+      "computed": 622276892611,
+      "rhs_value": 622276892611,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B01_total_liabilities",
+      "expression": "310 + 330 == 300",
+      "column": "current",
+      "lhs_values": [
+        252771458240,
+        170093168248
+      ],
+      "computed": 422864626488,
+      "rhs_value": 422864626488,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B01_total_liabilities",
+      "expression": "310 + 330 == 300",
+      "column": "prior",
+      "lhs_values": [
+        298590555263,
+        172293168248
+      ],
+      "computed": 470883723511,
+      "rhs_value": 470883723511,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B01_total_resources",
+      "expression": "300 + 400 == 440",
+      "column": "current",
+      "lhs_values": [
+        422864626488,
+        155184021860
+      ],
+      "computed": 578048648348,
+      "rhs_value": 578048648348,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B01_total_resources",
+      "expression": "300 + 400 == 440",
+      "column": "prior",
+      "lhs_values": [
+        470883723511,
+        151393169100
+      ],
+      "computed": 622276892611,
+      "rhs_value": 622276892611,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B01_balance_sheet_eq",
+      "expression": "270 == 440",
+      "column": "current",
+      "lhs_values": [
+        578048648348
+      ],
+      "computed": 578048648348,
+      "rhs_value": 578048648348,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B01_balance_sheet_eq",
+      "expression": "270 == 440",
+      "column": "prior",
+      "lhs_values": [
+        622276892611
+      ],
+      "computed": 622276892611,
+      "rhs_value": 622276892611,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B02_gross_profit",
+      "expression": "10 - 11 == 20",
+      "column": "current",
+      "lhs_values": [
+        804254065280,
+        728825178710
+      ],
+      "computed": 75428886570,
+      "rhs_value": 75428886570,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B02_gross_profit",
+      "expression": "10 - 11 == 20",
+      "column": "prior",
+      "lhs_values": [
+        718844770881,
+        685652516092
+      ],
+      "computed": 33192254789,
+      "rhs_value": 33192254789,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B02_net_profit",
+      "expression": "50 - 51 == 60",
+      "column": "current",
+      "lhs_values": [
+        4042589355,
+        251736595
+      ],
+      "computed": 3790852760,
+      "rhs_value": 3790852760,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "identity": "B02_net_profit",
+      "expression": "50 - 51 == 60",
+      "column": "prior",
+      "lhs_values": [
+        12235916386,
+        5067493574
+      ],
+      "computed": 7168422812,
+      "rhs_value": 7168422812,
+      "diff": 0,
+      "ok": true
+    }
+  ],
+  "primary_page_ocr_anomalies": []
+}

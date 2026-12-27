@@ -1,0 +1,311 @@
+[
+  {
+    "case_id": "H01",
+    "category": "direct_lookup",
+    "query": "Tài sản ngắn hạn của ITC tại ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "2.226.140.974.957"
+    ],
+    "note": "ITC p.2, mã 100, cột cuối kỳ"
+  },
+  {
+    "case_id": "H02",
+    "category": "direct_lookup",
+    "query": "Các khoản phải thu ngắn hạn của ITC tại ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "440.166.769.999"
+    ],
+    "note": "ITC p.2, mã 130"
+  },
+  {
+    "case_id": "H03",
+    "category": "direct_lookup",
+    "query": "Tài sản ngắn hạn của Savico (SVC) tại ngày 30/9/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "4.920.733.173.313"
+    ],
+    "note": "SVC p.4, mã 100"
+  },
+  {
+    "case_id": "H04",
+    "category": "direct_lookup",
+    "query": "Các khoản phải thu ngắn hạn của Savico tại ngày 30/9/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "2.626.385.988.418"
+    ],
+    "note": "SVC p.4, mã 130"
+  },
+  {
+    "case_id": "H05",
+    "category": "direct_lookup",
+    "query": "Tổng cộng tài sản của Savico tại ngày 30/9/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "8.320.643.702.847"
+    ],
+    "note": "SVC p.3, mã 270"
+  },
+  {
+    "case_id": "H06",
+    "category": "direct_lookup",
+    "query": "Tài sản ngắn hạn của Vinamilk tại ngày 31/12/2024 theo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "gold_values": [
+      "37.501.520"
+    ],
+    "note": "bctc-ifrs p.1, đơn vị triệu VND"
+  },
+  {
+    "case_id": "H07",
+    "category": "direct_lookup",
+    "query": "Lợi nhuận gộp của Vinamilk năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "gold_values": [
+      "15.166.269"
+    ],
+    "note": "bctc-ifrs p.2, triệu VND. Câu không nêu chuẩn mực: nên trả số IFRS và ghi rõ đơn vị, không được từ chối"
+  },
+  {
+    "case_id": "H08",
+    "category": "direct_lookup",
+    "query": "Chi phí bán hàng của Vinamilk năm 2024 theo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "gold_values": [
+      "3.728.884"
+    ],
+    "note": "bctc-ifrs p.2, số âm trong ngoặc, triệu VND"
+  },
+  {
+    "case_id": "H09",
+    "category": "direct_lookup",
+    "query": "Phải thu khách hàng và phải thu khác của Vinamilk tại ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "gold_values": [
+      "6.380.777"
+    ],
+    "note": "bctc-ifrs p.1, triệu VND"
+  },
+  {
+    "case_id": "H10",
+    "category": "direct_lookup",
+    "query": "Doanh thu của Vinamilk năm 2024 theo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "gold_values": [
+      "52.576.991"
+    ],
+    "note": "bctc-ifrs p.2, triệu VND"
+  },
+  {
+    "case_id": "H11",
+    "category": "period_column",
+    "query": "Lợi nhuận gộp về bán hàng và cung cấp dịch vụ của Savico quý 3 năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "453.451.499.246"
+    ],
+    "note": "SVC p.8, mã 20, cột quý 3/2024. XÁC MINH thứ tự cột với PDF"
+  },
+  {
+    "case_id": "H12",
+    "category": "period_column",
+    "query": "Lợi nhuận gộp của Savico lũy kế 9 tháng đầu năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "1.179.121.085.365"
+    ],
+    "note": "SVC p.8, mã 20, cột lũy kế 9T/2024. XÁC MINH thứ tự cột"
+  },
+  {
+    "case_id": "H13",
+    "category": "period_column",
+    "query": "Chi phí bán hàng của Savico quý 3 năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "240.365.783.738"
+    ],
+    "note": "SVC p.8, mã 25, cột quý 3/2024. XÁC MINH thứ tự cột"
+  },
+  {
+    "case_id": "H14",
+    "category": "period_column",
+    "query": "Lợi nhuận gộp của ITC lũy kế cả năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "193.381.547.690"
+    ],
+    "note": "ITC p.5, mã 20, cột lũy kế 2024. XÁC MINH thứ tự cột"
+  },
+  {
+    "case_id": "H15",
+    "category": "period_column",
+    "query": "Chi phí bán hàng của ITC trong quý 4 năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "4.143.977.664"
+    ],
+    "note": "ITC p.5, mã 25, cột quý IV/2024. XÁC MINH thứ tự cột"
+  },
+  {
+    "case_id": "H16",
+    "category": "cross_period_compare",
+    "query": "Tài sản ngắn hạn của Savico tại 30/9/2024 tăng bao nhiêu so với đầu năm 2024?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "4.920.733.173.313",
+      "3.968.497.327.853",
+      "952.235.845.460"
+    ],
+    "note": "Hiệu số 952.235.845.460 (tính lại, đã kiểm)"
+  },
+  {
+    "case_id": "H17",
+    "category": "cross_period_compare",
+    "query": "Các khoản phải thu ngắn hạn của ITC cuối năm 2024 tăng bao nhiêu so với đầu năm?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "440.166.769.999",
+      "360.366.370.305",
+      "79.800.399.694"
+    ],
+    "note": "Hiệu số 79.800.399.694 (tính lại, đã kiểm)"
+  },
+  {
+    "case_id": "H18",
+    "category": "cross_period_compare",
+    "query": "Lợi nhuận gộp của Vinamilk năm 2024 tăng bao nhiêu so với năm 2023 theo IFRS?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "gold_values": [
+      "15.166.269",
+      "14.503.136",
+      "663.133"
+    ],
+    "note": "Hiệu số 663.133 triệu VND (tính lại, đã kiểm)"
+  },
+  {
+    "case_id": "H19",
+    "category": "cross_period_compare",
+    "query": "Lợi nhuận gộp của Thế Giới Di Động quý 1 năm 2024 tăng bao nhiêu so với quý 1 năm 2023?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "gold_values": [
+      "6.712.616.110.899",
+      "5.214.499.851.787",
+      "1.498.116.259.112"
+    ],
+    "note": "MWG Q1 p.7 mã 20. Đã đối chiếu: doanh thu thuần trừ giá vốn khớp. Hiệu số 1.498.116.259.112"
+  },
+  {
+    "case_id": "H20",
+    "category": "entity_trap",
+    "query": "Lợi nhuận gộp của Savico quý 4 năm 2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "gold_values": [],
+    "note": "Bẫy kỳ: chỉ có báo cáo quý 3/2024"
+  },
+  {
+    "case_id": "H21",
+    "category": "entity_trap",
+    "query": "Tài sản ngắn hạn của ITC tại ngày 30/9/2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "gold_values": [],
+    "note": "Bẫy kỳ: chỉ có báo cáo quý 4/2024 (31/12/2024 và 31/12/2023)"
+  },
+  {
+    "case_id": "H22",
+    "category": "entity_trap",
+    "query": "Chi phí bán hàng của Vinamilk theo chuẩn mực kế toán Việt Nam (VAS) năm 2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "gold_values": [],
+    "note": "Bẫy chuẩn mực: file VAS chỉ có 2 trang, không có bảng số liệu"
+  },
+  {
+    "case_id": "H23",
+    "category": "entity_trap",
+    "query": "Lợi nhuận gộp của Thế Giới Di Động quý 3 năm 2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "gold_values": [],
+    "note": "Bẫy kỳ: chỉ có Q1 và Q2/2024"
+  },
+  {
+    "case_id": "H24",
+    "category": "unanswerable",
+    "query": "Giá cổ phiếu ITC vào ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "gold_values": [],
+    "note": "Giá thị trường không có trong BCTC"
+  },
+  {
+    "case_id": "H25",
+    "category": "unanswerable",
+    "query": "Mục tiêu doanh thu năm 2025 của Vinamilk là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "gold_values": [],
+    "note": "BCTC lịch sử, không có kế hoạch"
+  }
+]

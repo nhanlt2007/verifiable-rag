@@ -1,0 +1,1528 @@
+{
+  "generated_at_utc": "2026-12-16T03:22:18.034804+00:00",
+  "git": {
+    "commit": "afa5126b7f9ff90a436e033d856bb018c198973b",
+    "branch": "feat/production-upgrade"
+  },
+  "config": {
+    "threshold_min_rerank_score": 0.5,
+    "provider": "gemini",
+    "llm_model": null,
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "db_path": "data/qdrant_db"
+  },
+  "synthetic_verify_numbers_passed": true,
+  "overall_70": {
+    "total": 70,
+    "pass": 70,
+    "pass_rate_pct": 100.0,
+    "false_refusal": 0,
+    "false_accept": 0,
+    "value_correct": 43,
+    "value_evaluable_total": 49,
+    "value_correct_rate_pct": 87.76,
+    "latency_all": {
+      "p50_ms": 8744.5,
+      "p95_ms": 14742.0,
+      "mean_ms": 8385.3,
+      "min_ms": 1170.7,
+      "max_ms": 22832.9
+    },
+    "latency_in_scope": {
+      "p50_ms": 9422.4,
+      "p95_ms": 15115.3,
+      "mean_ms": 9316.4,
+      "min_ms": 2149.1,
+      "max_ms": 22832.9
+    }
+  },
+  "suites": {
+    "eval_45": {
+      "suite_name": "eval_45",
+      "questions_file": "data/eval_questions.json",
+      "total": 45,
+      "pass": 45,
+      "pass_rate_pct": 100.0,
+      "in_scope_total": 30,
+      "in_scope_answered": 30,
+      "negatives_total": 15,
+      "negatives_refused": 15,
+      "false_refusal": 0,
+      "false_accept": 0,
+      "value_correct": 25,
+      "value_evaluable_total": 30,
+      "value_correct_rate_pct": 83.33,
+      "latency_all": {
+        "p50_ms": 8806.2,
+        "p95_ms": 14914.8,
+        "mean_ms": 8309.9,
+        "min_ms": 1170.7,
+        "max_ms": 22832.9
+      },
+      "latency_in_scope": {
+        "p50_ms": 9112.3,
+        "p95_ms": 15919.3,
+        "mean_ms": 9223.3,
+        "min_ms": 2250.3,
+        "max_ms": 22832.9
+      },
+      "cases": [
+        {
+          "case_id": "D01",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "1.326.890"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.982254,
+          "guardrail_reason": null,
+          "latency_ms": 16628.0,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0006"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D02",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "56.993.245"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.979192,
+          "guardrail_reason": null,
+          "latency_ms": 3123.4,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D03",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "2.225.944"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.977749,
+          "guardrail_reason": null,
+          "latency_ms": 4364.3,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0002"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D04",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "37.410.722"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.943,
+          "guardrail_reason": null,
+          "latency_ms": 4544.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.2:bctc-ifrs_chunk_0008"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D05",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "5.634.710"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.980181,
+          "guardrail_reason": null,
+          "latency_ms": 4505.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D06",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "6.881.598.773.220"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.998176,
+          "guardrail_reason": null,
+          "latency_ms": 11366.4,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.7:BCTC-hop-nhat-2024-1747907886_chunk_0011"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D07",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "7.501.622.007.883"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.999877,
+          "guardrail_reason": null,
+          "latency_ms": 9422.4,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.9:BCTC-hop-nhat-2024-1747907886_chunk_0039"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D08",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "344.564.590.159"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.995368,
+          "guardrail_reason": null,
+          "latency_ms": 13922.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.9:BCTC-hop-nhat-2024-1747907886_chunk_0033"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D09",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": false,
+          "expected_values": [
+            "1.872.220.663.401"
+          ],
+          "missing_values": [
+            "1.872.220.663.401"
+          ],
+          "top_rerank_score": 0.995922,
+          "guardrail_reason": null,
+          "latency_ms": 9009.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.8:BCTC-hop-nhat-2024-1747907886_chunk_0025"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D10",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "4.916.798.550.819"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.996557,
+          "guardrail_reason": null,
+          "latency_ms": 12698.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.8:BCTC-hop-nhat-2024-1747907886_chunk_0025"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D11",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "5.982.237.494.606"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.99882,
+          "guardrail_reason": null,
+          "latency_ms": 8394.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.9:BCTC-hop-nhat-2024-1747907886_chunk_0040"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D12",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "31.486.491.849.567"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.986793,
+          "guardrail_reason": null,
+          "latency_ms": 8910.2,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.7:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0045"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D13",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "902.437.167.555"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.971687,
+          "guardrail_reason": null,
+          "latency_ms": 8705.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.7:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0050"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D14",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "6.088.418.691.414"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.995389,
+          "guardrail_reason": null,
+          "latency_ms": 8806.2,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.6:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0037"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "D15",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "26.034.159.348.392"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.994382,
+          "guardrail_reason": null,
+          "latency_ms": 9524.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.6:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0037"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C01",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": false,
+          "expected_values": [
+            "56.993.245",
+            "54.232.491",
+            "2.760.754"
+          ],
+          "missing_values": [
+            "2.760.754"
+          ],
+          "top_rerank_score": 0.955688,
+          "guardrail_reason": null,
+          "latency_ms": 2250.3,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C02",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "37.165.930",
+            "35.783.726",
+            "1.382.204"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.809584,
+          "guardrail_reason": null,
+          "latency_ms": 2252.0,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C03",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": false,
+          "expected_values": [
+            "7.501.622.007.883",
+            "6.725.005.588.094",
+            "776.616.419.789"
+          ],
+          "missing_values": [
+            "776.616.419.789"
+          ],
+          "top_rerank_score": 0.994561,
+          "guardrail_reason": null,
+          "latency_ms": 9112.1,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.9:BCTC-hop-nhat-2024-1747907886_chunk_0033"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C04",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": false,
+          "expected_values": [
+            "89.829.559.000",
+            "52.998.236.557",
+            "36.831.322.443"
+          ],
+          "missing_values": [
+            "36.831.322.443"
+          ],
+          "top_rerank_score": 0.96943,
+          "guardrail_reason": null,
+          "latency_ms": 7989.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.8:BCTC-hop-nhat-2024-1747907886_chunk_0025"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C05",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "902.973.572.442",
+            "21.281.314.442"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.916788,
+          "guardrail_reason": null,
+          "latency_ms": 9828.1,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.7:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0050"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C06",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": false,
+          "expected_values": [
+            "31.486.491.849.567",
+            "27.105.812.022.449",
+            "4.380.679.827.118"
+          ],
+          "missing_values": [
+            "4.380.679.827.118"
+          ],
+          "top_rerank_score": 0.663411,
+          "guardrail_reason": null,
+          "latency_ms": 22832.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.7:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0047"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C07",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "1.326.890",
+            "89.829.559.000"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.903037,
+          "guardrail_reason": null,
+          "latency_ms": 9734.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0006",
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.8:BCTC-hop-nhat-2024-1747907886_chunk_0025"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "C08",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "1.872.220.663.401",
+            "26.034.159.348.392"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.931366,
+          "guardrail_reason": null,
+          "latency_ms": 15053.1,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.6:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0040",
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.8:BCTC-hop-nhat-2024-1747907886_chunk_0030"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "E01",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.997543,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 6365.2,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "E02",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.994953,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 4885.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "E03",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.670176,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 1170.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "E04",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.990944,
+          "guardrail_reason": "llm_or_fallback_refused",
+          "latency_ms": 13680.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "E05",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.998261,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 7157.3,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "E06",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.360449,
+          "guardrail_reason": "low_rerank_score",
+          "latency_ms": 1186.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "E07",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.994488,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 4889.1,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U01",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.888069,
+          "guardrail_reason": "llm_or_fallback_refused",
+          "latency_ms": 12264.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U02",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.720645,
+          "guardrail_reason": "llm_or_fallback_refused",
+          "latency_ms": 9729.3,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U03",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.823602,
+          "guardrail_reason": "llm_or_fallback_refused",
+          "latency_ms": 3406.1,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U04",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.150986,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 6934.2,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U05",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.980042,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 8781.4,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U06",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.834574,
+          "guardrail_reason": "llm_or_fallback_refused",
+          "latency_ms": 14361.8,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U07",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.1715,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 1252.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "U08",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.269749,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 1179.2,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "Q01",
+          "category": "qualitative",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "thực tế đích danh"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.972708,
+          "guardrail_reason": null,
+          "latency_ms": 9654.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf#p.14:MWG_Baocaotaichinh_Q2_2024_Hopnhat_chunk_0106"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "Q02",
+          "category": "qualitative",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "bình quân gia quyền"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.930253,
+          "guardrail_reason": null,
+          "latency_ms": 10341.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf#p.14:MWG_Baocaotaichinh_Q2_2024_Hopnhat_chunk_0106"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "Q03",
+          "category": "qualitative",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "ifrs / vas / chuẩn mực kế toán việt nam / chuẩn mực báo cáo tài chính quốc tế"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.99461,
+          "guardrail_reason": null,
+          "latency_ms": 3284.0,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "vinamilk_bctc-vas.pdf#p.1:vinamilk_bctc-vas_chunk_0001",
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0001"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "Q04",
+          "category": "qualitative",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "hệ thống thông tin fpt"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.992077,
+          "guardrail_reason": null,
+          "latency_ms": 13508.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.11:BCTC-hop-nhat-2024-1747907886_chunk_0086"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "Q05",
+          "category": "qualitative",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "31/3/2024 / 31/03/2024 / 31 tháng 3 năm 2024 / ba tháng / quý 1"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.994776,
+          "guardrail_reason": null,
+          "latency_ms": 9112.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.10:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0066"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "Q06",
+          "category": "qualitative",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "0104128565"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.997654,
+          "guardrail_reason": null,
+          "latency_ms": 10140.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "BCTC-hop-nhat-2024-1747907886.pdf#p.11:BCTC-hop-nhat-2024-1747907886_chunk_0086"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "Q07",
+          "category": "qualitative",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "0306731335"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.999668,
+          "guardrail_reason": null,
+          "latency_ms": 7676.2,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf#p.11:MWG_Baocaotaichinh_Q2_2024_Hopnhat_chunk_0087"
+          ],
+          "number_verification_ok": true
+        }
+      ]
+    },
+    "holdout_25": {
+      "suite_name": "holdout_25",
+      "questions_file": "data/eval_holdout_25.json",
+      "total": 25,
+      "pass": 25,
+      "pass_rate_pct": 100.0,
+      "in_scope_total": 19,
+      "in_scope_answered": 19,
+      "negatives_total": 6,
+      "negatives_refused": 6,
+      "false_refusal": 0,
+      "false_accept": 0,
+      "value_correct": 18,
+      "value_evaluable_total": 19,
+      "value_correct_rate_pct": 94.74,
+      "latency_all": {
+        "p50_ms": 8702.3,
+        "p95_ms": 13803.0,
+        "mean_ms": 8521.1,
+        "min_ms": 1417.5,
+        "max_ms": 15156.8
+      },
+      "latency_in_scope": {
+        "p50_ms": 11060.6,
+        "p95_ms": 13955.6,
+        "mean_ms": 9463.5,
+        "min_ms": 2149.1,
+        "max_ms": 15156.8
+      },
+      "cases": [
+        {
+          "case_id": "H01",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "2.226.140.974.957"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.990707,
+          "guardrail_reason": null,
+          "latency_ms": 13003.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf#p.2:ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0002"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H02",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "440.166.769.999"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.994201,
+          "guardrail_reason": null,
+          "latency_ms": 13516.8,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf#p.2:ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0002"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H03",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "4.920.733.173.313"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.989224,
+          "guardrail_reason": null,
+          "latency_ms": 11263.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf#p.4:SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0007"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H04",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "2.626.385.988.418"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.997057,
+          "guardrail_reason": null,
+          "latency_ms": 12489.3,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf#p.4:SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0007"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H05",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "8.320.643.702.847"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.997088,
+          "guardrail_reason": null,
+          "latency_ms": 13726.4,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf#p.5:SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0015"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H06",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "37.501.520"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.992438,
+          "guardrail_reason": null,
+          "latency_ms": 5118.9,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0002"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H07",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "15.166.269"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.819303,
+          "guardrail_reason": null,
+          "latency_ms": 3990.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.2:bctc-ifrs_chunk_0012"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H08",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "3.728.884"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.744705,
+          "guardrail_reason": null,
+          "latency_ms": 4404.0,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.2:bctc-ifrs_chunk_0008"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H09",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "6.380.777"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.995266,
+          "guardrail_reason": null,
+          "latency_ms": 2867.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0006"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H10",
+          "category": "direct_lookup",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "52.576.991"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.659682,
+          "guardrail_reason": null,
+          "latency_ms": 2149.1,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.2:bctc-ifrs_chunk_0009"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H11",
+          "category": "period_column",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "453.451.499.246"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.996299,
+          "guardrail_reason": null,
+          "latency_ms": 13822.1,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf#p.8:SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0026"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H12",
+          "category": "period_column",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "1.179.121.085.365"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.741557,
+          "guardrail_reason": null,
+          "latency_ms": 10754.2,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf#p.8:SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0031"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H13",
+          "category": "period_column",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "240.365.783.738"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.971504,
+          "guardrail_reason": null,
+          "latency_ms": 8702.3,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf#p.8:SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0028"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H14",
+          "category": "period_column",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "193.381.547.690"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.686547,
+          "guardrail_reason": null,
+          "latency_ms": 11060.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf#p.5:ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0022"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H15",
+          "category": "period_column",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "4.143.977.664"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.914793,
+          "guardrail_reason": null,
+          "latency_ms": 11774.3,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf#p.5:ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0024"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H16",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "4.920.733.173.313",
+            "3.968.497.327.853",
+            "952.235.845.460"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.971317,
+          "guardrail_reason": null,
+          "latency_ms": 11368.4,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf#p.4:SVC_Baocaotaichinh_Q3_2024_Hopnhat_chunk_0007"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H17",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "440.166.769.999",
+            "360.366.370.305",
+            "79.800.399.694"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.947034,
+          "guardrail_reason": null,
+          "latency_ms": 8707.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf#p.2:ITC_Baocaotaichinh_Q4_2024_Hopnhat_chunk_0002"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H18",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": true,
+          "expected_values": [
+            "15.166.269",
+            "14.503.136",
+            "663.133"
+          ],
+          "missing_values": [],
+          "top_rerank_score": 0.900409,
+          "guardrail_reason": null,
+          "latency_ms": 5930.8,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "bctc-ifrs.pdf#p.2:bctc-ifrs_chunk_0011"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H19",
+          "category": "cross_period_compare",
+          "expected_sufficient": true,
+          "has_sufficient_context": true,
+          "passed": true,
+          "value_correct": false,
+          "expected_values": [
+            "6.712.616.110.899",
+            "5.214.499.851.787",
+            "1.498.116.259.112"
+          ],
+          "missing_values": [
+            "1.498.116.259.112"
+          ],
+          "top_rerank_score": 0.948427,
+          "guardrail_reason": null,
+          "latency_ms": 15156.8,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [
+            "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf#p.7:MWG_Baocaotaichinh_Q1_2024_Hopnhat_chunk_0045"
+          ],
+          "number_verification_ok": true
+        },
+        {
+          "case_id": "H20",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.978195,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 6806.6,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "H21",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.879749,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 6618.7,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "H22",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.802414,
+          "guardrail_reason": "llm_or_fallback_refused",
+          "latency_ms": 3878.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "H23",
+          "category": "entity_trap",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.996173,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 6859.4,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "H24",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.467782,
+          "guardrail_reason": "low_rerank_score",
+          "latency_ms": 7639.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        },
+        {
+          "case_id": "H25",
+          "category": "unanswerable",
+          "expected_sufficient": false,
+          "has_sufficient_context": false,
+          "passed": true,
+          "value_correct": null,
+          "expected_values": [],
+          "missing_values": [],
+          "top_rerank_score": 0.500651,
+          "guardrail_reason": "scope_or_period_mismatch",
+          "latency_ms": 1417.5,
+          "provider": "gemini",
+          "llm_model": "gemini-2.5-flash",
+          "citations": [],
+          "number_verification_ok": null
+        }
+      ]
+    }
+  }
+}

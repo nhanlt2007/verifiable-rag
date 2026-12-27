@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "decision": "CONDITIONAL_RELEASE",
+  "hard_blockers_passed": true,
+  "quality_targets_passed": false,
+  "evaluated_at_utc": "2026-12-16T17:03:26.034609+00:00",
+  "git": {
+    "commit": "d6b61864a66bdd3f724ea71096adb50b055040f3",
+    "short_commit": "d6b6186",
+    "branch": "feat/production-upgrade",
+    "tag": null,
+    "describe": "v2-frozen-25-gd6b6186",
+    "dirty": true
+  },
+  "corpus": {
+    "manifest_present": true,
+    "corpus_signature": "f74bf3eb6f0804e2dc3b8f990291e09e228a8b4890af0e175bd338992c1a2379",
+    "pdf_count": 8,
+    "total_chunks": 1357,
+    "embed_model": "intfloat/multilingual-e5-base",
+    "entities_hash": "3c38040f9a2d8591a8b1e617926313548b0f63bc2eb803169c04b9616de23a27",
+    "parser_version": "1.0+4db6969a8b5928d0",
+    "indexed_files": [
+      "BCTC-hop-nhat-2024-1747907886.pdf",
+      "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+      "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf",
+      "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf",
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+      "bctc-ifrs.pdf",
+      "vinamilk_bctc-vas.pdf"
+    ]
+  },
+  "hard_checks": [
+    {
+      "name": "adversarial_suite_zero_false_accept",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "FA=0/47, FR=0/9 (adversarial-v1.0)",
+      "threshold": "FA==0, FR==0",
+      "detail": "Bộ kiểm thử đối kháng độc lập chạy trực tiếp qua verify_numbers()."
+    },
+    {
+      "name": "corpus_eval_zero_false_accept",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "FA=0/27 trên 3 tập",
+      "threshold": "FA==0",
+      "detail": "Không chấp nhận bất kỳ câu bẫy nào trên toàn bộ tập 45 + 25 + holdout mới."
+    },
+    {
+      "name": "answered_citation_accuracy_100pct",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "eval_45=28/28, holdout_25=19/19, holdout_fresh_24=15/15",
+      "threshold": ">= 100.0%",
+      "detail": "Mọi câu trả lời được chấp nhận đều phải trích dẫn 100% đúng tệp nguồn kỳ vọng."
+    },
+    {
+      "name": "eval_corpus_signature_alignment",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "report=f74bf3eb6f08 vs manifest=f74bf3eb6f08",
+      "threshold": "exact match",
+      "detail": "Đảm bảo báo cáo 5 chỉ số được đo trên đúng trạng thái kho dữ liệu hiện hành."
+    },
+    {
+      "name": "corpus_source_reconciliation",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "passed=True, chunks=1357/1357",
+      "threshold": "passed==True & corpus_signature match",
+      "detail": "Đối chiếu 4 lớp: parity Qdrant/manifest/chunks + metadata + dòng B01/B02 + đẳng thức kế toán."
+    },
+    {
+      "name": "reproducibility_lock_integrity",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "run_id=eval8pdf_20261216T164419Z_65bae62_0bf1c6e8",
+      "threshold": "all metadata & SHA-256 verified",
+      "detail": "ok"
+    },
+    {
+      "name": "deploy_safety_and_secret_hygiene",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "perm=True, gitignore=True, secrets=True (81 files)",
+      "threshold": "all True, 0 secrets",
+      "detail": "ok"
+    },
+    {
+      "name": "mandatory_regression_test_files",
+      "category": "hard_blocker",
+      "passed": true,
+      "actual": "6/6 files",
+      "threshold": "6/6",
+      "detail": "ok"
+    }
+  ],
+  "quality_checks": [
+    {
+      "name": "eval_45_retrieval_accuracy",
+      "category": "quality_target",
+      "passed": true,
+      "actual": "30/30 (100.0%)",
+      "threshold": ">= 90.0%",
+      "detail": ""
+    },
+    {
+      "name": "eval_45_numeric_accuracy",
+      "category": "quality_target",
+      "passed": false,
+      "actual": "24/30 (80.0%)",
+      "threshold": ">= 85.0%",
+      "detail": "Thiếu 5.0 điểm % so với ngưỡng mục tiêu."
+    },
+    {
+      "name": "eval_45_false_refusal_rate",
+      "category": "quality_target",
+      "passed": true,
+      "actual": "2/30 (6.7%)",
+      "threshold": "<= 10.0%",
+      "detail": ""
+    },
+    {
+      "name": "holdout_25_retrieval_accuracy",
+      "category": "quality_target",
+      "passed": true,
+      "actual": "19/19 (100.0%)",
+      "threshold": ">= 90.0%",
+      "detail": ""
+    },
+    {
+      "name": "holdout_25_numeric_accuracy",
+      "category": "quality_target",
+      "passed": true,
+      "actual": "17/19 (89.5%)",
+      "threshold": ">= 85.0%",
+      "detail": ""
+    },
+    {
+      "name": "holdout_25_false_refusal_rate",
+      "category": "quality_target",
+      "passed": true,
+      "actual": "0/19 (0.0%)",
+      "threshold": "<= 10.0%",
+      "detail": ""
+    },
+    {
+      "name": "holdout_fresh_24_retrieval_accuracy",
+      "category": "quality_target",
+      "passed": false,
+      "actual": "15/18 (83.3%)",
+      "threshold": ">= 85.0%",
+      "detail": "Thiếu 1.7 điểm % so với ngưỡng mục tiêu."
+    },
+    {
+      "name": "holdout_fresh_24_numeric_accuracy",
+      "category": "quality_target",
+      "passed": false,
+      "actual": "15/18 (83.3%)",
+      "threshold": ">= 85.0%",
+      "detail": "Thiếu 1.7 điểm % so với ngưỡng mục tiêu."
+    },
+    {
+      "name": "holdout_fresh_24_false_refusal_rate",
+      "category": "quality_target",
+      "passed": false,
+      "actual": "3/18 (16.7%)",
+      "threshold": "<= 10.0%",
+      "detail": "Vượt 6.7 điểm % so với ngưỡng mục tiêu."
+    }
+  ],
+  "blockers": [],
+  "known_gaps": [
+    "eval_45_numeric_accuracy: actual=24/30 (80.0%) (target >= 85.0%) Thiếu 5.0 điểm % so với ngưỡng mục tiêu.",
+    "holdout_fresh_24_retrieval_accuracy: actual=15/18 (83.3%) (target >= 85.0%) Thiếu 1.7 điểm % so với ngưỡng mục tiêu.",
+    "holdout_fresh_24_numeric_accuracy: actual=15/18 (83.3%) (target >= 85.0%) Thiếu 1.7 điểm % so với ngưỡng mục tiêu.",
+    "holdout_fresh_24_false_refusal_rate: actual=3/18 (16.7%) (target <= 10.0%) Vượt 6.7 điểm % so với ngưỡng mục tiêu."
+  ]
+}

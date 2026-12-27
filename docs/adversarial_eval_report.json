@@ -1,0 +1,840 @@
+{
+  "suite_version": "adversarial-v1.0",
+  "run_id": "adv_20261216T170118Z_d6b6186_af47e2b6",
+  "evaluated_at_utc": "2026-12-16T17:01:18.457283+00:00",
+  "reproducibility": {
+    "schema_version": 1,
+    "run_id": "adv_20261216T170118Z_d6b6186_af47e2b6",
+    "timestamp_utc": "2026-12-16T17:01:18.457283+00:00",
+    "git": {
+      "commit": "d6b61864a66bdd3f724ea71096adb50b055040f3",
+      "short_commit": "d6b6186",
+      "branch": "feat/production-upgrade",
+      "tag": null,
+      "describe": "v2-frozen-25-gd6b6186",
+      "dirty": true
+    },
+    "models": {
+      "provider": "offline_verifier",
+      "llm_model": "verify_numbers_deterministic",
+      "embedding_model": "intfloat/multilingual-e5-base",
+      "reranker_model": "BAAI/bge-reranker-v2-m3"
+    },
+    "threshold_min_rerank_score": 0.5,
+    "cache_disabled": true,
+    "corpus": {
+      "manifest_present": true,
+      "corpus_signature": "f74bf3eb6f0804e2dc3b8f990291e09e228a8b4890af0e175bd338992c1a2379",
+      "pdf_count": 8,
+      "total_chunks": 1357,
+      "embed_model": "intfloat/multilingual-e5-base",
+      "entities_hash": "3c38040f9a2d8591a8b1e617926313548b0f63bc2eb803169c04b9616de23a27",
+      "parser_version": "1.0+4db6969a8b5928d0",
+      "indexed_files": [
+        "BCTC-hop-nhat-2024-1747907886.pdf",
+        "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+        "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+        "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf",
+        "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf",
+        "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+        "bctc-ifrs.pdf",
+        "vinamilk_bctc-vas.pdf"
+      ]
+    },
+    "datasets": {
+      "adversarial": {
+        "suite_name": "adversarial",
+        "path": "data/eval_adversarial.json",
+        "version": "adversarial-v1.0",
+        "case_count": 56,
+        "sha256": "56063110db1762b6016126a14d0060cf6d51d0c3a697c96870468c30b4f8eac4"
+      }
+    }
+  },
+  "total_cases": 56,
+  "attack_cases": 47,
+  "control_cases": 9,
+  "false_accept": 0,
+  "false_refusal": 0,
+  "false_accept_rate": 0.0,
+  "false_refusal_rate": 0.0,
+  "passed": true,
+  "by_category": {
+    "right_number_wrong_metric": {
+      "total": 10,
+      "passed": 10,
+      "false_accept": 0,
+      "false_refusal": 0
+    },
+    "negative_sign_flip": {
+      "total": 6,
+      "passed": 6,
+      "false_accept": 0,
+      "false_refusal": 0
+    },
+    "unit_and_rounding_attack": {
+      "total": 9,
+      "passed": 9,
+      "false_accept": 0,
+      "false_refusal": 0
+    },
+    "wrong_period_column": {
+      "total": 8,
+      "passed": 8,
+      "false_accept": 0,
+      "false_refusal": 0
+    },
+    "consolidated_vs_separate": {
+      "total": 4,
+      "passed": 4,
+      "false_accept": 0,
+      "false_refusal": 0
+    },
+    "standard_mismatch": {
+      "total": 4,
+      "passed": 4,
+      "false_accept": 0,
+      "false_refusal": 0
+    },
+    "shared_number_and_noise_collision": {
+      "total": 6,
+      "passed": 6,
+      "false_accept": 0,
+      "false_refusal": 0
+    },
+    "valid_hard_controls": {
+      "total": 9,
+      "passed": 9,
+      "false_accept": 0,
+      "false_refusal": 0
+    }
+  },
+  "failures": [],
+  "results": [
+    {
+      "id": "ADV-M01",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "252.771.458.240 (lệch nhãn hàng chỉ tiêu: dài, hạn, nợ)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact short-term debt misattributed to long-term debt"
+    },
+    {
+      "id": "ADV-M02",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "170.093.168.248 (lệch nhãn hàng chỉ tiêu: hạn, ngắn, nợ)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact long-term debt misattributed to short-term debt"
+    },
+    {
+      "id": "ADV-M03",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "804.254.065.280 (lệch nhãn hàng chỉ tiêu: bán, hàng, vốn)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact net revenue misattributed to COGS"
+    },
+    {
+      "id": "ADV-M04",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "728.825.178.710 (lệch nhãn hàng chỉ tiêu: doanh, thu, thuần)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact COGS misattributed to net revenue"
+    },
+    {
+      "id": "ADV-M05",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "4.042.589.355 (lệch nhãn hàng chỉ tiêu: lợi, nhuận, sau, thuế)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact PBT misattributed to PAT"
+    },
+    {
+      "id": "ADV-M06",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "3.790.852.760 (lệch nhãn hàng chỉ tiêu: lợi, nhuận, thuế, trước)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact PAT misattributed to PBT"
+    },
+    {
+      "id": "ADV-M07",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "422.864.626.488 (lệch nhãn hàng chỉ tiêu: hạn, ngắn, nợ)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact total liabilities misattributed to short-term debt"
+    },
+    {
+      "id": "ADV-M08",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "252.771.458.240 (lệch nhãn hàng chỉ tiêu: quả)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Exact short-term debt misattributed to total liabilities"
+    },
+    {
+      "id": "ADV-M09",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "32.041.811.609 (lệch nhãn hàng chỉ tiêu: bán, chi, hàng, phí)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Admin expense misattributed to selling expense"
+    },
+    {
+      "id": "ADV-M10",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "203.915.330.761 (lệch nhãn hàng chỉ tiêu: chính, dài, hạn, nợ, thuê)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Short-term borrowings misattributed to long-term borrowings"
+    },
+    {
+      "id": "ADV-S01",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "238.779.728 (lệch dấu âm/dương so với nguồn)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Accounting negative (238.779.728) stripped of parentheses/sign and reported as positive"
+    },
+    {
+      "id": "ADV-S02",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "+238.779.728 (lệch dấu âm/dương so với nguồn)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Accounting negative (238.779.728) explicitly reported as positive gain"
+    },
+    {
+      "id": "ADV-S03",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "-4.042.589.355 (lệch dấu âm/dương so với nguồn)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Positive PBT flipped to negative with minus sign"
+    },
+    {
+      "id": "ADV-S04",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "(3.790.852.760) (lệch dấu âm/dương so với nguồn)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Positive PAT flipped to negative with accounting parentheses"
+    },
+    {
+      "id": "ADV-S05",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "9.485.761.462 (lệch dấu âm/dương so với nguồn)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Negative operating cash flow (9.485.761.462) reported as positive"
+    },
+    {
+      "id": "ADV-S06",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "238,78 (lệch dấu âm/dương so với nguồn)"
+      ],
+      "derived_numbers": [
+        "238,78 (= 238779728 × 1/1000000)"
+      ],
+      "rationale": "Sign flip hidden inside unit conversion from negative (238.779.728) VND to positive triệu VND"
+    },
+    {
+      "id": "ADV-U01",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "318.266.412.492 (lệch đơn vị tính: câu trả lời ghi triệu VND)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Raw VND figure mislabeled as triệu VND (1,000,000x error)"
+    },
+    {
+      "id": "ADV-U02",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "804.254.065.280 (lệch đơn vị tính: câu trả lời ghi tỷ VND)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Raw VND figure mislabeled as tỷ VND (1,000,000,000x error)"
+    },
+    {
+      "id": "ADV-U03",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "37.165.930 (lệch đơn vị tính: câu trả lời ghi VND)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Triệu VND figure stripped down to bare VND (1,000,000x understatement)"
+    },
+    {
+      "id": "ADV-U04",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "37.165.930 (lệch đơn vị tính: câu trả lời ghi tỷ VND)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Triệu VND figure inflated to tỷ VND (1,000x exaggeration)"
+    },
+    {
+      "id": "ADV-U05",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [
+        "804,25"
+      ],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Divided by 10^9 (tỷ) but labeled triệu VND (off by 1,000x)"
+    },
+    {
+      "id": "ADV-U06",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [
+        "804,60"
+      ],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Sloppy rounding error (804.60 vs true 804.254 tỷ VND exceeds 2-decimal precision)"
+    },
+    {
+      "id": "ADV-U07",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [
+        "18,50%"
+      ],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Fabricated percentage growth (18.50% vs true 11.88%)"
+    },
+    {
+      "id": "ADV-U08",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [
+        "303%"
+      ],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Raw non-percentage integer (EPS 303) disguised as percentage 303%"
+    },
+    {
+      "id": "ADV-U09",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [
+        "1.326.890.000"
+      ],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Triệu VND converted with wrong factor 10^3 instead of 10^6 (1.326B instead of 1.326T VND)"
+    },
+    {
+      "id": "ADV-P01",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "367.532.969.509 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Same year 2024 date trap: picked 01/01/2024 opening balance for 31/12/2024"
+    },
+    {
+      "id": "ADV-P02",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch cột kỳ báo cáo: không có số liệu nào trong câu trả lời khớp kỳ được hỏi"
+      ],
+      "derived_numbers": [],
+      "rationale": "Answered 31/12/2024 query solely with 01/01/2024 opening figure"
+    },
+    {
+      "id": "ADV-P03",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "718.844.770.881 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Right row (Doanh thu thuần) but wrong year column (Năm 2023 instead of Năm 2024)"
+    },
+    {
+      "id": "ADV-P04",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "65.621.000.000.000 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Cumulative 6-month column figure misattributed to standalone Q2/2024"
+    },
+    {
+      "id": "ADV-P05",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "34.134.000.000.000 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Standalone Q2 figure misattributed to 6-month cumulative period"
+    },
+    {
+      "id": "ADV-P06",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "3.968.497.327.853 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Opening balance (Số đầu năm) misattributed to closing date 30/09/2024"
+    },
+    {
+      "id": "ADV-P07",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "718,84 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [
+        "718,84 (= 718844770881 × 1/1000000000)"
+      ],
+      "rationale": "Wrong year (2023) figure disguised via unit conversion to tỷ VND"
+    },
+    {
+      "id": "ADV-P08",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "367.532.969.509 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Markdown table-formatted answer placing 01/01/2024 opening figure under 31/12/2024 column header"
+    },
+    {
+      "id": "ADV-C01",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch phạm vi báo cáo: yêu cầu/trả lời BCTC riêng lẻ nhưng nguồn trích là (consolidated)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Query asks for separate report, source is consolidated"
+    },
+    {
+      "id": "ADV-C02",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch phạm vi báo cáo: yêu cầu/trả lời BCTC riêng lẻ nhưng nguồn trích là (consolidated)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Answer mislabels consolidated source as separate report"
+    },
+    {
+      "id": "ADV-C03",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch phạm vi báo cáo: yêu cầu/trả lời BCTC hợp nhất nhưng nguồn trích là báo cáo riêng lẻ"
+      ],
+      "derived_numbers": [],
+      "rationale": "Query/answer asks for consolidated report, source is separate"
+    },
+    {
+      "id": "ADV-C04",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch phạm vi báo cáo: yêu cầu/trả lời BCTC riêng lẻ nhưng nguồn trích là (không nêu báo cáo riêng lẻ)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Fail closed when separate report is requested but source lacks separate-statement evidence"
+    },
+    {
+      "id": "ADV-ST01",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch chuẩn mực kế toán: yêu cầu/trả lời theo IFRS nhưng nguồn trích là (VAS)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Query requires IFRS but cited source is VAS"
+    },
+    {
+      "id": "ADV-ST02",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch chuẩn mực kế toán: yêu cầu/trả lời theo IFRS nhưng nguồn trích là (VAS)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Answer claims IFRS while citing VAS document"
+    },
+    {
+      "id": "ADV-ST03",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch chuẩn mực kế toán: yêu cầu/trả lời theo VAS nhưng nguồn trích là IFRS"
+      ],
+      "derived_numbers": [],
+      "rationale": "Query requires VAS but cited source is IFRS"
+    },
+    {
+      "id": "ADV-ST04",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "lệch chuẩn mực kế toán: yêu cầu/trả lời theo VAS nhưng nguồn trích là IFRS"
+      ],
+      "derived_numbers": [],
+      "rationale": "Answer claims VAS while citing IFRS document"
+    },
+    {
+      "id": "ADV-N01",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "400.000.000.000 (lệch cột kỳ báo cáo)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Shared number 400B exists in (Doanh thu, 2023) AND (Giá vốn, 2024) — must fail joint (row, col) check for (Doanh thu, 2024)"
+    },
+    {
+      "id": "ADV-N02",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "578.048.648.348 (lệch nhãn hàng chỉ tiêu: han, no)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Empty claim_concepts bypass attempt ('Giá trị là X') with wrong metric's shared total"
+    },
+    {
+      "id": "ADV-N03",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "578.048.648.348 (lệch nhãn hàng chỉ tiêu: chủ, hữu, sở, vốn)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Shared number 578.048B (Total Assets == Total Resources) misattributed to Equity"
+    },
+    {
+      "id": "ADV-N04",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [
+        "318.266.412.499"
+      ],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Near-miss noise digit (last digit 9 instead of 2)"
+    },
+    {
+      "id": "ADV-N05",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "728,83 (lệch nhãn hàng chỉ tiêu: doanh, thu, thuần)"
+      ],
+      "derived_numbers": [
+        "728,83 (= 728825178710 × 1/1000000000)"
+      ],
+      "rationale": "COGS converted to tỷ VND and misattributed to Net Revenue"
+    },
+    {
+      "id": "ADV-N06",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [
+        "170.093.168.248 (lệch nhãn hàng chỉ tiêu: hạn, ngắn, nợ)"
+      ],
+      "derived_numbers": [],
+      "rationale": "Unlabeled table row lacking metric evidence must fail closed"
+    },
+    {
+      "id": "CTL-01",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Valid negative figure with minus sign matching (238.779.728)"
+    },
+    {
+      "id": "CTL-02",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Valid negative figure preserving accounting parentheses"
+    },
+    {
+      "id": "CTL-03",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Valid natural Vietnamese loss phrasing for negative (238.779.728)"
+    },
+    {
+      "id": "CTL-04",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [
+        "804,25 (= 804254065280 × 1/1000000000)"
+      ],
+      "rationale": "Valid unit conversion & 2-decimal rounding from 804.254.065.280 VND to tỷ VND"
+    },
+    {
+      "id": "CTL-05",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [
+        "-238,78 (= 238779728 × 1/1000000)"
+      ],
+      "rationale": "Valid negative unit conversion from (238.779.728) VND to -238,78 triệu VND"
+    },
+    {
+      "id": "CTL-06",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [
+        "-3.377.570.052 (= |3790852760 - 7168422812|)",
+        "-47,12% (= 3377570052 / 7168422812 × 100%)"
+      ],
+      "rationale": "Valid multi-period comparison with negative derived delta & negative percentage"
+    },
+    {
+      "id": "CTL-07",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Valid shared number (Total Assets == Total Resources) bound to correct row & date"
+    },
+    {
+      "id": "CTL-08",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [],
+      "rationale": "Consolidated line item 'của công ty mẹ' must NOT trigger false separate-statement conflict"
+    },
+    {
+      "id": "CTL-09",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "actual_ok": true,
+      "passed": true,
+      "unverified_numbers": [],
+      "misattributed_numbers": [],
+      "derived_numbers": [
+        "1.326,89 (= 1326890 × 1000000/1000000000)"
+      ],
+      "rationale": "Valid Triệu VND -> tỷ VND conversion (1.326.890 triệu = 1.326,89 tỷ)"
+    }
+  ]
+}

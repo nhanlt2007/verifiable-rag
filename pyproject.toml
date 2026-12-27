@@ -1,0 +1,24 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [".venv", "data", "logs", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "W6"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Intentional backward-compatible facade re-exports
+"src/retrieval/hybrid_search.py" = ["F401"]
+"src/generation/answer_generator.py" = ["F401"]
+# Pre-existing duplicate literals in frozen retrieval/guardrail frozensets (kept untouched per B3)
+"src/generation/number_verifier.py" = ["B033"]
+"src/retrieval/entity_registry.py" = ["B033"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

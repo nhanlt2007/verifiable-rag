@@ -1,0 +1,54 @@
+services:
+  verifiable-rag-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: verifiable-rag-api:latest
+    container_name: verifiable-rag-api
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-facts}
+      - RAG_DB_PATH=/app/data/qdrant_db
+      - QDRANT_URL=${QDRANT_URL:-}
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+      - QDRANT_TIMEOUT_SECONDS=${QDRANT_TIMEOUT_SECONDS:-30}
+      - REDIS_URL=${REDIS_URL:-}
+      - RAG_API_LOG_PATH=/app/logs/api_calls.jsonl
+      - HF_HOME=/app/.cache/huggingface
+      - RAG_RATE_LIMIT_RPM=${RAG_RATE_LIMIT_RPM:-30}
+      - RAG_LLM_TIMEOUT_SECONDS=${RAG_LLM_TIMEOUT_SECONDS:-60}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    mem_limit: 4g
+    volumes:
+      - type: bind
+        source: ./data/qdrant_db
+        target: /app/data/qdrant_db
+      - type: bind
+        source: ./logs
+        target: /app/logs
+      - type: bind
+        source: ./data/facts.db
+        target: /app/data/facts.db
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: volume
+        source: hf_model_cache
+        target: /app/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    restart: unless-stopped
+
+volumes:
+  hf_model_cache:

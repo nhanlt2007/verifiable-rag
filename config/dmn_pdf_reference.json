@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "source_file": "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+  "verified_method": "Visual inspection of rendered PDF pages 10-14 (B01-DN/HN & B02-DN/HN) + arithmetic accounting-identity verification",
+  "expected_metadata": {
+    "company": "Công ty Cổ phần Domenal (DMN)",
+    "period": "Năm 2024",
+    "standard": "VAS",
+    "unit": "VND",
+    "report_period_type": "annual",
+    "report_year": 2024,
+    "report_quarter": null,
+    "required_doc_tags": ["dmn"]
+  },
+  "primary_statement_pages": [10, 11, 12, 13, 14],
+  "line_items": [
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "100",
+      "label": "Tài sản ngắn hạn",
+      "current_period_value": 318266412492,
+      "prior_period_value": 367532969509
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "110",
+      "label": "Tiền và các khoản tương đương tiền",
+      "current_period_value": 551264095,
+      "prior_period_value": 2687845853
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "130",
+      "label": "Các khoản phải thu ngắn hạn",
+      "current_period_value": 204264227824,
+      "prior_period_value": 329768159582
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "131",
+      "label": "Phải thu ngắn hạn của khách hàng",
+      "current_period_value": 144953901493,
+      "prior_period_value": 249933567031
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "132",
+      "label": "Trả trước cho người bán ngắn hạn",
+      "current_period_value": 57702869331,
+      "prior_period_value": 78324005551
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "140",
+      "label": "Hàng tồn kho",
+      "current_period_value": 105218022584,
+      "prior_period_value": 18591312721
+    },
+    {
+      "statement": "B01",
+      "page": 10,
+      "code": "150",
+      "label": "Tài sản ngắn hạn khác",
+      "current_period_value": 8232897989,
+      "prior_period_value": 16485651353
+    },
+    {
+      "statement": "B01",
+      "page": 11,
+      "code": "200",
+      "label": "Tài sản dài hạn",
+      "current_period_value": 259782235856,
+      "prior_period_value": 254743923102
+    },
+    {
+      "statement": "B01",
+      "page": 11,
+      "code": "220",
+      "label": "Tài sản cố định",
+      "current_period_value": 160845766893,
+      "prior_period_value": 111750533730
+    },
+    {
+      "statement": "B01",
+      "page": 11,
+      "code": "270",
+      "label": "Tổng cộng tài sản",
+      "current_period_value": 578048648348,
+      "prior_period_value": 622276892611
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "300",
+      "label": "Nợ phải trả",
+      "current_period_value": 422864626488,
+      "prior_period_value": 470883723511
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "310",
+      "label": "Nợ ngắn hạn",
+      "current_period_value": 252771458240,
+      "prior_period_value": 298590555263
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "314",
+      "label": "Phải trả người lao động",
+      "current_period_value": 3544303410,
+      "prior_period_value": 1093294651
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "320",
+      "label": "Vay và nợ thuê tài chính ngắn hạn",
+      "current_period_value": 203915330761,
+      "prior_period_value": 179998894552
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "330",
+      "label": "Nợ dài hạn",
+      "current_period_value": 170093168248,
+      "prior_period_value": 172293168248
+    },
+    {
+      "statement": "B01",
+      "page": 12,
+      "code": "338",
+      "label": "Vay và nợ thuê tài chính dài hạn",
+      "current_period_value": 163593168248,
+      "prior_period_value": 165793168248
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "400",
+      "label": "Vốn chủ sở hữu",
+      "current_period_value": 155184021860,
+      "prior_period_value": 151393169100
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "411",
+      "label": "Vốn đầu tư của chủ sở hữu",
+      "current_period_value": 125000000000,
+      "prior_period_value": 125000000000
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "421",
+      "label": "Lợi nhuận sau thuế chưa phân phối",
+      "current_period_value": 24209873289,
+      "prior_period_value": 20419020529
+    },
+    {
+      "statement": "B01",
+      "page": 13,
+      "code": "440",
+      "label": "Tổng cộng nguồn vốn",
+      "current_period_value": 578048648348,
+      "prior_period_value": 622276892611
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "01",
+      "label": "Doanh thu bán hàng và cung cấp dịch vụ",
+      "current_period_value": 804254065280,
+      "prior_period_value": 718844770881
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "10",
+      "label": "Doanh thu thuần",
+      "current_period_value": 804254065280,
+      "prior_period_value": 718844770881
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "11",
+      "label": "Giá vốn hàng bán",
+      "current_period_value": 728825178710,
+      "prior_period_value": 685652516092
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "20",
+      "label": "Lợi nhuận gộp",
+      "current_period_value": 75428886570,
+      "prior_period_value": 33192254789
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "21",
+      "label": "Doanh thu hoạt động tài chính",
+      "current_period_value": 4290422666,
+      "prior_period_value": 2350841499
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "22",
+      "label": "Chi phí tài chính",
+      "current_period_value": 28098427431,
+      "prior_period_value": 17779564192
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "25",
+      "label": "Chi phí bán hàng",
+      "current_period_value": 16962261550,
+      "prior_period_value": 623628840
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "26",
+      "label": "Chi phí quản lý doanh nghiệp",
+      "current_period_value": 32041811609,
+      "prior_period_value": 3759335553
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "30",
+      "label": "Lợi nhuận từ hoạt động kinh doanh",
+      "current_period_value": 4281369083,
+      "prior_period_value": 12720730140
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "40",
+      "label": "Lợi nhuận khác",
+      "current_period_value": -238779728,
+      "prior_period_value": -484813754
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "50",
+      "label": "Tổng lợi nhuận kế toán trước thuế",
+      "current_period_value": 4042589355,
+      "prior_period_value": 12235916386
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "51",
+      "label": "Chi phí thuế thu nhập doanh nghiệp hiện hành",
+      "current_period_value": 251736595,
+      "prior_period_value": 5067493574
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "60",
+      "label": "Lợi nhuận sau thuế thu nhập doanh nghiệp",
+      "current_period_value": 3790852760,
+      "prior_period_value": 7168422812
+    },
+    {
+      "statement": "B02",
+      "page": 14,
+      "code": "70",
+      "label": "Lãi cơ bản trên cổ phiếu",
+      "current_period_value": 303,
+      "prior_period_value": 573
+    }
+  ]
+}

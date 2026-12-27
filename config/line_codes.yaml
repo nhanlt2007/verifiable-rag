@@ -1,0 +1,336 @@
+# Controlled financial line-code & label taxonomy for Verifiable RAG structured fact store.
+#
+# Conventions:
+# - VAS Circular 200/2014/TT-BTC & Circular 202/2014/TT-BTC consolidated statement codes.
+# - "Vốn chủ sở hữu" defaults to code 400 (total equity = 410 + 430).
+# - Code 410 (equity excluding funds 430) and equity/profit components (parent owners,
+#   non-controlling interests / lợi ích cổ đông không kiểm soát) are stored as separate rows.
+# - IFRS line items are mapped via controlled normalized label aliases (never arbitrary strings).
+
+schema_version: 1
+
+conventions:
+  default_equity_code: "400"
+  default_equity_label_norm: "von_chu_so_huu_tong"
+  separate_equity_codes:
+    - "410"
+    - "411"
+    - "411a"
+    - "411b"
+    - "412"
+    - "413"
+    - "414"
+    - "415"
+    - "416"
+    - "417"
+    - "418"
+    - "419"
+    - "420"
+    - "421"
+    - "421a"
+    - "421b"
+    - "422"
+    - "429"
+    - "430"
+    - "431"
+    - "432"
+
+vas_codes:
+  B01:
+    "100": { label_norm: "tai_san_ngan_han", display_vi: "Tài sản ngắn hạn" }
+    "110": { label_norm: "tien_va_tuong_duong_tien", display_vi: "Tiền và các khoản tương đương tiền" }
+    "111": { label_norm: "tien", display_vi: "Tiền" }
+    "112": { label_norm: "cac_khoan_tuong_duong_tien", display_vi: "Các khoản tương đương tiền" }
+    "120": { label_norm: "dau_tu_tai_chinh_ngan_han", display_vi: "Đầu tư tài chính ngắn hạn" }
+    "121": { label_norm: "chung_khoan_kinh_doanh", display_vi: "Chứng khoán kinh doanh" }
+    "122": { label_norm: "du_phong_giam_gia_chung_khoan_kinh_doanh", display_vi: "Dự phòng giảm giá chứng khoán kinh doanh" }
+    "123": { label_norm: "dau_tu_nam_giu_den_ngay_dao_han_ngan_han", display_vi: "Đầu tư nắm giữ đến ngày đáo hạn (ngắn hạn)" }
+    "130": { label_norm: "cac_khoan_phai_thu_ngan_han", display_vi: "Các khoản phải thu ngắn hạn" }
+    "131": { label_norm: "phai_thu_ngan_han_cua_khach_hang", display_vi: "Phải thu ngắn hạn của khách hàng" }
+    "132": { label_norm: "tra_truoc_cho_nguoi_ban_ngan_han", display_vi: "Trả trước cho người bán ngắn hạn" }
+    "133": { label_norm: "phai_thu_noi_bo_ngan_han", display_vi: "Phải thu nội bộ ngắn hạn" }
+    "134": { label_norm: "phai_thu_theo_tien_do_ke_hoach_hop_dong", display_vi: "Phải thu theo tiến độ kế hoạch hợp đồng xây dựng" }
+    "135": { label_norm: "phai_thu_ve_cho_vay_ngan_han", display_vi: "Phải thu về cho vay ngắn hạn" }
+    "136": { label_norm: "phai_thu_ngan_han_khac", display_vi: "Phải thu ngắn hạn khác" }
+    "137": { label_norm: "du_phong_phai_thu_ngan_han_kho_doi", display_vi: "Dự phòng phải thu ngắn hạn khó đòi" }
+    "139": { label_norm: "tai_san_thieu_cho_xu_ly", display_vi: "Tài sản thiếu chờ xử lý" }
+    "140": { label_norm: "hang_ton_kho", display_vi: "Hàng tồn kho" }
+    "141": { label_norm: "hang_ton_kho_gia_goc", display_vi: "Hàng tồn kho (giá gốc)" }
+    "149": { label_norm: "du_phong_giam_gia_hang_ton_kho", display_vi: "Dự phòng giảm giá hàng tồn kho" }
+    "150": { label_norm: "tai_san_ngan_han_khac", display_vi: "Tài sản ngắn hạn khác" }
+    "151": { label_norm: "chi_phi_tra_truoc_ngan_han", display_vi: "Chi phí trả trước ngắn hạn" }
+    "152": { label_norm: "thue_gtgt_duoc_khau_tru", display_vi: "Thuế GTGT được khấu trừ" }
+    "153": { label_norm: "thue_va_cac_khoan_khac_phai_thu_nha_nuoc", display_vi: "Thuế và các khoản khác phải thu Nhà nước" }
+    "154": { label_norm: "giao_dich_mua_ban_lai_trai_phieu_chinh_phu", display_vi: "Giao dịch mua bán lại trái phiếu Chính phủ" }
+    "155": { label_norm: "tai_san_ngan_han_khac_chi_tiet", display_vi: "Tài sản ngắn hạn khác (chi tiết)" }
+    "200": { label_norm: "tai_san_dai_han", display_vi: "Tài sản dài hạn" }
+    "210": { label_norm: "cac_khoan_phai_thu_dai_han", display_vi: "Các khoản phải thu dài hạn" }
+    "211": { label_norm: "phai_thu_dai_han_cua_khach_hang", display_vi: "Phải thu dài hạn của khách hàng" }
+    "212": { label_norm: "tra_truoc_cho_nguoi_ban_dai_han", display_vi: "Trả trước cho người bán dài hạn" }
+    "213": { label_norm: "von_kinh_doanh_o_don_vi_truc_thuoc", display_vi: "Vốn kinh doanh ở đơn vị trực thuộc" }
+    "214": { label_norm: "phai_thu_noi_bo_dai_han", display_vi: "Phải thu nội bộ dài hạn" }
+    "215": { label_norm: "phai_thu_ve_cho_vay_dai_han", display_vi: "Phải thu về cho vay dài hạn" }
+    "216": { label_norm: "phai_thu_dai_han_khac", display_vi: "Phải thu dài hạn khác" }
+    "219": { label_norm: "du_phong_phai_thu_dai_han_kho_doi", display_vi: "Dự phòng phải thu dài hạn khó đòi" }
+    "220": { label_norm: "tai_san_co_dinh", display_vi: "Tài sản cố định" }
+    "221": { label_norm: "tai_san_co_dinh_huu_hinh", display_vi: "Tài sản cố định hữu hình" }
+    "222": { label_norm: "tscd_huu_hinh_nguyen_gia", display_vi: "TSCĐ hữu hình - Nguyên giá" }
+    "223": { label_norm: "tscd_huu_hinh_hao_mon_luy_ke", display_vi: "TSCĐ hữu hình - Giá trị hao mòn lũy kế" }
+    "224": { label_norm: "tai_san_co_dinh_thue_tai_chinh", display_vi: "Tài sản cố định thuê tài chính" }
+    "225": { label_norm: "tscd_thue_tai_chinh_nguyen_gia", display_vi: "TSCĐ thuê tài chính - Nguyên giá" }
+    "226": { label_norm: "tscd_thue_tai_chinh_hao_mon_luy_ke", display_vi: "TSCĐ thuê tài chính - Giá trị hao mòn lũy kế" }
+    "227": { label_norm: "tai_san_co_dinh_vo_hinh", display_vi: "Tài sản cố định vô hình" }
+    "228": { label_norm: "tscd_vo_hinh_nguyen_gia", display_vi: "TSCĐ vô hình - Nguyên giá" }
+    "229": { label_norm: "tscd_vo_hinh_hao_mon_luy_ke", display_vi: "TSCĐ vô hình - Giá trị hao mòn lũy kế" }
+    "230": { label_norm: "bat_dong_san_dau_tu", display_vi: "Bất động sản đầu tư" }
+    "231": { label_norm: "bds_dau_tu_nguyen_gia", display_vi: "Bất động sản đầu tư - Nguyên giá" }
+    "232": { label_norm: "bds_dau_tu_hao_mon_luy_ke", display_vi: "Bất động sản đầu tư - Giá trị hao mòn lũy kế" }
+    "240": { label_norm: "tai_san_do_dang_dai_han", display_vi: "Tài sản dở dang dài hạn" }
+    "241": { label_norm: "chi_phi_sxkd_do_dang_dai_han", display_vi: "Chi phí sản xuất, kinh doanh dở dang dài hạn" }
+    "242": { label_norm: "chi_phi_xay_dung_co_ban_do_dang", display_vi: "Chi phí xây dựng cơ bản dở dang" }
+    "250": { label_norm: "dau_tu_tai_chinh_dai_han", display_vi: "Đầu tư tài chính dài hạn" }
+    "251": { label_norm: "dau_tu_vao_cong_ty_con", display_vi: "Đầu tư vào công ty con" }
+    "252": { label_norm: "dau_tu_vao_cong_ty_lien_doanh_lien_ket", display_vi: "Đầu tư vào công ty liên doanh, liên kết" }
+    "253": { label_norm: "dau_tu_gop_von_vao_don_vi_khac", display_vi: "Đầu tư góp vốn vào đơn vị khác" }
+    "254": { label_norm: "du_phong_dau_tu_tai_chinh_dai_han", display_vi: "Dự phòng đầu tư tài chính dài hạn" }
+    "255": { label_norm: "dau_tu_nam_giu_den_ngay_dao_han_dai_han", display_vi: "Đầu tư nắm giữ đến ngày đáo hạn (dài hạn)" }
+    "260": { label_norm: "tai_san_dai_han_khac", display_vi: "Tài sản dài hạn khác" }
+    "261": { label_norm: "chi_phi_tra_truoc_dai_han", display_vi: "Chi phí trả trước dài hạn" }
+    "262": { label_norm: "tai_san_thue_thu_nhap_hoan_lai", display_vi: "Tài sản thuế thu nhập hoãn lại" }
+    "263": { label_norm: "thiet_bi_vat_tu_phu_tung_thay_the_dai_han", display_vi: "Thiết bị, vật tư, phụ tùng thay thế dài hạn" }
+    "268": { label_norm: "tai_san_dai_han_khac_chi_tiet", display_vi: "Tài sản dài hạn khác (chi tiết)" }
+    "269": { label_norm: "loi_the_thuong_mai", display_vi: "Lợi thế thương mại" }
+    "270": { label_norm: "tong_cong_tai_san", display_vi: "Tổng cộng tài sản" }
+    "300": { label_norm: "no_phai_tra", display_vi: "Nợ phải trả" }
+    "310": { label_norm: "no_ngan_han", display_vi: "Nợ ngắn hạn" }
+    "311": { label_norm: "phai_tra_nguoi_ban_ngan_han", display_vi: "Phải trả người bán ngắn hạn" }
+    "312": { label_norm: "nguoi_mua_tra_tien_truoc_ngan_han", display_vi: "Người mua trả tiền trước ngắn hạn" }
+    "313": { label_norm: "thue_va_cac_khoan_phai_nop_nha_nuoc", display_vi: "Thuế và các khoản phải nộp Nhà nước" }
+    "314": { label_norm: "phai_tra_nguoi_lao_dong", display_vi: "Phải trả người lao động" }
+    "315": { label_norm: "chi_phi_phai_tra_ngan_han", display_vi: "Chi phí phải trả ngắn hạn" }
+    "316": { label_norm: "phai_tra_noi_bo_ngan_han", display_vi: "Phải trả nội bộ ngắn hạn" }
+    "317": { label_norm: "phai_tra_theo_tien_do_ke_hoach_hop_dong", display_vi: "Phải trả theo tiến độ kế hoạch hợp đồng xây dựng" }
+    "318": { label_norm: "doanh_thu_chua_thuc_hien_ngan_han", display_vi: "Doanh thu chưa thực hiện ngắn hạn" }
+    "319": { label_norm: "phai_tra_ngan_han_khac", display_vi: "Phải trả ngắn hạn khác" }
+    "320": { label_norm: "vay_va_no_thue_tai_chinh_ngan_han", display_vi: "Vay và nợ thuê tài chính ngắn hạn" }
+    "321": { label_norm: "du_phong_phai_tra_ngan_han", display_vi: "Dự phòng phải trả ngắn hạn" }
+    "322": { label_norm: "quy_khen_thuong_phuc_loi", display_vi: "Quỹ khen thưởng, phúc lợi" }
+    "323": { label_norm: "quy_binh_on_gia", display_vi: "Quỹ bình ổn giá" }
+    "324": { label_norm: "giao_dich_mua_ban_lai_trai_phieu_chinh_phu_no", display_vi: "Giao dịch mua bán lại trái phiếu Chính phủ (nợ)" }
+    "330": { label_norm: "no_dai_han", display_vi: "Nợ dài hạn" }
+    "331": { label_norm: "phai_tra_nguoi_ban_dai_han", display_vi: "Phải trả người bán dài hạn" }
+    "332": { label_norm: "nguoi_mua_tra_tien_truoc_dai_han", display_vi: "Người mua trả tiền trước dài hạn" }
+    "333": { label_norm: "chi_phi_phai_tra_dai_han", display_vi: "Chi phí phải trả dài hạn" }
+    "334": { label_norm: "phai_tra_noi_bo_ve_von_kinh_doanh", display_vi: "Phải trả nội bộ về vốn kinh doanh" }
+    "335": { label_norm: "phai_tra_noi_bo_dai_han", display_vi: "Phải trả nội bộ dài hạn" }
+    "336": { label_norm: "doanh_thu_chua_thuc_hien_dai_han", display_vi: "Doanh thu chưa thực hiện dài hạn" }
+    "337": { label_norm: "phai_tra_dai_han_khac", display_vi: "Phải trả dài hạn khác" }
+    "338": { label_norm: "vay_va_no_thue_tai_chinh_dai_han", display_vi: "Vay và nợ thuê tài chính dài hạn" }
+    "339": { label_norm: "trai_phieu_chuyen_doi", display_vi: "Trái phiếu chuyển đổi" }
+    "340": { label_norm: "co_phieu_uu_dai_no", display_vi: "Cổ phiếu ưu đãi (nợ phải trả)" }
+    "341": { label_norm: "thue_thu_nhap_hoan_lai_phai_tra", display_vi: "Thuế thu nhập hoãn lại phải trả" }
+    "342": { label_norm: "du_phong_phai_tra_dai_han", display_vi: "Dự phòng phải trả dài hạn" }
+    "343": { label_norm: "quy_phat_trien_khoa_hoc_cong_nghe", display_vi: "Quỹ phát triển khoa học và công nghệ" }
+    "400": { label_norm: "von_chu_so_huu_tong", display_vi: "Vốn chủ sở hữu (tổng, mặc định = mã 400)" }
+    "410": { label_norm: "von_chu_so_huu_chi_tiet", display_vi: "Vốn chủ sở hữu (mục I, mã 410)" }
+    "411": { label_norm: "von_gop_cua_chu_so_huu", display_vi: "Vốn góp của chủ sở hữu" }
+    "411a": { label_norm: "co_phieu_pho_thong_co_quyen_bieu_quyet", display_vi: "Cổ phiếu phổ thông có quyền biểu quyết" }
+    "411b": { label_norm: "co_phieu_uu_dai", display_vi: "Cổ phiếu ưu đãi" }
+    "412": { label_norm: "thang_du_von_co_phan", display_vi: "Thặng dư vốn cổ phần" }
+    "413": { label_norm: "quyen_chon_chuyen_doi_trai_phieu", display_vi: "Quyền chọn chuyển đổi trái phiếu" }
+    "414": { label_norm: "von_khac_cua_chu_so_huu", display_vi: "Vốn khác của chủ sở hữu" }
+    "415": { label_norm: "co_phieu_quy", display_vi: "Cổ phiếu quỹ" }
+    "416": { label_norm: "chenh_lech_danh_gia_lai_tai_san", display_vi: "Chênh lệch đánh giá lại tài sản" }
+    "417": { label_norm: "chenh_lech_ty_gia_hoi_doai", display_vi: "Chênh lệch tỷ giá hối đoái" }
+    "418": { label_norm: "quy_dau_tu_phat_trien", display_vi: "Quỹ đầu tư phát triển" }
+    "419": { label_norm: "quy_ho_tro_sap_xep_doanh_nghiep", display_vi: "Quỹ hỗ trợ sắp xếp doanh nghiệp" }
+    "420": { label_norm: "quy_khac_thuoc_von_chu_so_huu", display_vi: "Quỹ khác thuộc vốn chủ sở hữu" }
+    "421": { label_norm: "loi_nhuan_sau_thue_chua_phan_phoi", display_vi: "Lợi nhuận sau thuế chưa phân phối" }
+    "421a": { label_norm: "lnst_chua_phan_phoi_luy_ke_ky_truoc", display_vi: "LNST chưa phân phối lũy kế đến cuối kỳ trước" }
+    "421b": { label_norm: "lnst_chua_phan_phoi_ky_nay", display_vi: "LNST chưa phân phối kỳ này" }
+    "422": { label_norm: "nguon_von_dau_tu_xdcb", display_vi: "Nguồn vốn đầu tư XDCB" }
+    "429": { label_norm: "loi_ich_co_dong_khong_kiem_soat", display_vi: "Lợi ích cổ đông không kiểm soát" }
+    "430": { label_norm: "nguon_kinh_phi_va_quy_khac", display_vi: "Nguồn kinh phí và quỹ khác" }
+    "431": { label_norm: "nguon_kinh_phi", display_vi: "Nguồn kinh phí" }
+    "432": { label_norm: "nguon_kinh_phi_da_hinh_thanh_tscd", display_vi: "Nguồn kinh phí đã hình thành TSCĐ" }
+    "440": { label_norm: "tong_cong_nguon_von", display_vi: "Tổng cộng nguồn vốn" }
+    "500": { label_norm: "loi_ich_co_dong_khong_kiem_soat", display_vi: "Lợi ích cổ đông không kiểm soát (mã 500 mẫu cũ)" }
+
+  B02:
+    "01": { label_norm: "doanh_thu_ban_hang_va_ccdv", display_vi: "Doanh thu bán hàng và cung cấp dịch vụ" }
+    "02": { label_norm: "cac_khoan_giam_tru_doanh_thu", display_vi: "Các khoản giảm trừ doanh thu" }
+    "10": { label_norm: "doanh_thu_thuan", display_vi: "Doanh thu thuần về bán hàng và cung cấp dịch vụ" }
+    "11": { label_norm: "gia_von_hang_ban", display_vi: "Giá vốn hàng bán" }
+    "20": { label_norm: "loi_nhuan_gop", display_vi: "Lợi nhuận gộp về bán hàng và cung cấp dịch vụ" }
+    "21": { label_norm: "doanh_thu_hoat_dong_tai_chinh", display_vi: "Doanh thu hoạt động tài chính" }
+    "22": { label_norm: "chi_phi_tai_chinh", display_vi: "Chi phí tài chính" }
+    "23": { label_norm: "chi_phi_lai_vay", display_vi: "Chi phí lãi vay" }
+    "24": { label_norm: "phan_lai_lo_trong_cong_ty_lien_doanh_lien_ket", display_vi: "Phần lãi/(lỗ) trong công ty liên doanh, liên kết" }
+    "25": { label_norm: "chi_phi_ban_hang", display_vi: "Chi phí bán hàng" }
+    "26": { label_norm: "chi_phi_quan_ly_doanh_nghiep", display_vi: "Chi phí quản lý doanh nghiệp" }
+    "30": { label_norm: "loi_nhuan_thuan_tu_hdkd", display_vi: "Lợi nhuận thuần từ hoạt động kinh doanh" }
+    "31": { label_norm: "thu_nhap_khac", display_vi: "Thu nhập khác" }
+    "32": { label_norm: "chi_phi_khac", display_vi: "Chi phí khác" }
+    "40": { label_norm: "loi_nhuan_khac", display_vi: "Lợi nhuận khác" }
+    "45": { label_norm: "phan_lai_lo_lien_doanh_lien_ket_45", display_vi: "Phần lãi/(lỗ) trong công ty liên doanh, liên kết (mã 45)" }
+    "50": { label_norm: "tong_loi_nhuan_ke_toan_truoc_thue", display_vi: "Tổng lợi nhuận kế toán trước thuế" }
+    "51": { label_norm: "chi_phi_thue_tndn_hien_hanh", display_vi: "Chi phí thuế TNDN hiện hành" }
+    "52": { label_norm: "chi_phi_thue_tndn_hoan_lai", display_vi: "Chi phí thuế TNDN hoãn lại" }
+    "60": { label_norm: "loi_nhuan_sau_thue_tndn", display_vi: "Lợi nhuận sau thuế thu nhập doanh nghiệp" }
+    "61": { label_norm: "loi_nhuan_sau_thue_cong_ty_me", display_vi: "Lợi nhuận sau thuế của công ty mẹ" }
+    "62": { label_norm: "loi_nhuan_sau_thue_co_dong_khong_kiem_soat", display_vi: "Lợi nhuận sau thuế của cổ đông không kiểm soát" }
+    "70": { label_norm: "lai_co_ban_tren_co_phieu", display_vi: "Lãi cơ bản trên cổ phiếu" }
+    "71": { label_norm: "lai_suy_giam_tren_co_phieu", display_vi: "Lãi suy giảm trên cổ phiếu" }
+
+  B03:
+    "01": { label_norm: "b03_line_01_pbt_or_cash_receipts", display_vi: "Lợi nhuận trước thuế / Tiền thu từ bán hàng" }
+    "02": { label_norm: "b03_line_02_depreciation_or_supplier_payments", display_vi: "Khấu hao TSCĐ / Tiền chi trả người cung cấp" }
+    "03": { label_norm: "b03_line_03_provisions_or_employee_payments", display_vi: "Các khoản dự phòng / Tiền chi trả người lao động" }
+    "04": { label_norm: "b03_line_04_fx_or_interest_paid", display_vi: "Lãi lỗ chênh lệch tỷ giá / Tiền lãi vay đã trả" }
+    "05": { label_norm: "b03_line_05_investing_pl_or_tax_paid", display_vi: "Lãi lỗ hoạt động đầu tư / Thuế TNDN đã nộp" }
+    "06": { label_norm: "b03_line_06_interest_expense_or_other_receipts", display_vi: "Chi phí lãi vay / Tiền thu khác từ HĐKD" }
+    "07": { label_norm: "b03_line_07_other_adjustments_or_other_payments", display_vi: "Các khoản điều chỉnh khác / Tiền chi khác cho HĐKD" }
+    "08": { label_norm: "b03_loi_nhuan_truoc_thay_doi_von_luu_dong", display_vi: "Lợi nhuận từ HĐKD trước thay đổi vốn lưu động" }
+    "09": { label_norm: "b03_thay_doi_cac_khoan_phai_thu", display_vi: "Tăng/giảm các khoản phải thu" }
+    "10": { label_norm: "b03_thay_doi_hang_ton_kho", display_vi: "Tăng/giảm hàng tồn kho" }
+    "11": { label_norm: "b03_thay_doi_cac_khoan_phai_tra", display_vi: "Tăng/giảm các khoản phải trả" }
+    "12": { label_norm: "b03_thay_doi_chi_phi_tra_truoc", display_vi: "Tăng/giảm chi phí trả trước" }
+    "13": { label_norm: "b03_thay_doi_chung_khoan_kinh_doanh", display_vi: "Tăng/giảm chứng khoán kinh doanh" }
+    "14": { label_norm: "b03_tien_lai_vay_da_tra", display_vi: "Tiền lãi vay đã trả" }
+    "15": { label_norm: "b03_thue_tndn_da_nop", display_vi: "Thuế thu nhập doanh nghiệp đã nộp" }
+    "16": { label_norm: "b03_tien_thu_khac_hdkd", display_vi: "Tiền thu khác từ hoạt động kinh doanh" }
+    "17": { label_norm: "b03_tien_chi_khac_hdkd", display_vi: "Tiền chi khác cho hoạt động kinh doanh" }
+    "20": { label_norm: "luu_chuyen_tien_thuan_tu_hdkd", display_vi: "Lưu chuyển tiền thuần từ hoạt động kinh doanh" }
+    "21": { label_norm: "b03_tien_chi_mua_sam_tscd", display_vi: "Tiền chi để mua sắm, xây dựng TSCĐ" }
+    "22": { label_norm: "b03_tien_thu_thanh_ly_tscd", display_vi: "Tiền thu từ thanh lý, nhượng bán TSCĐ" }
+    "23": { label_norm: "b03_tien_chi_cho_vay_mua_cong_cu_no", display_vi: "Tiền chi cho vay, mua các công cụ nợ" }
+    "24": { label_norm: "b03_tien_thu_hoi_cho_vay", display_vi: "Tiền thu hồi cho vay, bán lại công cụ nợ" }
+    "25": { label_norm: "b03_tien_chi_dau_tu_gop_von", display_vi: "Tiền chi đầu tư góp vốn vào đơn vị khác" }
+    "26": { label_norm: "b03_tien_thu_hoi_dau_tu_gop_von", display_vi: "Tiền thu hồi đầu tư góp vốn vào đơn vị khác" }
+    "27": { label_norm: "b03_tien_thu_lai_cho_vay_co_tuc", display_vi: "Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia" }
+    "28": { label_norm: "b03_tien_chi_loi_ich_cd_khong_kiem_soat", display_vi: "Tiền chi lợi ích cổ đông không kiểm soát" }
+    "30": { label_norm: "luu_chuyen_tien_thuan_tu_hddt", display_vi: "Lưu chuyển tiền thuần từ hoạt động đầu tư" }
+    "31": { label_norm: "b03_tien_thu_phat_hanh_co_phieu", display_vi: "Tiền thu từ phát hành cổ phiếu, nhận vốn góp" }
+    "32": { label_norm: "b03_tien_tra_lai_von_gop_mua_co_phieu", display_vi: "Tiền trả lại vốn góp, mua lại cổ phiếu" }
+    "33": { label_norm: "b03_tien_thu_tu_di_vay", display_vi: "Tiền thu từ đi vay" }
+    "34": { label_norm: "b03_tien_tra_no_goc_vay", display_vi: "Tiền trả nợ gốc vay" }
+    "35": { label_norm: "b03_tien_tra_no_goc_thue_tai_chinh", display_vi: "Tiền trả nợ gốc thuê tài chính" }
+    "36": { label_norm: "b03_co_tuc_loi_nhuan_da_tra", display_vi: "Cổ tức, lợi nhuận đã trả cho chủ sở hữu" }
+    "40": { label_norm: "luu_chuyen_tien_thuan_tu_hdtc", display_vi: "Lưu chuyển tiền thuần từ hoạt động tài chính" }
+    "50": { label_norm: "luu_chuyen_tien_thuan_trong_ky", display_vi: "Lưu chuyển tiền thuần trong kỳ" }
+    "60": { label_norm: "tien_va_tuong_duong_tien_dau_ky", display_vi: "Tiền và tương đương tiền đầu kỳ" }
+    "61": { label_norm: "anh_huong_thay_doi_ty_gia_tien", display_vi: "Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ" }
+    "70": { label_norm: "tien_va_tuong_duong_tien_cuoi_ky", display_vi: "Tiền và tương đương tiền cuối kỳ" }
+
+# Controlled IFRS label dictionary (normalized ASCII without diacritics -> canonical label_norm & code)
+# Section-scoped keys ("section::label") take precedence over generic keys when labels repeat across sections.
+ifrs_labels:
+  IFRS_BS:
+    "tai san ngan han": { line_code: "IFRS_BS_100", label_norm: "tai_san_ngan_han" }
+    "tien va cac khoan tuong duong tien": { line_code: "IFRS_BS_110", label_norm: "tien_va_tuong_duong_tien" }
+    "current_assets::cac khoan dau tu khac": { line_code: "IFRS_BS_120", label_norm: "dau_tu_tai_chinh_ngan_han" }
+    "current_assets::phai thu khach hang va phai thu khac": { line_code: "IFRS_BS_130", label_norm: "cac_khoan_phai_thu_ngan_han" }
+    "hang ton kho": { line_code: "IFRS_BS_140", label_norm: "hang_ton_kho" }
+    "tai san dai han": { line_code: "IFRS_BS_200", label_norm: "tai_san_dai_han" }
+    "non_current_assets::cac khoan dau tu khac": { line_code: "IFRS_BS_250", label_norm: "dau_tu_tai_chinh_dai_han" }
+    "non_current_assets::phai thu khach hang va phai thu khac": { line_code: "IFRS_BS_210", label_norm: "cac_khoan_phai_thu_dai_han" }
+    "quyen su dung tai san": { line_code: "IFRS_BS_ROU", label_norm: "quyen_su_dung_tai_san" }
+    "nha xuong may moc va thiet bi": { line_code: "IFRS_BS_PPE", label_norm: "nha_xuong_may_moc_thiet_bi" }
+    "tai san sinh hoc": { line_code: "IFRS_BS_BIO", label_norm: "tai_san_sinh_hoc" }
+    "tai san vo hinh va loi the thuong mai": { line_code: "IFRS_BS_INTANG", label_norm: "tai_san_vo_hinh_va_loi_the_thuong_mai" }
+    "bat dong san dau tu": { line_code: "IFRS_BS_IP", label_norm: "bat_dong_san_dau_tu" }
+    "dau tu von duoc hach toan theo": { line_code: "IFRS_BS_EQINV", label_norm: "dau_tu_hach_toan_theo_pp_vcsh" }
+    "dau tu von duoc hach toan theo phuong phap von chu so huu": { line_code: "IFRS_BS_EQINV", label_norm: "dau_tu_hach_toan_theo_pp_vcsh" }
+    "tai san thue thu nhap hoan lai": { line_code: "IFRS_BS_DTA", label_norm: "tai_san_thue_thu_nhap_hoan_lai" }
+    "phuong phap von chu so huu tai san thue thu nhap hoan lai": { line_code: "IFRS_BS_DTA", label_norm: "tai_san_thue_thu_nhap_hoan_lai" }
+    "tong tai san": { line_code: "IFRS_BS_270", label_norm: "tong_cong_tai_san" }
+    "no phai tra": { line_code: "IFRS_BS_300", label_norm: "no_phai_tra" }
+    "no ngan han": { line_code: "IFRS_BS_310", label_norm: "no_ngan_han" }
+    "vay ngan han": { line_code: "IFRS_BS_320", label_norm: "vay_ngan_han" }
+    "current_liabilities::phai tra nguoi ban va phai tra khac": { line_code: "IFRS_BS_311", label_norm: "phai_tra_nguoi_ban_ngan_han" }
+    "current_liabilities::no thue tai san": { line_code: "IFRS_BS_LEASE_CUR", label_norm: "no_thue_tai_san_ngan_han" }
+    "thue thu nhap doanh nghiep phai nop": { line_code: "IFRS_BS_CIT", label_norm: "thue_tndn_phai_nop" }
+    "thue phai nop khac": { line_code: "IFRS_BS_OTAX", label_norm: "thue_phai_nop_khac" }
+    "nguoi mua tra tien truoc": { line_code: "IFRS_BS_ADV", label_norm: "nguoi_mua_tra_tien_truoc_ngan_han" }
+    "no dai han": { line_code: "IFRS_BS_330", label_norm: "no_dai_han" }
+    "vay dai han": { line_code: "IFRS_BS_338", label_norm: "vay_dai_han" }
+    "non_current_liabilities::phai tra nguoi ban va phai tra khac": { line_code: "IFRS_BS_331", label_norm: "phai_tra_nguoi_ban_dai_han" }
+    "non_current_liabilities::no thue tai san": { line_code: "IFRS_BS_LEASE_NC", label_norm: "no_thue_tai_san_dai_han" }
+    "du phong tro cap thoi viec": { line_code: "IFRS_BS_SEV", label_norm: "du_phong_tro_cap_thoi_viec" }
+    "thue thu nhap hoan lai phai tra": { line_code: "IFRS_BS_DTL", label_norm: "thue_thu_nhap_hoan_lai_phai_tra" }
+    "von chu so huu": { line_code: "IFRS_BS_400", label_norm: "von_chu_so_huu_tong" }
+    "von chu so huu cua co dong cong ty": { line_code: "IFRS_BS_400_OWNERS", label_norm: "von_chu_so_huu_cong_ty_me" }
+    "von co phan": { line_code: "IFRS_BS_411", label_norm: "von_gop_cua_chu_so_huu" }
+    "thang du von co phan": { line_code: "IFRS_BS_412", label_norm: "thang_du_von_co_phan" }
+    "von khac cua chu so huu": { line_code: "IFRS_BS_414", label_norm: "von_khac_cua_chu_so_huu" }
+    "chenh lech gia tri hop ly": { line_code: "IFRS_BS_FV_RES", label_norm: "chenh_lech_gia_tri_hop_ly" }
+    "chenh lech quy doi tien te": { line_code: "IFRS_BS_FX_RES", label_norm: "chenh_lech_ty_gia_hoi_doai" }
+    "cac quy khac": { line_code: "IFRS_BS_OTHER_RES", label_norm: "quy_khac_thuoc_von_chu_so_huu" }
+    "loi nhuan chua phan phoi": { line_code: "IFRS_BS_421", label_norm: "loi_nhuan_sau_thue_chua_phan_phoi" }
+    "loi ich co dong khong kiem soat": { line_code: "IFRS_BS_429", label_norm: "loi_ich_co_dong_khong_kiem_soat" }
+    "tong no phai tra va von chu so huu": { line_code: "IFRS_BS_440", label_norm: "tong_cong_nguon_von" }
+
+  IFRS_IS:
+    "doanh thu": { line_code: "IFRS_IS_10", label_norm: "doanh_thu_thuan" }
+    "gia von hang ban va dich vu cung cap": { line_code: "IFRS_IS_11", label_norm: "gia_von_hang_ban" }
+    "loi nhuan gop": { line_code: "IFRS_IS_20", label_norm: "loi_nhuan_gop" }
+    "thu nhap khac": { line_code: "IFRS_IS_31", label_norm: "thu_nhap_khac" }
+    "chi phi ban hang": { line_code: "IFRS_IS_25", label_norm: "chi_phi_ban_hang" }
+    "chi phi quan ly doanh nghiep": { line_code: "IFRS_IS_26", label_norm: "chi_phi_quan_ly_doanh_nghiep" }
+    "chi phi khac": { line_code: "IFRS_IS_32", label_norm: "chi_phi_khac" }
+    "loi nhuan tu hoat dong kinh doanh": { line_code: "IFRS_IS_30", label_norm: "loi_nhuan_thuan_tu_hdkd" }
+    "doanh thu hoat dong tai chinh": { line_code: "IFRS_IS_21", label_norm: "doanh_thu_hoat_dong_tai_chinh" }
+    "chi phi tai chinh": { line_code: "IFRS_IS_22", label_norm: "chi_phi_tai_chinh" }
+    "thu nhap tai chinh thuan": { line_code: "IFRS_IS_FIN_NET", label_norm: "thu_nhap_tai_chinh_thuan" }
+    "lai/ lo duoc chia tu phan dau tu von": { line_code: "IFRS_IS_24", label_norm: "phan_lai_lo_trong_cong_ty_lien_doanh_lien_ket" }
+    "lai/ lo duoc chia tu phan dau tu von duoc hach toan theo phuong phap von chu so huu": { line_code: "IFRS_IS_24", label_norm: "phan_lai_lo_trong_cong_ty_lien_doanh_lien_ket" }
+    "loi nhuan truoc thue": { line_code: "IFRS_IS_50", label_norm: "tong_loi_nhuan_ke_toan_truoc_thue" }
+    "thue thu nhap doanh nghiep": { line_code: "IFRS_IS_TAX", label_norm: "chi_phi_thue_tndn_tong" }
+    "loi nhuan thuan": { line_code: "IFRS_IS_60", label_norm: "loi_nhuan_sau_thue_tndn" }
+    "cac khoan dau tu von fvoci - thay doi thuan trong gia tri hop ly": { line_code: "IFRS_OCI_FVOCI", label_norm: "oci_fvoci_thay_doi_gia_tri_hop_ly" }
+    "hoat dong o nuoc ngoai - chenh lech quy doi ngoai te": { line_code: "IFRS_OCI_FX", label_norm: "oci_chenh_lech_quy_doi_ngoai_te" }
+    "tong cac nhom thu nhap": { line_code: "IFRS_OCI_TOTAL", label_norm: "tong_thu_nhap_toan_dien" }
+    "tong thu nhap toan dien": { line_code: "IFRS_OCI_TOTAL_ALLOC", label_norm: "tong_thu_nhap_toan_dien" }
+    "profit_alloc::co dong cong ty": { line_code: "IFRS_IS_61", label_norm: "loi_nhuan_sau_thue_cong_ty_me" }
+    "profit_alloc::co dong khong kiem soat": { line_code: "IFRS_IS_62", label_norm: "loi_nhuan_sau_thue_co_dong_khong_kiem_soat" }
+    "profit_alloc::loi nhuan thuan": { line_code: "IFRS_IS_60_ALLOC", label_norm: "loi_nhuan_sau_thue_tndn" }
+    "oci_alloc::chu so huu cua cong ty": { line_code: "IFRS_OCI_OWNERS", label_norm: "tong_thu_nhap_toan_dien_cong_ty_me" }
+    "oci_alloc::loi ich co dong khong kiem soat": { line_code: "IFRS_OCI_NCI", label_norm: "tong_thu_nhap_toan_dien_nci" }
+    "lai co ban tren co phieu vnd": { line_code: "IFRS_IS_70", label_norm: "lai_co_ban_tren_co_phieu" }
+
+  IFRS_CF:
+    "loi nhuan truoc thue": { line_code: "IFRS_CF_01", label_norm: "tong_loi_nhuan_ke_toan_truoc_thue" }
+    "khau hao va phan bo": { line_code: "IFRS_CF_DEP", label_norm: "khau_hao_va_phan_bo" }
+    "cac khoan du phong": { line_code: "IFRS_CF_PROV", label_norm: "cac_khoan_du_phong" }
+    "lai /lo chenh lech ty gia do danh gia lai cac khoan muc tien te co goc ngoai te": { line_code: "IFRS_CF_FX_ADJ", label_norm: "chenh_lech_ty_gia_dieu_chinh" }
+    "lo tu thanh ly va xoa so nha xuong may moc thiet bi va tai san sinh hoc": { line_code: "IFRS_CF_DISP", label_norm: "lo_thanh_ly_tai_san" }
+    "chi phi lai vay": { line_code: "IFRS_CF_INT", label_norm: "chi_phi_lai_vay" }
+    "thu nhap tu co tuc lai tien gui va hoat dong dau tu khac": { line_code: "IFRS_CF_DIV_INC", label_norm: "thu_nhap_co_tuc_lai_tien_gui" }
+    "lai /lo duoc chia tu phan dau tu von duoc hach toan theo phuong phap von chu so huu": { line_code: "IFRS_CF_EQ_SHARE", label_norm: "phan_lai_lo_trong_cong_ty_lien_doanh_lien_ket" }
+    "loi nhuan tu hoat dong kinh doanh truoc nhung thay doi von luu dong": { line_code: "IFRS_CF_08", label_norm: "b03_loi_nhuan_truoc_thay_doi_von_luu_dong" }
+    "bien dong cac khoan phai thu": { line_code: "IFRS_CF_09", label_norm: "b03_thay_doi_cac_khoan_phai_thu" }
+    "bien dong hang ton kho": { line_code: "IFRS_CF_10", label_norm: "b03_thay_doi_hang_ton_kho" }
+    "bien dong cac khoan phai tra va no phai tra khac": { line_code: "IFRS_CF_11", label_norm: "b03_thay_doi_cac_khoan_phai_tra" }
+    "tien lai vay da tra": { line_code: "IFRS_CF_14", label_norm: "b03_tien_lai_vay_da_tra" }
+    "thue thu nhap doanh nghiep da nop": { line_code: "IFRS_CF_15", label_norm: "b03_thue_tndn_da_nop" }
+    "luu chuyen tien thuan tu hoat dong kinh doanh": { line_code: "IFRS_CF_20", label_norm: "luu_chuyen_tien_thuan_tu_hdkd" }
+    "tien chi mua nha xuong may moc va thiet bi tai san vo hinh va tai san sinh hoc": { line_code: "IFRS_CF_21", label_norm: "b03_tien_chi_mua_sam_tscd" }
+    "tien thu tu thanh ly nha xuong may moc va thiet bi va tai san sinh hoc": { line_code: "IFRS_CF_22", label_norm: "b03_tien_thu_thanh_ly_tscd" }
+    "tien chi dau tu gop von vao cac don vi khac": { line_code: "IFRS_CF_25", label_norm: "b03_tien_chi_dau_tu_gop_von" }
+    "tien thu hoi dau tu gop von vao cac don vi khac": { line_code: "IFRS_CF_26", label_norm: "b03_tien_thu_hoi_dau_tu_gop_von" }
+    "tien chi tien gui co ky han - thuan": { line_code: "IFRS_CF_TD", label_norm: "tien_chi_tien_gui_co_ky_han_thuan" }
+    "tien thu lai tien gui va co tuc": { line_code: "IFRS_CF_27", label_norm: "b03_tien_thu_lai_cho_vay_co_tuc" }
+    "luu chuyen tien thuan tu hoat dong dau tu": { line_code: "IFRS_CF_30", label_norm: "luu_chuyen_tien_thuan_tu_hddt" }
+    "tien nhan gop von cua co dong khong kiem soat vao mot cong ty con": { line_code: "IFRS_CF_31", label_norm: "b03_tien_thu_phat_hanh_co_phieu" }
+    "tien hoan tra von gop cho co dong khong kiem soat cua cong ty con da giai the": { line_code: "IFRS_CF_32", label_norm: "b03_tien_tra_lai_von_gop_mua_co_phieu" }
+    "tien thu tu di vay": { line_code: "IFRS_CF_33", label_norm: "b03_tien_thu_tu_di_vay" }
+    "tien chi tra no goc vay": { line_code: "IFRS_CF_34", label_norm: "b03_tien_tra_no_goc_vay" }
+    "tien chi tra no thue tai san": { line_code: "IFRS_CF_35", label_norm: "b03_tien_tra_no_goc_thue_tai_chinh" }
+    "tien chi tra co tuc": { line_code: "IFRS_CF_36", label_norm: "b03_co_tuc_loi_nhuan_da_tra" }
+    "tien chi tra co tuc cua cac cong ty con chia cho co dong khong kiem soat": { line_code: "IFRS_CF_36_NCI", label_norm: "co_tuc_da_tra_co_dong_khong_kiem_soat" }
+    "luu chuyen tien thuan tu hoat dong tai chinh": { line_code: "IFRS_CF_40", label_norm: "luu_chuyen_tien_thuan_tu_hdtc" }
+    "luu chuyen tien thuan trong nam": { line_code: "IFRS_CF_50", label_norm: "luu_chuyen_tien_thuan_trong_ky" }
+    "tien va cac khoan tuong duong tien dau nam": { line_code: "IFRS_CF_60", label_norm: "tien_va_tuong_duong_tien_dau_ky" }
+    "anh huong cua thay doi ty gia doi voi tien va cac khoan tuong duong tien": { line_code: "IFRS_CF_61", label_norm: "anh_huong_thay_doi_ty_gia_tien" }
+    "chenh lech quy doi tien te": { line_code: "IFRS_CF_FX_TRANS", label_norm: "chenh_lech_quy_doi_tien_te_lctt" }
+    "tien va cac khoan tuong duong tien cuoi nam": { line_code: "IFRS_CF_70", label_norm: "tien_va_tuong_duong_tien_cuoi_ky" }

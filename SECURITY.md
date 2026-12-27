@@ -1,0 +1,7 @@
+# Security and data boundaries
+
+- Run the local example with a fresh RAG_API_KEY, LLM_PROVIDER=facts and a loopback bind. The facts path uses local SQLite and does not invoke a language model. Production and staging require an API key. Development mode permits requests without a key. Do not expose development mode or the sample Space service to untrusted networks.
+- The browser keeps a supplied key in page memory and drops a legacy session storage entry. The main API accepts bounded JSON requests, checks the browser origin, rate limits queries and supports a separate metrics token. Production metrics are unavailable without that token. Keep proxy trust and raw query logging disabled unless you understand the deployment boundary.
+- Keep .env, private reports, raw OCR dumps, database files, logs and backups out of Git. The repository includes a curated historical dataset and QA benchmark traces. Do not ingest confidential statements into an external model without permission. Review the API provider, retention policy and charges before enabling generation.
+- The example Docker mapping binds to IPv4 loopback. Create the database on the host before starting Compose. Use a fresh working directory for untrusted PDF parsing and keep parsers current. A local scan cannot establish that a later deployment is secure.
+- Report security issues privately to the repository owner. Do not post credentials or personal financial data in public issues.

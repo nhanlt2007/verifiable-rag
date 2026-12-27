@@ -1,0 +1,29 @@
+# Secrets & environment
+.env
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Binary / regenerable data stores & runtime logs
+data/raw/
+data/qdrant_db/
+data/llm_cache/
+data/facts.db
+data/facts.db-wal
+data/facts.db-shm
+data/*.lock
+logs/
+backups/
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+.ruff_cache/
+data/processed/

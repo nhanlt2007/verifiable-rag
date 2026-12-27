@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifiable RAG — Hỏi-Đáp Báo cáo Tài chính Có Kiểm Chứng</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Verifiable RAG</h1>
+          <p class="brand-subtitle">Hỏi-đáp Báo cáo Tài chính Việt Nam Có Kiểm Chứng Số Liệu (0 False Accept)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="healthPill" class="health-pill" role="status" aria-live="polite" title="Trạng thái dịch vụ từ GET /health">
+          <span class="health-dot"></span>
+          <span id="healthText">Đang kiểm tra /health…</span>
+        </div>
+        <a class="icon-btn" href="/docs" target="_blank" rel="noopener noreferrer">Swagger /docs</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Chuyển giao diện sáng/tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Query Composer -->
+    <section class="card composer-card" aria-label="Đặt câu hỏi tài chính">
+      <div class="composer-label-row">
+        <label for="questionInput" class="composer-label">Nhập câu hỏi tra cứu Báo cáo Tài chính (VAS &amp; IFRS)</label>
+        <div class="threshold-control" title="Ngưỡng điểm Cross-Encoder tối thiểu (mặc định 0.50)">
+          <span>min_rerank_score</span>
+          <input id="thresholdRange" type="range" min="0.10" max="0.90" step="0.05" value="0.50" />
+          <span id="thresholdValue" class="threshold-value">0.50</span>
+        </div>
+      </div>
+
+      <form id="queryForm" class="query-form" action="/query" method="post">
+        <div class="input-wrap">
+          <textarea
+            id="questionInput"
+            name="question"
+            class="query-input"
+            rows="2"
+            maxlength="1000"
+            required
+            placeholder="Ví dụ: Tài sản ngắn hạn của ITC tại ngày 31/12/2024 là bao nhiêu? (Nhấn Enter để gửi, Shift+Enter xuống dòng)"
+          ></textarea>
+          <button id="submitBtn" class="submit-btn" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="submitBtnText">Tra cứu &amp; Kiểm chứng</span>
+          </button>
+        </div>
+
+        <div class="presets-row" aria-label="Câu hỏi mẫu bấm 1 click">
+          <button
+            type="button"
+            class="preset-btn"
+            data-preset="exact"
+            data-question="Tài sản ngắn hạn của ITC tại ngày 31/12/2024 là bao nhiêu?"
+          >
+            <span class="preset-tag exact">● 1. Tra cứu số gốc (Exact)</span>
+            <span class="preset-text">Tài sản ngắn hạn của ITC tại ngày 31/12/2024 là bao nhiêu?</span>
+          </button>
+
+          <button
+            type="button"
+            class="preset-btn"
+            data-preset="derived"
+            data-question="Tài sản ngắn hạn của Savico tại ngày 30/09/2024 tăng bao nhiêu so với đầu năm?"
+          >
+            <span class="preset-tag derived">● 2. So sánh / Số dẫn xuất (Derived)</span>
+            <span class="preset-text">Tài sản ngắn hạn của Savico tại ngày 30/09/2024 tăng bao nhiêu so với đầu năm?</span>
+          </button>
+
+          <button
+            type="button"
+            class="preset-btn"
+            data-preset="trap"
+            data-question="Doanh thu thuần cả năm 2023 của MWG theo báo cáo năm là bao nhiêu?"
+          >
+            <span class="preset-tag trap">● 3. Bẫy lệch kỳ / công ty (Guardrail)</span>
+            <span class="preset-text">Doanh thu thuần cả năm 2023 của MWG theo báo cáo năm là bao nhiêu?</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Optional API Key Bar (auto-shown only when server enforces RAG_API_KEY -> 401) -->
+    <div id="apiKeyBar" class="card api-key-bar hidden">
+      <label for="apiKeyInput" class="api-key-label">X-API-Key:</label>
+      <input
+        id="apiKeyInput"
+        class="api-key-input"
+        type="password"
+        autocomplete="off"
+        placeholder="Nhập khóa xác thực API (chỉ giữ đến khi tải lại trang)"
+      />
+      <button id="saveApiKeyBtn" type="button" class="icon-btn">Dùng khóa</button>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+    <!-- Welcome / Empty State -->
+    <section id="emptyState" class="card empty-state" aria-label="Tổng quan cơ chế kiểm chứng">
+      <div class="feature-box">
+        <h3>1. Hybrid Search &amp; Cô lập Phạm vi</h3>
+        <p>Kết hợp Dense (multilingual-e5-base) + BM25 + RRF + Cross-Encoder (bge-reranker-v2-m3), tự động cô lập công ty/kỳ báo cáo qua EntityRegistry động và hỗ trợ Q4 khớp cuối năm.</p>
+      </div>
+      <div class="feature-box">
+        <h3>2. Guardrail 5 Tầng Chống Bịa</h3>
+        <p>Mọi số liệu xuất ra đều qua verify_numbers() đối chiếu số gốc (exact), công thức dẫn xuất (derived) và nhãn hàng bảng Markdown để chặn tráo chỉ tiêu.</p>
+      </div>
+      <div class="feature-box">
+        <h3>3. Đối Chiếu Nguồn &amp; Telemetry</h3>
+        <p>Mở từng trích dẫn [source_file | p.X | chunk_id] để kiểm tra trực tiếp bảng nguồn gốc, cùng độ trễ, lượng token và chi phí API theo thời gian thực.</p>
+      </div>
+    </section>
+
+    <!-- Loading Skeleton -->
+    <section id="loadingSkeleton" class="skeleton-grid hidden" aria-busy="true" aria-label="Đang truy vấn và kiểm chứng">
+      <div class="card skeleton-card">
+        <div class="skel-line skel-w36-h24"></div>
+        <div class="skel-line skel-w96"></div>
+        <div class="skel-line skel-w88"></div>
+        <div class="skel-line skel-w72"></div>
+        <div class="skel-line skel-w100-h42"></div>
+      </div>
+      <div class="card skeleton-card">
+        <div class="skel-line skel-w55-h22"></div>
+        <div class="skel-line skel-w100-h34"></div>
+        <div class="skel-line skel-w100-h34"></div>
+        <div class="skel-line skel-w80-h34"></div>
+      </div>
+    </section>
+
+    <!-- Results Workspace -->
+    <section id="resultSection" class="result-grid hidden" aria-live="polite">
+      <!-- Left Column: Answer + Citations + Telemetry -->
+      <article class="card">
+        <div class="panel-header">
+          <div class="status-group">
+            <span id="statusBadge" class="status-badge verified">Verified</span>
+            <span id="reasonChip" class="reason-chip hidden"></span>
+          </div>
+          <span id="questionEcho" class="reason-chip question-echo"></span>
+        </div>
+
+        <div class="panel-body">
+          <div id="answerBox" class="answer-box"></div>
+
+          <div class="section-divider">
+            <span class="section-label">Trích dẫn nguồn đã xác minh (<span id="citationCount">0</span>)</span>
+            <span class="muted-note citation-hint">Bấm từng mục để mở bảng nguồn gốc</span>
+          </div>
+          <div id="citationList" class="citation-list"></div>
+        </div>
+
+        <footer class="telemetry-bar" aria-label="Thông số Telemetry">
+          <div class="telemetry-metrics">
+            <span class="telemetry-item">latency_ms: <strong id="telLatency">—</strong></span>
+            <span class="telemetry-item">tokens: <strong id="telTokens">—</strong></span>
+            <span class="telemetry-item">cost_usd: <strong id="telCost">—</strong></span>
+          </div>
+          <span id="telTokenBreakdown" class="muted-note token-breakdown"></span>
+        </footer>
+      </article>
+
+      <!-- Right Column: Quantitative Verification -->
+      <aside class="card">
+        <div class="panel-header">
+          <h2 class="panel-title">Kiểm chứng số liệu (verify_numbers)</h2>
+          <span id="verifyOkBadge" class="type-badge exact">ok</span>
+        </div>
+        <div id="verifiedNumbersBody" class="panel-body"></div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

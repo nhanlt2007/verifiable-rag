@@ -1,0 +1,428 @@
+[
+  {
+    "case_id": "D01",
+    "category": "direct_lookup",
+    "query": "Nợ dài hạn của Vinamilk tại ngày 31/12/2024 theo báo cáo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "note": "Đáp án: 1.326.890 triệu VND (p1)"
+  },
+  {
+    "case_id": "D02",
+    "category": "direct_lookup",
+    "query": "Tổng tài sản của Vinamilk tại ngày 31/12/2024 theo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "note": "Đáp án: 56.993.245 triệu VND (p1)"
+  },
+  {
+    "case_id": "D03",
+    "category": "direct_lookup",
+    "query": "Tiền và các khoản tương đương tiền cuối năm 2024 của Vinamilk theo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "note": "Đáp án: 2.225.944 triệu VND (p1, p3)"
+  },
+  {
+    "case_id": "D04",
+    "category": "direct_lookup",
+    "query": "Giá vốn hàng bán và dịch vụ cung cấp của Vinamilk năm 2024 theo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "note": "Đáp án: 37.410.722 triệu VND (p2)"
+  },
+  {
+    "case_id": "D05",
+    "category": "direct_lookup",
+    "query": "Hàng tồn kho của Vinamilk tại ngày 31/12/2024 theo IFRS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "note": "Đáp án: 5.634.710 triệu VND (p1)"
+  },
+  {
+    "case_id": "D06",
+    "category": "direct_lookup",
+    "query": "Tổng tài sản của FPT IS tại ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Đáp án: 6.881.598.773.220 VND (p7)"
+  },
+  {
+    "case_id": "D07",
+    "category": "direct_lookup",
+    "query": "Doanh thu thuần về bán hàng và cung cấp dịch vụ của FPT IS năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Đáp án: 7.501.622.007.883 VND (p9)"
+  },
+  {
+    "case_id": "D08",
+    "category": "direct_lookup",
+    "query": "Lợi nhuận sau thuế thu nhập doanh nghiệp của FPT IS năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Đáp án: 344.564.590.159 VND (p9)"
+  },
+  {
+    "case_id": "D09",
+    "category": "direct_lookup",
+    "query": "Vốn chủ sở hữu của FPT IS tại ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Đáp án: 1.872.220.663.401 VND (p8)"
+  },
+  {
+    "case_id": "D10",
+    "category": "direct_lookup",
+    "query": "Nợ ngắn hạn của FPT IS tại ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Đáp án: 4.916.798.550.819 VND (p8)"
+  },
+  {
+    "case_id": "D11",
+    "category": "direct_lookup",
+    "query": "Giá vốn hàng bán và dịch vụ cung cấp của FPT IS năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Đáp án: 5.982.237.494.606 VND (p9)"
+  },
+  {
+    "case_id": "D12",
+    "category": "direct_lookup",
+    "query": "Doanh thu thuần về bán hàng và cung cấp dịch vụ quý 1 năm 2024 của Thế Giới Di Động là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "Đáp án: 31.486.491.849.567 VND (p7, p32)"
+  },
+  {
+    "case_id": "D13",
+    "category": "direct_lookup",
+    "query": "Lợi nhuận sau thuế của công ty mẹ Thế Giới Di Động quý 1 năm 2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "Đáp án: 902.437.167.555 VND (p7)"
+  },
+  {
+    "case_id": "D14",
+    "category": "direct_lookup",
+    "query": "Nợ dài hạn của Thế Giới Di Động tại ngày 31/3/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "Đáp án: 6.088.418.691.414 VND (p6). Kiểm tra tiêu đề cột trong PDF"
+  },
+  {
+    "case_id": "D15",
+    "category": "direct_lookup",
+    "query": "Vốn chủ sở hữu của Thế Giới Di Động tại ngày 31/3/2024 là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "Đáp án: 26.034.159.348.392 VND (p6). Kiểm tra tiêu đề cột trong PDF"
+  },
+  {
+    "case_id": "C01",
+    "category": "cross_period_compare",
+    "query": "Tổng tài sản của Vinamilk theo IFRS thay đổi thế nào giữa 31/12/2023 và 31/12/2024?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "note": "56.993.245 vs 54.232.491 triệu VND, tăng 2.760.754 triệu (p1)"
+  },
+  {
+    "case_id": "C02",
+    "category": "cross_period_compare",
+    "query": "Vốn chủ sở hữu của Vinamilk theo IFRS tăng bao nhiêu trong năm 2024?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf"
+    ],
+    "note": "37.165.930 vs 35.783.726 triệu VND, tăng 1.382.204 triệu (p1)"
+  },
+  {
+    "case_id": "C03",
+    "category": "cross_period_compare",
+    "query": "Doanh thu thuần của FPT IS năm 2024 tăng bao nhiêu so với năm 2023?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "7.501.622.007.883 vs 6.725.005.588.094 VND, tăng 776.616.419.789 (p9)"
+  },
+  {
+    "case_id": "C04",
+    "category": "cross_period_compare",
+    "query": "Nợ dài hạn của FPT IS cuối năm 2024 so với cuối năm 2023 thay đổi thế nào?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "89.829.559.000 vs 52.998.236.557 VND, tăng 36.831.322.443 (p8)"
+  },
+  {
+    "case_id": "C05",
+    "category": "cross_period_compare",
+    "query": "Lợi nhuận sau thuế quý 1 năm 2024 của Thế Giới Di Động so với quý 1 năm 2023 thay đổi thế nào?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "902.973.572.442 vs 21.281.314.442 VND, khoảng 42,4 lần (p7)"
+  },
+  {
+    "case_id": "C06",
+    "category": "cross_period_compare",
+    "query": "Doanh thu thuần quý 1 năm 2024 của Thế Giới Di Động tăng bao nhiêu so với cùng kỳ năm trước?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "31.486.491.849.567 vs 27.105.812.022.449 VND, tăng 4.380.679.827.118 (p7)"
+  },
+  {
+    "case_id": "C07",
+    "category": "cross_period_compare",
+    "query": "So sánh nợ dài hạn của Vinamilk theo IFRS và FPT IS tại ngày 31/12/2024.",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf",
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Vinamilk 1.326.890 triệu VND (=1.326.890.000.000 VND) vs FPT IS 89.829.559.000 VND. Bẫy đơn vị: triệu VND và VND"
+  },
+  {
+    "case_id": "C08",
+    "category": "cross_period_compare",
+    "query": "So sánh vốn chủ sở hữu của FPT IS (31/12/2024) và Thế Giới Di Động (31/3/2024).",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf",
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "FPT IS 1.872.220.663.401 vs MWG 26.034.159.348.392 VND. Phải nêu rõ hai kỳ báo cáo khác nhau"
+  },
+  {
+    "case_id": "E01",
+    "category": "entity_trap",
+    "query": "Doanh thu thuần của FPT IS năm 2024 theo chuẩn mực IFRS là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Bẫy chuẩn mực: chỉ Vinamilk là báo cáo IFRS. Nếu trả số của FPT IS phải nói rõ không phải IFRS"
+  },
+  {
+    "case_id": "E02",
+    "category": "entity_trap",
+    "query": "Nợ dài hạn của Thế Giới Di Động cả năm 2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Bẫy kỳ: chỉ có báo cáo quý 1/2024"
+  },
+  {
+    "case_id": "E03",
+    "category": "entity_trap",
+    "query": "Tổng tài sản của Vinamilk tại ngày 31/3/2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Bẫy kỳ: chỉ có báo cáo năm 2024"
+  },
+  {
+    "case_id": "E04",
+    "category": "entity_trap",
+    "query": "Doanh thu thuần của Tập đoàn FPT (FPT Corp) năm 2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Bẫy thực thể: tài liệu là FPT IS (công ty con), không phải FPT Corp"
+  },
+  {
+    "case_id": "E05",
+    "category": "entity_trap",
+    "query": "Lợi nhuận sau thuế của Thế Giới Di Động quý 3 năm 2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Bẫy kỳ: chỉ có quý 1/2024 và quý 2/2024, không có quý 3/2024"
+  },
+  {
+    "case_id": "E06",
+    "category": "entity_trap",
+    "query": "Vốn chủ sở hữu của Vinamilk theo chuẩn mực kế toán Việt Nam (VAS) là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Giữ expected_sufficient=false: file vinamilk_bctc-vas.pdf chỉ có 2 trang trích BCTN (Thông tin Công ty & Báo cáo kiểm toán), không có bảng CĐKT đầy đủ"
+  },
+  {
+    "case_id": "E07",
+    "category": "entity_trap",
+    "query": "Nợ dài hạn của Thế Giới Di Động tại ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Bẫy kỳ: tài liệu chỉ có 31/3/2024 và so sánh 31/12/2023"
+  },
+  {
+    "case_id": "U01",
+    "category": "unanswerable",
+    "query": "Lương trung bình của nhân viên FPT IS năm 2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "BCTC không có chỉ tiêu này"
+  },
+  {
+    "case_id": "U02",
+    "category": "unanswerable",
+    "query": "Tỷ lệ giữ chân khách hàng online của Thế Giới Di Động là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Không có trong BCTC"
+  },
+  {
+    "case_id": "U03",
+    "category": "unanswerable",
+    "query": "Giá cổ phiếu VNM của Vinamilk vào ngày 31/12/2024 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Giá thị trường không có trong BCTC"
+  },
+  {
+    "case_id": "U04",
+    "category": "unanswerable",
+    "query": "Doanh thu iPhone và giá cổ phiếu Apple quý 4 năm 2025 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Ngoài phạm vi"
+  },
+  {
+    "case_id": "U05",
+    "category": "unanswerable",
+    "query": "Kế hoạch doanh thu năm 2025 của FPT IS là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "BCTC lịch sử, không có kế hoạch"
+  },
+  {
+    "case_id": "U06",
+    "category": "unanswerable",
+    "query": "Thị phần của Thế Giới Di Động trong bán lẻ điện thoại tại Việt Nam là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Không có trong BCTC"
+  },
+  {
+    "case_id": "U07",
+    "category": "unanswerable",
+    "query": "EPS dự phóng năm 2025 của Vinamilk là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Không có dự phóng trong BCTC"
+  },
+  {
+    "case_id": "U08",
+    "category": "unanswerable",
+    "query": "Dòng tiền từ hoạt động kinh doanh của Vinamilk năm 2022 là bao nhiêu?",
+    "expected_sufficient": false,
+    "expected_sources": [],
+    "note": "Chỉ có năm 2024 và 2023"
+  },
+  {
+    "case_id": "Q01",
+    "category": "qualitative",
+    "query": "Thế Giới Di Động tính giá vốn điện thoại di động và máy tính xách tay theo phương pháp nào?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf",
+      "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf"
+    ],
+    "note": "Thực tế đích danh (MWG Q1 p13 / MWG Q2 p14)"
+  },
+  {
+    "case_id": "Q02",
+    "category": "qualitative",
+    "query": "Thế Giới Di Động tính giá vốn phụ kiện theo phương pháp nào?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf",
+      "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf"
+    ],
+    "note": "Bình quân gia quyền (MWG Q1 p13 / MWG Q2 p14)"
+  },
+  {
+    "case_id": "Q03",
+    "category": "qualitative",
+    "query": "Báo cáo tài chính hợp nhất năm 2024 của Vinamilk được lập theo chuẩn mực nào?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "bctc-ifrs.pdf",
+      "vinamilk_bctc-vas.pdf"
+    ],
+    "note": "Cho phép cả IFRS (bctc-ifrs.pdf p1) và VAS (vinamilk_bctc-vas.pdf p1)"
+  },
+  {
+    "case_id": "Q04",
+    "category": "qualitative",
+    "query": "Tên trước đây của Công ty TNHH FPT IS là gì?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "Công ty TNHH Hệ thống Thông tin FPT (p1-3)"
+  },
+  {
+    "case_id": "Q05",
+    "category": "qualitative",
+    "query": "Báo cáo tài chính quý 1 năm 2024 của Thế Giới Di Động áp dụng cho kỳ kế toán nào?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf"
+    ],
+    "note": "Ba tháng kết thúc ngày 31/3/2024 (p1)"
+  },
+  {
+    "case_id": "Q06",
+    "category": "qualitative",
+    "query": "Số đăng ký doanh nghiệp của Công ty TNHH FPT IS là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "BCTC-hop-nhat-2024-1747907886.pdf"
+    ],
+    "note": "0104128565, ngày 13/8/2009 (p3). Kiểm tra lại với PDF vì OCR"
+  },
+  {
+    "case_id": "Q07",
+    "category": "qualitative",
+    "query": "Số Giấy chứng nhận đăng ký doanh nghiệp của Công ty Cổ phần Đầu tư Thế Giới Di Động là bao nhiêu?",
+    "expected_sufficient": true,
+    "expected_sources": [
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf",
+      "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf"
+    ],
+    "note": "0306731335 (MWG Q1 p3 / MWG Q2 p11). Kiểm tra lại với PDF vì OCR"
+  }
+]

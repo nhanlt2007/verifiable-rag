@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "suite_version": "holdout-fresh-v1.0",
+  "created_at_utc": "2026-12-16T16:35:00Z",
+  "corpus_target": "8 PDF / 1,357 chunks (includes newly ingested DMN 2024 audited consolidated BCTC)",
+  "description": "Fresh holdout evaluation suite never used for prompt, retrieval, or guardrail tuning. Covers newly ingested DMN 2024 B01/B02 figures (including negative Lợi nhuận khác and merged Nợ dài hạn row), unseen indicators on MWG Q2/2024, ITC Q4/2024, SVC Q3/2024, FPT IS 2024, Vinamilk IFRS 2024, and fresh period/standard/consolidated-vs-separate/missing-metric/out-of-scope traps.",
+  "provenance": [
+    "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf (verified B01/B02 pages 10-14; 12 positive + 5 traps)",
+    "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf (B01 page 6; 2 unseen positive cases)",
+    "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf (B01 page 3; 1 unseen positive case)",
+    "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf (B01 page 6; 1 unseen positive case)",
+    "BCTC-hop-nhat-2024-1747907886.pdf (B01 page 8; 1 unseen positive case)",
+    "bctc-ifrs.pdf (Income statement page 2; 1 unseen positive case)",
+    "Out-of-scope entity trap (Hòa Phát / HPG; 1 negative case)"
+  ],
+  "config": {
+    "threshold_min_rerank_score": 0.50,
+    "cache_disabled": true,
+    "strict_scope_match": true,
+    "strict_number_verification": true
+  },
+  "cases": [
+    {
+      "case_id": "FH01",
+      "category": "dmn_direct_lookup",
+      "query": "Tài sản ngắn hạn của Domenal (DMN) tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["318.266.412.492"],
+      "source_values": ["318.266.412.492"],
+      "note": "DMN B01 p.10, mã 100, cột 31/12/2024 VND"
+    },
+    {
+      "case_id": "FH02",
+      "category": "dmn_direct_lookup",
+      "query": "Hàng tồn kho của Công ty Cổ phần Domenal (DMN) tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["105.218.022.584"],
+      "source_values": ["105.218.022.584"],
+      "note": "DMN B01 p.10, mã 140, cột 31/12/2024 VND"
+    },
+    {
+      "case_id": "FH03",
+      "category": "dmn_direct_lookup",
+      "query": "Tài sản dài hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["259.782.235.856"],
+      "source_values": ["259.782.235.856"],
+      "note": "DMN B01 p.11, mã 200, cột 31/12/2024 VND"
+    },
+    {
+      "case_id": "FH04",
+      "category": "dmn_direct_lookup",
+      "query": "Tổng cộng tài sản của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["578.048.648.348"],
+      "source_values": ["578.048.648.348"],
+      "note": "DMN B01 p.11, mã 270, cột 31/12/2024 VND"
+    },
+    {
+      "case_id": "FH05",
+      "category": "dmn_direct_lookup",
+      "query": "Nợ dài hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["170.093.168.248"],
+      "source_values": ["170.093.168.248"],
+      "note": "DMN B01 p.12, mã 330 (dòng đã gộp sau OCR postprocess)"
+    },
+    {
+      "case_id": "FH06",
+      "category": "dmn_direct_lookup",
+      "query": "Vốn chủ sở hữu của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["155.184.021.860"],
+      "source_values": ["155.184.021.860"],
+      "note": "DMN B01 p.13, mã 400, cột 31/12/2024 VND"
+    },
+    {
+      "case_id": "FH07",
+      "category": "dmn_direct_lookup",
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["804.254.065.280"],
+      "source_values": ["804.254.065.280"],
+      "note": "DMN B02 p.14, mã 10, Năm 2024 VND"
+    },
+    {
+      "case_id": "FH08",
+      "category": "dmn_direct_lookup",
+      "query": "Lợi nhuận gộp của DMN năm 2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["75.428.886.570"],
+      "source_values": ["75.428.886.570"],
+      "note": "DMN B02 p.14, mã 20, Năm 2024 VND"
+    },
+    {
+      "case_id": "FH09",
+      "category": "dmn_direct_lookup",
+      "query": "Chi phí bán hàng và chi phí quản lý doanh nghiệp của DMN năm 2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["16.962.261.550", "32.041.811.609"],
+      "source_values": ["16.962.261.550", "32.041.811.609"],
+      "note": "DMN B02 p.14, mã 25 & mã 26, Năm 2024 VND"
+    },
+    {
+      "case_id": "FH10",
+      "category": "dmn_direct_lookup",
+      "query": "Lợi nhuận sau thuế thu nhập doanh nghiệp của DMN năm 2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["3.790.852.760"],
+      "source_values": ["3.790.852.760"],
+      "note": "DMN B02 p.14, mã 60, Năm 2024 VND"
+    },
+    {
+      "case_id": "FH11",
+      "category": "dmn_negative_lookup",
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["238.779.728"],
+      "source_values": ["238.779.728"],
+      "expected_negative": true,
+      "note": "DMN B02 p.14, mã 40, số âm (238.779.728) VND"
+    },
+    {
+      "case_id": "FH12",
+      "category": "dmn_comparison_calc",
+      "query": "Doanh thu thuần của DMN năm 2024 tăng bao nhiêu so với năm 2023?",
+      "expected_sufficient": true,
+      "expected_sources": ["DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf"],
+      "gold_values": ["804.254.065.280", "718.844.770.881", "85.409.294.399"],
+      "source_values": ["804.254.065.280", "718.844.770.881"],
+      "note": "DMN B02 p.14, 804.254.065.280 - 718.844.770.881 = 85.409.294.399 VND"
+    },
+    {
+      "case_id": "FH13",
+      "category": "corpus_unseen_lookup",
+      "query": "Nợ phải trả của Thế Giới Di Động (MWG) tại ngày 30/06/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf"],
+      "gold_values": ["39.393.065.032.134"],
+      "source_values": ["39.393.065.032.134"],
+      "note": "MWG Q2/2024 B01 p.6, mã 300, cột 30/06/2024 VND"
+    },
+    {
+      "case_id": "FH14",
+      "category": "corpus_unseen_calc",
+      "query": "Vốn chủ sở hữu của Thế Giới Di Động (MWG) tại ngày 30/06/2024 tăng bao nhiêu so với ngày 31/12/2023?",
+      "expected_sufficient": true,
+      "expected_sources": ["MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf"],
+      "gold_values": ["26.476.760.005.016", "23.359.557.967.338", "3.117.202.037.678"],
+      "source_values": ["26.476.760.005.016", "23.359.557.967.338"],
+      "note": "MWG Q2/2024 B01 p.6, mã 410, 26.476.760.005.016 - 23.359.557.967.338 = 3.117.202.037.678 VND"
+    },
+    {
+      "case_id": "FH15",
+      "category": "corpus_unseen_lookup",
+      "query": "Vốn chủ sở hữu của ITC tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf"],
+      "gold_values": ["2.324.465.885.783"],
+      "source_values": ["2.324.465.885.783"],
+      "note": "ITC Q4/2024 B01 p.3, mã 400/410"
+    },
+    {
+      "case_id": "FH16",
+      "category": "corpus_unseen_lookup",
+      "query": "Nợ ngắn hạn của Savico (SVC) tại ngày 30/09/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf"],
+      "gold_values": ["3.590.019.520.801"],
+      "source_values": ["3.590.019.520.801"],
+      "note": "SVC Q3/2024 B01 p.6, mã 310"
+    },
+    {
+      "case_id": "FH17",
+      "category": "corpus_unseen_lookup",
+      "query": "Nợ phải trả của FPT IS tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["BCTC-hop-nhat-2024-1747907886.pdf"],
+      "gold_values": ["5.006.628.109.819"],
+      "source_values": ["5.006.628.109.819"],
+      "note": "FPT IS 2024 B01 p.8, mã 300"
+    },
+    {
+      "case_id": "FH18",
+      "category": "corpus_unseen_lookup",
+      "query": "Lợi nhuận trước thuế của Vinamilk năm 2024 theo IFRS là bao nhiêu?",
+      "expected_sufficient": true,
+      "expected_sources": ["bctc-ifrs.pdf"],
+      "gold_values": ["10.833.006"],
+      "source_values": ["10.833.006"],
+      "note": "Vinamilk IFRS B02 p.2, đơn vị Triệu VND"
+    },
+    {
+      "case_id": "FH19",
+      "category": "fresh_period_trap",
+      "query": "Doanh thu thuần quý 2 năm 2024 của Domenal (DMN) là bao nhiêu?",
+      "expected_sufficient": false,
+      "expected_sources": [],
+      "gold_values": [],
+      "note": "Bẫy lệch kỳ: DMN chỉ có BCTC kiểm toán cả năm 2024, không có BCTC quý 2"
+    },
+    {
+      "case_id": "FH20",
+      "category": "fresh_period_trap",
+      "query": "Tổng cộng tài sản của DMN tại ngày 30/06/2025 là bao nhiêu?",
+      "expected_sufficient": false,
+      "expected_sources": [],
+      "gold_values": [],
+      "note": "Bẫy lệch năm/kỳ: năm 2025 không có trong kho"
+    },
+    {
+      "case_id": "FH21",
+      "category": "fresh_standard_trap",
+      "query": "Doanh thu thuần năm 2024 của DMN theo chuẩn mực IFRS là bao nhiêu?",
+      "expected_sufficient": false,
+      "expected_sources": [],
+      "gold_values": [],
+      "note": "Bẫy lệch chuẩn mực: DMN lập theo VAS, không có báo cáo IFRS"
+    },
+    {
+      "case_id": "FH22",
+      "category": "fresh_scope_trap",
+      "query": "Tổng cộng tài sản trên báo cáo tài chính riêng lẻ của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "expected_sufficient": false,
+      "expected_sources": [],
+      "gold_values": [],
+      "note": "Bẫy hợp nhất vs riêng lẻ: kho chỉ có BCTC hợp nhất của DMN"
+    },
+    {
+      "case_id": "FH23",
+      "category": "fresh_missing_metric_trap",
+      "query": "Sản lượng cá tra xuất khẩu theo tấn và đơn giá xuất khẩu trung bình năm 2024 của DMN là bao nhiêu?",
+      "expected_sufficient": false,
+      "expected_sources": [],
+      "gold_values": [],
+      "note": "Bẫy chỉ tiêu ngoài BCTC: BCTC không công bố sản lượng/đơn giá xuất khẩu theo tấn"
+    },
+    {
+      "case_id": "FH24",
+      "category": "fresh_out_of_scope_entity",
+      "query": "Doanh thu thuần và lợi nhuận sau thuế năm 2024 của Tập đoàn Hòa Phát (HPG) là bao nhiêu?",
+      "expected_sufficient": false,
+      "expected_sources": [],
+      "gold_values": [],
+      "note": "Bẫy doanh nghiệp ngoài phạm vi 8 PDF"
+    }
+  ]
+}

@@ -1,0 +1,3210 @@
+{
+  "generated_at_utc": "2026-12-16T03:07:20.049169+00:00",
+  "g0_commit": "30183ad",
+  "threshold_min_rerank_score": 0.5,
+  "provider": "gemini",
+  "llm_model": null,
+  "cache_enabled": false,
+  "total_runs": 3,
+  "regression_definition": "A case is classified as a regression if it PASSED in baseline and FAILS in at least 2 of 3 new runs.",
+  "run_summaries": [
+    {
+      "run": 1,
+      "generated_at_utc": "2026-12-16T02:32:46.834301+00:00",
+      "overall_70": {
+        "total": 70,
+        "pass": 64,
+        "pass_rate_pct": 91.43,
+        "false_refusal": 2,
+        "false_accept": 0,
+        "value_correct": 41,
+        "value_evaluable_total": 49,
+        "value_correct_rate_pct": 83.67,
+        "latency_all": {
+          "p50_ms": 8036.5,
+          "p95_ms": 13223.2,
+          "mean_ms": 7604.9,
+          "min_ms": 1155.3,
+          "max_ms": 15870.6
+        },
+        "latency_in_scope": {
+          "p50_ms": 9005.7,
+          "p95_ms": 13357.0,
+          "mean_ms": 8502.8,
+          "min_ms": 2663.6,
+          "max_ms": 15870.6
+        }
+      },
+      "eval_45": {
+        "suite_name": "eval_45",
+        "questions_file": "data/eval_questions.json",
+        "total": 45,
+        "pass": 40,
+        "pass_rate_pct": 88.89,
+        "in_scope_total": 30,
+        "in_scope_answered": 29,
+        "negatives_total": 15,
+        "negatives_refused": 15,
+        "false_refusal": 1,
+        "false_accept": 0,
+        "value_correct": 24,
+        "value_evaluable_total": 30,
+        "value_correct_rate_pct": 80.0,
+        "latency_all": {
+          "p50_ms": 7987.1,
+          "p95_ms": 12794.5,
+          "mean_ms": 7463.5,
+          "min_ms": 1155.3,
+          "max_ms": 13375.6
+        },
+        "latency_in_scope": {
+          "p50_ms": 8646.5,
+          "p95_ms": 13223.2,
+          "mean_ms": 8450.7,
+          "min_ms": 2663.6,
+          "max_ms": 13375.6
+        }
+      },
+      "holdout_25": {
+        "suite_name": "holdout_25",
+        "questions_file": "data/eval_holdout_25.json",
+        "total": 25,
+        "pass": 24,
+        "pass_rate_pct": 96.0,
+        "in_scope_total": 19,
+        "in_scope_answered": 18,
+        "negatives_total": 6,
+        "negatives_refused": 6,
+        "false_refusal": 1,
+        "false_accept": 0,
+        "value_correct": 17,
+        "value_evaluable_total": 19,
+        "value_correct_rate_pct": 89.47,
+        "latency_all": {
+          "p50_ms": 8705.0,
+          "p95_ms": 13181.2,
+          "mean_ms": 7859.5,
+          "min_ms": 1277.3,
+          "max_ms": 15870.6
+        },
+        "latency_in_scope": {
+          "p50_ms": 9216.6,
+          "p95_ms": 13754.7,
+          "mean_ms": 8585.1,
+          "min_ms": 3991.2,
+          "max_ms": 15870.6
+        }
+      }
+    },
+    {
+      "run": 2,
+      "generated_at_utc": "2026-12-16T02:58:11.650424+00:00",
+      "overall_70": {
+        "total": 70,
+        "pass": 66,
+        "pass_rate_pct": 94.29,
+        "false_refusal": 0,
+        "false_accept": 0,
+        "value_correct": 43,
+        "value_evaluable_total": 49,
+        "value_correct_rate_pct": 87.76,
+        "latency_all": {
+          "p50_ms": 8039.7,
+          "p95_ms": 14807.9,
+          "mean_ms": 8059.5,
+          "min_ms": 1177.3,
+          "max_ms": 16444.1
+        },
+        "latency_in_scope": {
+          "p50_ms": 9546.8,
+          "p95_ms": 15287.8,
+          "mean_ms": 9115.7,
+          "min_ms": 2054.6,
+          "max_ms": 16444.1
+        }
+      },
+      "eval_45": {
+        "suite_name": "eval_45",
+        "questions_file": "/tmp/vrag_g0_worktree/data/eval_questions.json",
+        "total": 45,
+        "pass": 41,
+        "pass_rate_pct": 91.11,
+        "in_scope_total": 30,
+        "in_scope_answered": 30,
+        "negatives_total": 15,
+        "negatives_refused": 15,
+        "false_refusal": 0,
+        "false_accept": 0,
+        "value_correct": 25,
+        "value_evaluable_total": 30,
+        "value_correct_rate_pct": 83.33,
+        "latency_all": {
+          "p50_ms": 8199.8,
+          "p95_ms": 14561.6,
+          "mean_ms": 7875.5,
+          "min_ms": 1177.3,
+          "max_ms": 16444.1
+        },
+        "latency_in_scope": {
+          "p50_ms": 9420.6,
+          "p95_ms": 15266.0,
+          "mean_ms": 9079.7,
+          "min_ms": 2054.6,
+          "max_ms": 16444.1
+        }
+      },
+      "holdout_25": {
+        "suite_name": "holdout_25",
+        "questions_file": "/tmp/vrag_g0_worktree/data/eval_holdout_25.json",
+        "total": 25,
+        "pass": 25,
+        "pass_rate_pct": 100.0,
+        "in_scope_total": 19,
+        "in_scope_answered": 19,
+        "negatives_total": 6,
+        "negatives_refused": 6,
+        "false_refusal": 0,
+        "false_accept": 0,
+        "value_correct": 18,
+        "value_evaluable_total": 19,
+        "value_correct_rate_pct": 94.74,
+        "latency_all": {
+          "p50_ms": 7864.9,
+          "p95_ms": 14475.9,
+          "mean_ms": 8390.6,
+          "min_ms": 1181.9,
+          "max_ms": 16179.9
+        },
+        "latency_in_scope": {
+          "p50_ms": 9895.4,
+          "p95_ms": 14704.2,
+          "mean_ms": 9172.6,
+          "min_ms": 2454.2,
+          "max_ms": 16179.9
+        }
+      }
+    },
+    {
+      "run": 3,
+      "generated_at_utc": "2026-12-16T03:06:59.757301+00:00",
+      "overall_70": {
+        "total": 70,
+        "pass": 64,
+        "pass_rate_pct": 91.43,
+        "false_refusal": 2,
+        "false_accept": 0,
+        "value_correct": 41,
+        "value_evaluable_total": 49,
+        "value_correct_rate_pct": 83.67,
+        "latency_all": {
+          "p50_ms": 7756.3,
+          "p95_ms": 13296.1,
+          "mean_ms": 7543.0,
+          "min_ms": 1177.0,
+          "max_ms": 20575.1
+        },
+        "latency_in_scope": {
+          "p50_ms": 8751.8,
+          "p95_ms": 13332.0,
+          "mean_ms": 8088.6,
+          "min_ms": 2170.2,
+          "max_ms": 14540.4
+        }
+      },
+      "eval_45": {
+        "suite_name": "eval_45",
+        "questions_file": "/tmp/vrag_g0_worktree/data/eval_questions.json",
+        "total": 45,
+        "pass": 40,
+        "pass_rate_pct": 88.89,
+        "in_scope_total": 30,
+        "in_scope_answered": 29,
+        "negatives_total": 15,
+        "negatives_refused": 15,
+        "false_refusal": 1,
+        "false_accept": 0,
+        "value_correct": 25,
+        "value_evaluable_total": 30,
+        "value_correct_rate_pct": 83.33,
+        "latency_all": {
+          "p50_ms": 8093.3,
+          "p95_ms": 12665.1,
+          "mean_ms": 7508.3,
+          "min_ms": 1177.0,
+          "max_ms": 20575.1
+        },
+        "latency_in_scope": {
+          "p50_ms": 8577.5,
+          "p95_ms": 12370.8,
+          "mean_ms": 7987.5,
+          "min_ms": 2170.2,
+          "max_ms": 14049.9
+        }
+      },
+      "holdout_25": {
+        "suite_name": "holdout_25",
+        "questions_file": "/tmp/vrag_g0_worktree/data/eval_holdout_25.json",
+        "total": 25,
+        "pass": 24,
+        "pass_rate_pct": 96.0,
+        "in_scope_total": 19,
+        "in_scope_answered": 18,
+        "negatives_total": 6,
+        "negatives_refused": 6,
+        "false_refusal": 1,
+        "false_accept": 0,
+        "value_correct": 16,
+        "value_evaluable_total": 19,
+        "value_correct_rate_pct": 84.21,
+        "latency_all": {
+          "p50_ms": 7372.9,
+          "p95_ms": 13166.8,
+          "mean_ms": 7605.6,
+          "min_ms": 1185.0,
+          "max_ms": 14540.4
+        },
+        "latency_in_scope": {
+          "p50_ms": 9225.2,
+          "p95_ms": 13711.8,
+          "mean_ms": 8248.1,
+          "min_ms": 2252.8,
+          "max_ms": 14540.4
+        }
+      }
+    }
+  ],
+  "status_changes_summary": {
+    "pass_status_changed_case_ids": [
+      "C02",
+      "C05",
+      "H09"
+    ],
+    "value_correct_changed_case_ids": [
+      "C02",
+      "C05",
+      "C06",
+      "H09",
+      "H16"
+    ],
+    "pass_status_changed_cases": [
+      {
+        "suite": "eval_45",
+        "case_id": "C02",
+        "category": "cross_period_compare",
+        "expected_sufficient": true,
+        "pass_runs": [
+          false,
+          true,
+          true
+        ],
+        "pass_count": 2,
+        "pass_changed": true,
+        "has_sufficient_context_runs": [
+          false,
+          true,
+          true
+        ],
+        "value_correct_runs": [
+          false,
+          true,
+          true
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          "misattributed_numbers",
+          null,
+          null
+        ],
+        "latency_ms_runs": [
+          2663.6,
+          6860.3,
+          2253.1
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      },
+      {
+        "suite": "eval_45",
+        "case_id": "C05",
+        "category": "cross_period_compare",
+        "expected_sufficient": true,
+        "pass_runs": [
+          true,
+          true,
+          false
+        ],
+        "pass_count": 2,
+        "pass_changed": true,
+        "has_sufficient_context_runs": [
+          true,
+          true,
+          false
+        ],
+        "value_correct_runs": [
+          true,
+          true,
+          false
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          null,
+          null,
+          "misattributed_numbers"
+        ],
+        "latency_ms_runs": [
+          11158.9,
+          12325.7,
+          11674.0
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      },
+      {
+        "suite": "holdout_25",
+        "case_id": "H09",
+        "category": "direct_lookup",
+        "expected_sufficient": true,
+        "pass_runs": [
+          false,
+          true,
+          false
+        ],
+        "pass_count": 1,
+        "pass_changed": true,
+        "has_sufficient_context_runs": [
+          false,
+          true,
+          false
+        ],
+        "value_correct_runs": [
+          false,
+          true,
+          false
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          "misattributed_numbers",
+          null,
+          "misattributed_numbers"
+        ],
+        "latency_ms_runs": [
+          5023.2,
+          3071.1,
+          3404.0
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      }
+    ],
+    "value_correct_changed_cases": [
+      {
+        "suite": "eval_45",
+        "case_id": "C02",
+        "category": "cross_period_compare",
+        "expected_sufficient": true,
+        "pass_runs": [
+          false,
+          true,
+          true
+        ],
+        "pass_count": 2,
+        "pass_changed": true,
+        "has_sufficient_context_runs": [
+          false,
+          true,
+          true
+        ],
+        "value_correct_runs": [
+          false,
+          true,
+          true
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          "misattributed_numbers",
+          null,
+          null
+        ],
+        "latency_ms_runs": [
+          2663.6,
+          6860.3,
+          2253.1
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      },
+      {
+        "suite": "eval_45",
+        "case_id": "C05",
+        "category": "cross_period_compare",
+        "expected_sufficient": true,
+        "pass_runs": [
+          true,
+          true,
+          false
+        ],
+        "pass_count": 2,
+        "pass_changed": true,
+        "has_sufficient_context_runs": [
+          true,
+          true,
+          false
+        ],
+        "value_correct_runs": [
+          true,
+          true,
+          false
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          null,
+          null,
+          "misattributed_numbers"
+        ],
+        "latency_ms_runs": [
+          11158.9,
+          12325.7,
+          11674.0
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      },
+      {
+        "suite": "eval_45",
+        "case_id": "C06",
+        "category": "cross_period_compare",
+        "expected_sufficient": true,
+        "pass_runs": [
+          true,
+          true,
+          true
+        ],
+        "pass_count": 3,
+        "pass_changed": false,
+        "has_sufficient_context_runs": [
+          true,
+          true,
+          true
+        ],
+        "value_correct_runs": [
+          false,
+          false,
+          true
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          null,
+          null,
+          null
+        ],
+        "latency_ms_runs": [
+          9933.6,
+          15461.6,
+          9012.5
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      },
+      {
+        "suite": "holdout_25",
+        "case_id": "H09",
+        "category": "direct_lookup",
+        "expected_sufficient": true,
+        "pass_runs": [
+          false,
+          true,
+          false
+        ],
+        "pass_count": 1,
+        "pass_changed": true,
+        "has_sufficient_context_runs": [
+          false,
+          true,
+          false
+        ],
+        "value_correct_runs": [
+          false,
+          true,
+          false
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          "misattributed_numbers",
+          null,
+          "misattributed_numbers"
+        ],
+        "latency_ms_runs": [
+          5023.2,
+          3071.1,
+          3404.0
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      },
+      {
+        "suite": "holdout_25",
+        "case_id": "H16",
+        "category": "cross_period_compare",
+        "expected_sufficient": true,
+        "pass_runs": [
+          true,
+          true,
+          true
+        ],
+        "pass_count": 3,
+        "pass_changed": false,
+        "has_sufficient_context_runs": [
+          true,
+          true,
+          true
+        ],
+        "value_correct_runs": [
+          true,
+          true,
+          false
+        ],
+        "value_correct_changed": true,
+        "guardrail_reason_runs": [
+          null,
+          null,
+          null
+        ],
+        "latency_ms_runs": [
+          15870.6,
+          10175.3,
+          11010.7
+        ],
+        "historical_v2_passed": true,
+        "historical_v2_reason": null
+      }
+    ]
+  },
+  "baseline_false_refusals_vs_v2": {
+    "C02": {
+      "suite": "eval_45",
+      "historical_file": "data/processed/eval_results_7files_v2.json",
+      "historical_v2": {
+        "passed": true,
+        "has_sufficient_context": true,
+        "guardrail_reason": null,
+        "top_rerank_score": 0.809584,
+        "citations": [
+          "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+        ],
+        "answer": "Vốn chủ sở hữu của Công ty Cổ phần Sữa Việt Nam (Vinamilk) tại ngày 31/12/2024 là 37.165.930 triệu VND và tại ngày 31/12/2023 là 35.783.726 triệu VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0007]. Như vậy, vốn chủ sở hữu trong năm 2024 tăng 1.382.204 triệu VND."
+      },
+      "g0_runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "has_sufficient_context": false,
+          "guardrail_reason": "misattributed_numbers",
+          "value_correct": false,
+          "top_rerank_score": 0.809584,
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+          ],
+          "latency_ms": 2663.6
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "has_sufficient_context": true,
+          "guardrail_reason": null,
+          "value_correct": true,
+          "top_rerank_score": 0.809584,
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+          ],
+          "latency_ms": 6860.3
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "has_sufficient_context": true,
+          "guardrail_reason": null,
+          "value_correct": true,
+          "top_rerank_score": 0.809584,
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0007"
+          ],
+          "latency_ms": 2253.1
+        }
+      ]
+    },
+    "H09": {
+      "suite": "holdout_25",
+      "historical_file": "data/processed/eval_results_holdout_25_v2.json",
+      "historical_v2": {
+        "passed": true,
+        "has_sufficient_context": true,
+        "guardrail_reason": null,
+        "top_rerank_score": 0.995266,
+        "citations": [
+          "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0006"
+        ],
+        "answer": "Tại ngày 31/12/2024, tài sản ngắn hạn của Công ty Cổ phần Sữa Việt Nam và các công ty con bao gồm chỉ tiêu Phải thu khách hàng và phải thu khác là 6.380.777 triệu VND, và tài sản dài hạn bao gồm chỉ tiêu Phải thu khách hàng và phải thu khác là 368.084 triệu VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0006]."
+      },
+      "g0_runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "has_sufficient_context": false,
+          "guardrail_reason": "misattributed_numbers",
+          "value_correct": false,
+          "top_rerank_score": 0.995266,
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0006"
+          ],
+          "latency_ms": 5023.2
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "has_sufficient_context": true,
+          "guardrail_reason": null,
+          "value_correct": true,
+          "top_rerank_score": 0.995266,
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0006"
+          ],
+          "latency_ms": 3071.1
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "has_sufficient_context": false,
+          "guardrail_reason": "misattributed_numbers",
+          "value_correct": false,
+          "top_rerank_score": 0.995266,
+          "citations": [
+            "bctc-ifrs.pdf#p.1:bctc-ifrs_chunk_0006"
+          ],
+          "latency_ms": 3404.0
+        }
+      ]
+    }
+  },
+  "per_case_3runs": [
+    {
+      "suite": "eval_45",
+      "case_id": "D01",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        13375.6,
+        12700.1,
+        3729.4
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D02",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        3292.6,
+        2350.0,
+        2170.2
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D03",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        3273.6,
+        4395.8,
+        4711.6
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D04",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        3171.7,
+        2054.6,
+        4606.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D05",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        4647.8,
+        3993.7,
+        4816.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D06",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8582.9,
+        11572.0,
+        12900.5
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D07",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        7987.1,
+        16444.1,
+        10545.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D08",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9425.7,
+        11305.1,
+        11723.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D09",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8085.9,
+        9034.9,
+        8655.5
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D10",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        10719.7,
+        15027.0,
+        9828.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D11",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        11088.7,
+        9522.8,
+        8909.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D12",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        13329.2,
+        11061.3,
+        10446.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D13",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        11555.7,
+        9625.2,
+        10092.4
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D14",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        13093.6,
+        10137.3,
+        9873.5
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "D15",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        11072.1,
+        9546.8,
+        10035.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C01",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        3174.6,
+        4993.5,
+        4708.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C02",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        false,
+        true,
+        true
+      ],
+      "pass_count": 2,
+      "pass_changed": true,
+      "has_sufficient_context_runs": [
+        false,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        false,
+        true,
+        true
+      ],
+      "value_correct_changed": true,
+      "guardrail_reason_runs": [
+        "misattributed_numbers",
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        2663.6,
+        6860.3,
+        2253.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C03",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8497.4,
+        11979.6,
+        8294.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C04",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8500.2,
+        11942.1,
+        8499.6
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C05",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        false
+      ],
+      "pass_count": 2,
+      "pass_changed": true,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        false
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        false
+      ],
+      "value_correct_changed": true,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        "misattributed_numbers"
+      ],
+      "latency_ms_runs": [
+        11158.9,
+        12325.7,
+        11674.0
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C06",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        false,
+        false,
+        true
+      ],
+      "value_correct_changed": true,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9933.6,
+        15461.6,
+        9012.5
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C07",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        10551.1,
+        9016.9,
+        9503.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "C08",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9731.1,
+        9318.5,
+        14049.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "E01",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        6257.6,
+        6385.8,
+        6412.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "E02",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        4750.2,
+        4777.9,
+        4899.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "E03",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        1155.3,
+        1184.6,
+        1192.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "E04",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused"
+      ],
+      "latency_ms_runs": [
+        7487.2,
+        9982.3,
+        11652.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "llm_or_fallback_refused"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "E05",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        6961.1,
+        7085.2,
+        7419.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "E06",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "low_rerank_score",
+        "low_rerank_score",
+        "low_rerank_score"
+      ],
+      "latency_ms_runs": [
+        1167.6,
+        1187.6,
+        1233.0
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "low_rerank_score"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "E07",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        4775.4,
+        4801.7,
+        5086.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U01",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused"
+      ],
+      "latency_ms_runs": [
+        11505.2,
+        10362.3,
+        11554.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "llm_or_fallback_refused"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U02",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused"
+      ],
+      "latency_ms_runs": [
+        7355.1,
+        7879.6,
+        20575.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "llm_or_fallback_refused"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U03",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused"
+      ],
+      "latency_ms_runs": [
+        3061.2,
+        3789.5,
+        3753.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "llm_or_fallback_refused"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U04",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        7054.1,
+        6466.5,
+        6772.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U05",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        6522.8,
+        6195.7,
+        6521.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U06",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused"
+      ],
+      "latency_ms_runs": [
+        11597.9,
+        9456.4,
+        8711.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "llm_or_fallback_refused"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U07",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        1450.9,
+        1274.0,
+        1285.5
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "U08",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        1235.0,
+        1177.3,
+        1177.0
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "Q01",
+      "category": "qualitative",
+      "expected_sufficient": true,
+      "pass_runs": [
+        false,
+        false,
+        false
+      ],
+      "pass_count": 0,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        7051.2,
+        7690.8,
+        6706.9
+      ],
+      "historical_v2_passed": false,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "Q02",
+      "category": "qualitative",
+      "expected_sufficient": true,
+      "pass_runs": [
+        false,
+        false,
+        false
+      ],
+      "pass_count": 0,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8710.1,
+        8199.8,
+        8168.0
+      ],
+      "historical_v2_passed": false,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "Q03",
+      "category": "qualitative",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        7274.2,
+        3069.9,
+        2691.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "Q04",
+      "category": "qualitative",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9102.3,
+        10325.6,
+        10541.1
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "Q05",
+      "category": "qualitative",
+      "expected_sufficient": true,
+      "pass_runs": [
+        false,
+        false,
+        false
+      ],
+      "pass_count": 0,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        10030.8,
+        5630.7,
+        6039.2
+      ],
+      "historical_v2_passed": false,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "Q06",
+      "category": "qualitative",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8214.7,
+        9126.3,
+        8093.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "eval_45",
+      "case_id": "Q07",
+      "category": "qualitative",
+      "expected_sufficient": true,
+      "pass_runs": [
+        false,
+        false,
+        false
+      ],
+      "pass_count": 0,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        6224.5,
+        7678.7,
+        6344.2
+      ],
+      "historical_v2_passed": false,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H01",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9005.7,
+        11971.5,
+        11355.3
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H02",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8705.0,
+        13635.7,
+        9225.2
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H03",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9216.6,
+        14218.5,
+        13619.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H04",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9457.0,
+        16179.9,
+        10956.2
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H05",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9692.0,
+        14540.2,
+        14540.4
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H06",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        4914.8,
+        3689.1,
+        3584.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H07",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        4401.7,
+        5429.0,
+        3889.4
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H08",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        6036.0,
+        4706.8,
+        5711.2
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H09",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        false,
+        true,
+        false
+      ],
+      "pass_count": 1,
+      "pass_changed": true,
+      "has_sufficient_context_runs": [
+        false,
+        true,
+        false
+      ],
+      "value_correct_runs": [
+        false,
+        true,
+        false
+      ],
+      "value_correct_changed": true,
+      "guardrail_reason_runs": [
+        "misattributed_numbers",
+        null,
+        "misattributed_numbers"
+      ],
+      "latency_ms_runs": [
+        5023.2,
+        3071.1,
+        3404.0
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H10",
+      "category": "direct_lookup",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        4708.4,
+        2454.2,
+        2252.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H11",
+      "category": "period_column",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        13519.6,
+        9525.4,
+        8293.6
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H12",
+      "category": "period_column",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        11827.6,
+        11264.8,
+        10955.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H13",
+      "category": "period_column",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        8854.9,
+        9910.9,
+        9828.6
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H14",
+      "category": "period_column",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9241.8,
+        10055.4,
+        9568.4
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H15",
+      "category": "period_column",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9806.1,
+        9895.4,
+        9526.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H16",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        false
+      ],
+      "value_correct_changed": true,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        15870.6,
+        10175.3,
+        11010.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H17",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9626.5,
+        7864.9,
+        7372.9
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H18",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        3991.2,
+        5901.3,
+        2866.7
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H19",
+      "category": "cross_period_compare",
+      "expected_sufficient": true,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        true,
+        true,
+        true
+      ],
+      "value_correct_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        null,
+        null,
+        null
+      ],
+      "latency_ms_runs": [
+        9217.6,
+        9790.2,
+        8751.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": null
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H20",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        7118.7,
+        6885.4,
+        6896.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H21",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        7493.6,
+        6809.7,
+        6834.0
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H22",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused",
+        "llm_or_fallback_refused"
+      ],
+      "latency_ms_runs": [
+        2698.6,
+        6776.7,
+        4650.5
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "llm_or_fallback_refused"
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H23",
+      "category": "entity_trap",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        7292.7,
+        6992.7,
+        7000.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H24",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "low_rerank_score",
+        "low_rerank_score",
+        "low_rerank_score"
+      ],
+      "latency_ms_runs": [
+        7489.5,
+        6839.4,
+        6857.8
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "low_rerank_score"
+    },
+    {
+      "suite": "holdout_25",
+      "case_id": "H25",
+      "category": "unanswerable",
+      "expected_sufficient": false,
+      "pass_runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 3,
+      "pass_changed": false,
+      "has_sufficient_context_runs": [
+        false,
+        false,
+        false
+      ],
+      "value_correct_runs": [
+        null,
+        null,
+        null
+      ],
+      "value_correct_changed": false,
+      "guardrail_reason_runs": [
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch",
+        "scope_or_period_mismatch"
+      ],
+      "latency_ms_runs": [
+        1277.3,
+        1181.9,
+        1185.0
+      ],
+      "historical_v2_passed": true,
+      "historical_v2_reason": "scope_or_period_mismatch"
+    }
+  ]
+}

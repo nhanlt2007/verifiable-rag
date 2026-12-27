@@ -1,0 +1,601 @@
+# Từ điển đồng nghĩa chỉ tiêu BCTC Việt Nam (VAS & IFRS) cho bộ định tuyến Fact Store (PHA B1).
+#
+# - Mỗi chỉ tiêu liệt kê cả biến thể CÓ DẤU và KHÔNG DẤU tiếng Việt, ánh xạ tới:
+#     statement_vas / line_code_vas (Thông tư 200/202)
+#     statement_ifrs / line_code_ifrs (theo config/line_codes.yaml)
+# - `ambiguous: true`: chỉ tiêu có nhiều cách hiểu trong thực tế kế toán; router sẽ trả mặc định
+#   (`default_code`) và nêu rõ các cấu phần liên quan (`secondary_codes`) nếu tồn tại và khác biệt.
+# - `non_bctc_metrics`: các chỉ tiêu KHÔNG được công bố trong Báo cáo tài chính hợp nhất
+#   (giá cổ phiếu, thị phần, lương trung bình, sản lượng xuất khẩu theo tấn, kế hoạch/dự phóng...).
+
+schema_version: 1
+
+metrics:
+  # ==================== BẢNG CÂN ĐỐI KẾ TOÁN (B01 / IFRS_BS) ====================
+  tai_san_ngan_han:
+    display_vi: "Tài sản ngắn hạn"
+    statement_vas: "B01"
+    line_code_vas: "100"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_100"
+    synonyms:
+      - "tài sản ngắn hạn"
+      - "tai san ngan han"
+      - "tổng tài sản ngắn hạn"
+      - "tong tai san ngan han"
+      - "current assets"
+
+  tien_va_tuong_duong_tien:
+    display_vi: "Tiền và các khoản tương đương tiền"
+    statement_vas: "B01"
+    line_code_vas: "110"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_110"
+    synonyms:
+      - "tiền và các khoản tương đương tiền"
+      - "tien va cac khoan tuong duong tien"
+      - "tiền và tương đương tiền"
+      - "tien va tuong duong tien"
+      - "cash and cash equivalents"
+
+  cac_khoan_phai_thu_ngan_han:
+    display_vi: "Các khoản phải thu ngắn hạn"
+    statement_vas: "B01"
+    line_code_vas: "130"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_130"
+    synonyms:
+      - "các khoản phải thu ngắn hạn"
+      - "cac khoan phai thu ngan han"
+      - "phải thu ngắn hạn"
+      - "phai thu ngan han"
+      - "short-term receivables"
+
+  phai_thu_ngan_han_cua_khach_hang:
+    display_vi: "Phải thu ngắn hạn của khách hàng"
+    statement_vas: "B01"
+    line_code_vas: "131"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_130"
+    synonyms:
+      - "phải thu ngắn hạn của khách hàng"
+      - "phai thu ngan han cua khach hang"
+      - "phải thu khách hàng ngắn hạn"
+      - "phai thu khach hang ngan han"
+
+  phai_thu_khach_hang_va_phai_thu_khac:
+    display_vi: "Phải thu khách hàng và phải thu khác"
+    statement_vas: "B01"
+    line_code_vas: "130"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_130"
+    ambiguous: true
+    ambiguity_note: "Báo cáo IFRS tách riêng khoản mục ngắn hạn và dài hạn cùng tên; mặc định trình bày phần ngắn hạn và nêu rõ phần dài hạn."
+    secondary_codes_vas: ["210"]
+    secondary_codes_ifrs: ["IFRS_BS_210"]
+    synonyms:
+      - "phải thu khách hàng và phải thu khác"
+      - "phai thu khach hang va phai thu khac"
+
+  hang_ton_kho:
+    display_vi: "Hàng tồn kho"
+    statement_vas: "B01"
+    line_code_vas: "140"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_140"
+    synonyms:
+      - "hàng tồn kho"
+      - "hang ton kho"
+      - "inventories"
+
+  tai_san_dai_han:
+    display_vi: "Tài sản dài hạn"
+    statement_vas: "B01"
+    line_code_vas: "200"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_200"
+    synonyms:
+      - "tài sản dài hạn"
+      - "tai san dai han"
+      - "tổng tài sản dài hạn"
+      - "tong tai san dai han"
+      - "non-current assets"
+
+  cac_khoan_phai_thu_dai_han:
+    display_vi: "Các khoản phải thu dài hạn"
+    statement_vas: "B01"
+    line_code_vas: "210"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_210"
+    synonyms:
+      - "các khoản phải thu dài hạn"
+      - "cac khoan phai thu dai han"
+      - "phải thu dài hạn"
+      - "phai thu dai han"
+
+  tai_san_co_dinh:
+    display_vi: "Tài sản cố định"
+    statement_vas: "B01"
+    line_code_vas: "220"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_PPE"
+    synonyms:
+      - "tài sản cố định"
+      - "tai san co dinh"
+
+  tong_cong_tai_san:
+    display_vi: "Tổng cộng tài sản"
+    statement_vas: "B01"
+    line_code_vas: "270"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_270"
+    synonyms:
+      - "tổng cộng tài sản"
+      - "tong cong tai san"
+      - "tổng tài sản"
+      - "tong tai san"
+      - "total assets"
+
+  no_phai_tra:
+    display_vi: "Nợ phải trả"
+    statement_vas: "B01"
+    line_code_vas: "300"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_300"
+    synonyms:
+      - "tổng nợ phải trả"
+      - "tong no phai tra"
+      - "nợ phải trả"
+      - "no phai tra"
+      - "total liabilities"
+
+  no_ngan_han:
+    display_vi: "Nợ ngắn hạn"
+    statement_vas: "B01"
+    line_code_vas: "310"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_310"
+    synonyms:
+      - "nợ ngắn hạn"
+      - "no ngan han"
+      - "tổng nợ ngắn hạn"
+      - "tong no ngan han"
+      - "current liabilities"
+
+  vay_va_no_thue_tai_chinh_ngan_han:
+    display_vi: "Vay và nợ thuê tài chính ngắn hạn"
+    statement_vas: "B01"
+    line_code_vas: "320"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_320"
+    synonyms:
+      - "vay và nợ thuê tài chính ngắn hạn"
+      - "vay va no thue tai chinh ngan han"
+      - "vay ngắn hạn"
+      - "vay ngan han"
+
+  no_dai_han:
+    display_vi: "Nợ dài hạn"
+    statement_vas: "B01"
+    line_code_vas: "330"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_330"
+    synonyms:
+      - "nợ dài hạn"
+      - "no dai han"
+      - "tổng nợ dài hạn"
+      - "tong no dai han"
+      - "non-current liabilities"
+
+  vay_va_no_thue_tai_chinh_dai_han:
+    display_vi: "Vay và nợ thuê tài chính dài hạn"
+    statement_vas: "B01"
+    line_code_vas: "338"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_338"
+    synonyms:
+      - "vay và nợ thuê tài chính dài hạn"
+      - "vay va no thue tai chinh dai han"
+      - "vay dài hạn"
+      - "vay dai han"
+
+  von_chu_so_huu:
+    display_vi: "Vốn chủ sở hữu"
+    statement_vas: "B01"
+    line_code_vas: "400"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_400"
+    ambiguous: true
+    ambiguity_note: "Mặc định trả tổng Vốn chủ sở hữu (mã 400 / IFRS_BS_400), đồng thời nêu rõ mã 410, nguồn kinh phí (mã 430), phần thuộc cổ đông công ty mẹ và lợi ích cổ đông không kiểm soát (mã 429/500) nếu khác biệt."
+    secondary_codes_vas: ["410", "429", "500", "430"]
+    secondary_codes_ifrs: ["IFRS_BS_PARENT_EQ", "IFRS_BS_NCI"]
+    synonyms:
+      - "tổng vốn chủ sở hữu"
+      - "tong von chu so huu"
+      - "vốn chủ sở hữu"
+      - "von chu so huu"
+      - "vcsh"
+      - "total equity"
+
+  von_gop_cua_chu_so_huu:
+    display_vi: "Vốn góp của chủ sở hữu"
+    statement_vas: "B01"
+    line_code_vas: "411"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_411"
+    synonyms:
+      - "vốn góp của chủ sở hữu"
+      - "von gop cua chu so huu"
+      - "vốn điều lệ"
+      - "von dieu le"
+      - "vốn cổ phần"
+      - "von co phan"
+
+  loi_nhuan_sau_thue_chua_phan_phoi:
+    display_vi: "Lợi nhuận sau thuế chưa phân phối"
+    statement_vas: "B01"
+    line_code_vas: "421"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_421"
+    synonyms:
+      - "lợi nhuận sau thuế chưa phân phối"
+      - "loi nhuan sau thue chua phan phoi"
+      - "lợi nhuận chưa phân phối"
+      - "loi nhuan chua phan phoi"
+      - "retained earnings"
+
+  loi_ich_co_dong_khong_kiem_soat_bs:
+    display_vi: "Lợi ích cổ đông không kiểm soát (B01)"
+    statement_vas: "B01"
+    line_code_vas: "429"
+    fallback_codes_vas: ["500"]
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_NCI"
+    synonyms:
+      - "lợi ích cổ đông không kiểm soát"
+      - "loi ich co dong khong kiem soat"
+      - "lợi ích của cổ đông không kiểm soát"
+      - "loi ich cua co dong khong kiem soat"
+      - "non-controlling interests"
+
+  tong_cong_nguon_von:
+    display_vi: "Tổng cộng nguồn vốn"
+    statement_vas: "B01"
+    line_code_vas: "440"
+    statement_ifrs: "IFRS_BS"
+    line_code_ifrs: "IFRS_BS_440"
+    synonyms:
+      - "tổng cộng nguồn vốn"
+      - "tong cong nguon von"
+      - "tổng nguồn vốn"
+      - "tong nguon von"
+
+  # ==================== BÁO CÁO KẾT QUẢ KINH DOANH (B02 / IFRS_IS) ====================
+  doanh_thu_ban_hang:
+    display_vi: "Doanh thu bán hàng và cung cấp dịch vụ (mã 01)"
+    statement_vas: "B02"
+    line_code_vas: "01"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_10"
+    synonyms:
+      - "doanh thu bán hàng và cung cấp dịch vụ"
+      - "doanh thu ban hang va cung cap dich vu"
+      - "doanh thu bán hàng"
+      - "doanh thu ban hang"
+      - "doanh thu gộp"
+      - "doanh thu gop"
+      - "gross revenue"
+
+  doanh_thu_thuan:
+    display_vi: "Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+    statement_vas: "B02"
+    line_code_vas: "10"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_10"
+    synonyms:
+      - "doanh thu thuần về bán hàng và cung cấp dịch vụ"
+      - "doanh thu thuan ve ban hang va cung cap dich vu"
+      - "doanh thu thuần"
+      - "doanh thu thuan"
+      - "net revenue"
+
+  doanh_thu_chung:
+    display_vi: "Doanh thu"
+    statement_vas: "B02"
+    line_code_vas: "10"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_10"
+    ambiguous: true
+    ambiguity_note: "Mặc định trả Doanh thu thuần (mã 10 / IFRS_IS_10), đồng thời nêu rõ Doanh thu bán hàng và cung cấp dịch vụ trước giảm trừ (mã 01) nếu khác biệt."
+    secondary_codes_vas: ["01"]
+    secondary_codes_ifrs: []
+    synonyms:
+      - "doanh thu"
+      - "revenue"
+
+  gia_von_hang_ban:
+    display_vi: "Giá vốn hàng bán"
+    statement_vas: "B02"
+    line_code_vas: "11"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_11"
+    synonyms:
+      - "giá vốn hàng bán và dịch vụ cung cấp"
+      - "gia von hang ban va dich vu cung cap"
+      - "giá vốn hàng bán"
+      - "gia von hang ban"
+      - "giá vốn"
+      - "gia von"
+      - "cost of sales"
+
+  loi_nhuan_gop:
+    display_vi: "Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+    statement_vas: "B02"
+    line_code_vas: "20"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_20"
+    synonyms:
+      - "lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+      - "loi nhuan gop ve ban hang va cung cap dich vu"
+      - "lợi nhuận gộp"
+      - "loi nhuan gop"
+      - "lãi gộp"
+      - "lai gop"
+      - "gross profit"
+
+  doanh_thu_hoat_dong_tai_chinh:
+    display_vi: "Doanh thu hoạt động tài chính"
+    statement_vas: "B02"
+    line_code_vas: "21"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_FIN_INC"
+    synonyms:
+      - "doanh thu hoạt động tài chính"
+      - "doanh thu hoat dong tai chinh"
+      - "doanh thu tài chính"
+      - "doanh thu tai chinh"
+
+  chi_phi_tai_chinh:
+    display_vi: "Chi phí tài chính"
+    statement_vas: "B02"
+    line_code_vas: "22"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_FIN_COST"
+    synonyms:
+      - "chi phí tài chính"
+      - "chi phi tai chinh"
+
+  chi_phi_lai_vay:
+    display_vi: "Chi phí lãi vay"
+    statement_vas: "B02"
+    line_code_vas: "23"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: ""
+    synonyms:
+      - "chi phí lãi vay"
+      - "chi phi lai vay"
+
+  chi_phi_ban_hang:
+    display_vi: "Chi phí bán hàng"
+    statement_vas: "B02"
+    line_code_vas: "25"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_25"
+    synonyms:
+      - "chi phí bán hàng"
+      - "chi phi ban hang"
+      - "selling expenses"
+
+  chi_phi_quan_ly_doanh_nghiep:
+    display_vi: "Chi phí quản lý doanh nghiệp"
+    statement_vas: "B02"
+    line_code_vas: "26"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_26"
+    synonyms:
+      - "chi phí quản lý doanh nghiệp"
+      - "chi phi quan ly doanh nghiep"
+      - "chi phí quản lý"
+      - "chi phi quan ly"
+      - "general and administrative expenses"
+
+  loi_nhuan_thuan_hdkd:
+    display_vi: "Lợi nhuận thuần từ hoạt động kinh doanh"
+    statement_vas: "B02"
+    line_code_vas: "30"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_OP"
+    synonyms:
+      - "lợi nhuận thuần từ hoạt động kinh doanh"
+      - "loi nhuan thuan tu hoat dong kinh doanh"
+      - "lợi nhuận từ hoạt động kinh doanh"
+      - "loi nhuan tu hoat dong kinh doanh"
+
+  loi_nhuan_khac:
+    display_vi: "Lợi nhuận khác"
+    statement_vas: "B02"
+    line_code_vas: "40"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: ""
+    synonyms:
+      - "lợi nhuận khác"
+      - "loi nhuan khac"
+      - "lỗ khác"
+      - "lo khac"
+
+  loi_nhuan_truoc_thue:
+    display_vi: "Tổng lợi nhuận kế toán trước thuế"
+    statement_vas: "B02"
+    line_code_vas: "50"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_50"
+    synonyms:
+      - "tổng lợi nhuận kế toán trước thuế"
+      - "tong loi nhuan ke toan truoc thue"
+      - "lợi nhuận kế toán trước thuế"
+      - "loi nhuan ke toan truoc thue"
+      - "lợi nhuận trước thuế"
+      - "loi nhuan truoc thue"
+      - "lntt"
+      - "profit before tax"
+
+  loi_nhuan_sau_thue_cong_ty_me:
+    display_vi: "Lợi nhuận sau thuế của cổ đông công ty mẹ"
+    statement_vas: "B02"
+    line_code_vas: "61"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_61"
+    synonyms:
+      - "lợi nhuận sau thuế của cổ đông công ty mẹ"
+      - "loi nhuan sau thue cua co dong cong ty me"
+      - "lợi nhuận sau thuế của công ty mẹ"
+      - "loi nhuan sau thue cua cong ty me"
+      - "lợi nhuận sau thuế cổ đông công ty mẹ"
+      - "loi nhuan sau thue co dong cong ty me"
+      - "lnst công ty mẹ"
+      - "lnst cong ty me"
+
+  loi_nhuan_sau_thue_co_dong_khong_kiem_soat:
+    display_vi: "Lợi nhuận sau thuế của cổ đông không kiểm soát"
+    statement_vas: "B02"
+    line_code_vas: "62"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_62"
+    synonyms:
+      - "lợi nhuận sau thuế của cổ đông không kiểm soát"
+      - "loi nhuan sau thue cua co dong khong kiem soat"
+      - "lợi nhuận sau thuế cổ đông không kiểm soát"
+      - "loi nhuan sau thue co dong khong kiem soat"
+
+  loi_nhuan_sau_thue:
+    display_vi: "Lợi nhuận sau thuế thu nhập doanh nghiệp"
+    statement_vas: "B02"
+    line_code_vas: "60"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_60"
+    synonyms:
+      - "lợi nhuận sau thuế thu nhập doanh nghiệp"
+      - "loi nhuan sau thue thu nhap doanh nghiep"
+      - "lợi nhuận sau thuế tndn"
+      - "loi nhuan sau thue tndn"
+      - "lợi nhuận sau thuế"
+      - "loi nhuan sau thue"
+      - "lợi nhuận thuần"
+      - "loi nhuan thuan"
+      - "lnst"
+      - "net profit"
+
+  lai_co_ban_tren_co_phieu:
+    display_vi: "Lãi cơ bản trên cổ phiếu (EPS)"
+    statement_vas: "B02"
+    line_code_vas: "70"
+    statement_ifrs: "IFRS_IS"
+    line_code_ifrs: "IFRS_IS_70"
+    synonyms:
+      - "lãi cơ bản trên cổ phiếu"
+      - "lai co ban tren co phieu"
+      - "basic eps"
+
+  # ==================== LƯU CHUYỂN TIỀN TỆ (B03 / IFRS_CF) ====================
+  luu_chuyen_tien_hdkd:
+    display_vi: "Lưu chuyển tiền thuần từ hoạt động kinh doanh"
+    statement_vas: "B03"
+    line_code_vas: "20"
+    statement_ifrs: "IFRS_CF"
+    line_code_ifrs: "IFRS_CF_20"
+    synonyms:
+      - "lưu chuyển tiền thuần từ hoạt động kinh doanh"
+      - "luu chuyen tien thuan tu hoat dong kinh doanh"
+      - "dòng tiền từ hoạt động kinh doanh"
+      - "dong tien tu hoat dong kinh doanh"
+      - "operating cash flow"
+
+  luu_chuyen_tien_hddt:
+    display_vi: "Lưu chuyển tiền thuần từ hoạt động đầu tư"
+    statement_vas: "B03"
+    line_code_vas: "30"
+    statement_ifrs: "IFRS_CF"
+    line_code_ifrs: "IFRS_CF_30"
+    synonyms:
+      - "lưu chuyển tiền thuần từ hoạt động đầu tư"
+      - "luu chuyen tien thuan tu hoat dong dau tu"
+      - "dòng tiền từ hoạt động đầu tư"
+      - "dong tien tu hoat dong dau tu"
+
+  luu_chuyen_tien_hdtc:
+    display_vi: "Lưu chuyển tiền thuần từ hoạt động tài chính"
+    statement_vas: "B03"
+    line_code_vas: "40"
+    statement_ifrs: "IFRS_CF"
+    line_code_ifrs: "IFRS_CF_40"
+    synonyms:
+      - "lưu chuyển tiền thuần từ hoạt động tài chính"
+      - "luu chuyen tien thuan tu hoat dong tai chinh"
+      - "dòng tiền từ hoạt động tài chính"
+      - "dong tien tu hoat dong tai chinh"
+
+# Danh sách chỉ tiêu KHÔNG có trong Báo cáo tài chính (từ chối xác định kèm lý do)
+non_bctc_metrics:
+  - key: "stock_price"
+    reason: "Giá cổ phiếu giao dịch trên thị trường chứng khoán không được công bố trong báo cáo tài chính."
+    patterns:
+      - "giá cổ phiếu"
+      - "gia co phieu"
+      - "thị giá cổ phiếu"
+      - "thi gia co phieu"
+      - "vốn hóa thị trường"
+      - "von hoa thi truong"
+  - key: "market_share"
+    reason: "Thị phần ngành hàng không phải chỉ tiêu được công bố trong báo cáo tài chính."
+    patterns:
+      - "thị phần"
+      - "thi phan"
+      - "market share"
+  - key: "average_salary"
+    reason: "Mức lương trung bình của nhân viên không được công bố trong báo cáo tài chính."
+    patterns:
+      - "lương trung bình"
+      - "luong trung binh"
+      - "thu nhập bình quân nhân viên"
+      - "thu nhap binh quan nhan vien"
+  - key: "customer_retention"
+    reason: "Chỉ số vận hành khách hàng (tỷ lệ giữ chân/rời bỏ) không có trong báo cáo tài chính."
+    patterns:
+      - "tỷ lệ giữ chân khách hàng"
+      - "ty le giu chan khach hang"
+      - "customer retention"
+      - "churn rate"
+  - key: "forecast_or_plan"
+    reason: "Kế hoạch, mục tiêu kinh doanh và số liệu dự phóng tương lai không thuộc số liệu thực hiện trên báo cáo tài chính."
+    patterns:
+      - "kế hoạch doanh thu"
+      - "ke hoach doanh thu"
+      - "mục tiêu doanh thu"
+      - "muc tieu doanh thu"
+      - "kế hoạch lợi nhuận"
+      - "ke hoach loi nhuan"
+      - "eps dự phóng"
+      - "eps du phong"
+      - "dự phóng"
+      - "du phong nam"
+      - "so lieu du phong"
+      - "dự báo doanh thu"
+      - "du bao doanh thu"
+  - key: "export_volume_unit_price"
+    reason: "Sản lượng xuất khẩu theo tấn và đơn giá xuất khẩu bình quân là số liệu tác nghiệp, không được công bố trên báo cáo tài chính."
+    patterns:
+      - "sản lượng cá tra xuất khẩu"
+      - "san luong ca tra xuat khau"
+      - "sản lượng xuất khẩu"
+      - "san luong xuat khau"
+      - "đơn giá xuất khẩu"
+      - "don gia xuat khau"
+  - key: "valuation_multiples"
+    reason: "Chỉ số định giá thị trường (P/E, P/B, EV/EBITDA) phụ thuộc giá cổ phiếu thị trường, không có trên báo cáo tài chính."
+    patterns:
+      - "hệ số p/e"
+      - "he so p/e"
+      - "chỉ số p/e"
+      - "chi so p/e"
+      - "p/b thị trường"
+      - "ev/ebitda"

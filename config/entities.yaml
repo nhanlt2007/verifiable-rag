@@ -1,0 +1,81 @@
+# Optional entity alias overrides & enrichments for Verifiable RAG.
+#
+# Companies present in indexed chunks (data/processed/chunks.json or Qdrant payload)
+# are auto-discovered dynamically even when NOT listed here.
+# Use this file to enrich shorthand tickers, brand/subsidiary names, Vietnamese/English
+# variants, or accounting standard tags (is_standard: true).
+
+entities:
+  ifrs:
+    display_name: "IFRS"
+    is_standard: true
+    aliases:
+      - "IFRS"
+      - "International Financial Reporting Standards"
+      - "Chuẩn mực Báo cáo Tài chính Quốc tế"
+
+  vinamilk:
+    display_name: "Công ty Cổ phần Sữa Việt Nam (Vinamilk)"
+    aliases:
+      - "Vinamilk"
+      - "VNM"
+      - "Sữa Việt Nam"
+      - "Công ty Cổ phần Sữa Việt Nam"
+      - "Công ty Cổ phần Sữa Việt Nam và các công ty con"
+      - "Vietnam Dairy Products"
+
+  mwg:
+    display_name: "Công ty Cổ phần Đầu tư Thế Giới Di Động (MWG)"
+    aliases:
+      - "MWG"
+      - "Thế Giới Di Động"
+      - "Đầu tư Thế Giới Di Động"
+      - "Công ty Cổ phần Đầu tư Thế Giới Di Động"
+      - "Điện Máy Xanh"
+      - "Bách Hóa Xanh"
+      - "Mobile World Investment Corporation"
+
+  fpt:
+    display_name: "Công ty TNHH FPT IS"
+    aliases:
+      - "FPT"
+      - "FPT IS"
+      - "FIS"
+      - "Hệ thống Thông tin FPT"
+      - "Công ty TNHH FPT IS"
+      - "Công ty TNHH Hệ thống Thông tin FPT"
+      - "Tập đoàn FPT"
+      - "FPT Information System"
+
+  itc:
+    display_name: "Công ty Cổ phần Đầu tư - Kinh doanh Nhà (INTRESCO - ITC)"
+    aliases:
+      - "ITC"
+      - "INTRESCO"
+      - "Đầu tư - Kinh doanh Nhà"
+      - "Đầu tư Kinh doanh Nhà"
+      - "Công ty Cổ phần Đầu tư - Kinh doanh Nhà"
+      - "Investment and Trading of Real Estate"
+
+  svc:
+    display_name: "Công ty Cổ phần Dịch vụ Tổng hợp Sài Gòn (SAVICO - SVC)"
+    aliases:
+      - "SVC"
+      - "SAVICO"
+      - "Dịch vụ Tổng hợp Sài Gòn"
+      - "Công ty Cổ phần Dịch vụ Tổng hợp Sài Gòn"
+      - "Saigon General Service Corporation"
+
+  dmn:
+    display_name: "Công ty Cổ phần Domenal (DMN)"
+    period: "Năm 2024"
+    standard: "VAS"
+    unit: "VND"
+    aliases:
+      - "DMN"
+      - "Domenal"
+      - "DOMENAL"
+      - "Công ty CP Domenal"
+      - "Công ty Cổ phần Domenal"
+      - "Domenal Joint Stock Company"
+      - "Domenal JSC"

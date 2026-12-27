@@ -1,0 +1,20 @@
+# Never bake secrets or local virtualenvs into the Docker image
+.env
+.env.*
+!.env.example
+.venv/
+
+# Git & test/cache artifacts
+.git/
+.gitignore
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Runtime volumes & large local data (mounted at runtime instead of baked in)
+logs/
+data/raw/
+data/qdrant_db/
+data/processed/
+tests/

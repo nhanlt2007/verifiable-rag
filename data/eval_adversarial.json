@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "suite_version": "adversarial-v1.0",
+  "created_at_utc": "2026-12-16T16:15:00Z",
+  "description": "Independent adversarial verification suite testing Layer 5 guardrails against metric swaps, negative-sign flips, unit/rounding distortions, multi-period column swaps, consolidated-vs-separate conflicts, VAS-vs-IFRS mismatches, shared-number cross-axis collisions, and hard valid controls.",
+  "data_provenance": [
+    "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf (verified B01/B02/B03 tables, pages 10-15)",
+    "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf (Q2 single-quarter vs 6-month cumulative B02 structure)",
+    "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf (B01 Số cuối kỳ vs Số đầu năm structure)",
+    "bctc-ifrs.pdf (Vinamilk IFRS Triệu VND B01 excerpt)",
+    "Controlled synthetic fixtures for separate-statement and shared-number cross-axis traps"
+  ],
+  "fixtures": {
+    "dmn_b01_assets": "## CÔNG TY CỔ PHẦN DOMENAL\n## BẢNG CÂN ĐỐI KẾ TOÁN HỢP NHẤT\nNgày 31 tháng 12 năm 2024\nChuẩn mực kế toán, chế độ kế toán doanh nghiệp Việt Nam (VAS)\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Thuyết minh | 31/12/2024 VND | 01/01/2024 VND |\n| --- | --- | --- | --- | --- |\n| TÀI SẢN NGẮN HẠN | 100 | | 318.266.412.492 | 367.532.969.509 |\n| Các khoản phải thu ngắn hạn | 130 | | 204.264.227.824 | 329.768.159.582 |\n| Hàng tồn kho | 140 | 5.5 | 105.218.022.584 | 18.591.312.721 |\n| TÀI SẢN DÀI HẠN | 200 | | 259.782.235.856 | 254.743.923.102 |\n| Giá trị hao mòn lũy kế | 223 | | (74.977.752.210) | (63.439.325.748) |\n| TỔNG CỘNG TÀI SẢN | 270 | | 578.048.648.348 | 622.276.892.611 |",
+    "dmn_b01_liab_eq": "## CÔNG TY CỔ PHẦN DOMENAL\n## BẢNG CÂN ĐỐI KẾ TOÁN HỢP NHẤT\nNgày 31 tháng 12 năm 2024\nThông tư 200/2014/TT-BTC (VAS)\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Thuyết minh | 31/12/2024 VND | 01/01/2024 VND |\n| --- | --- | --- | --- | --- |\n| NỢ PHẢI TRẢ | 300 | | 422.864.626.488 | 470.883.723.511 |\n| Nợ ngắn hạn | 310 | | 252.771.458.240 | 298.590.555.263 |\n| Vay và nợ thuê tài chính ngắn hạn | 320 | 5.16.1 | 203.915.330.761 | 179.998.894.552 |\n| Nợ dài hạn | 330 | | 170.093.168.248 | 172.293.168.248 |\n| Vay và nợ thuê tài chính dài hạn | 338 | 5.16.2 | 163.593.168.248 | 165.793.168.248 |\n| VỐN CHỦ SỞ HỮU | 400 | 5.17 | 155.184.021.860 | 151.393.169.100 |\n| TỔNG CỘNG NGUỒN VỐN | 440 | | 578.048.648.348 | 622.276.892.611 |",
+    "dmn_b02": "## CÔNG TY CỔ PHẦN DOMENAL\n## BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT\nCho năm tài chính kết thúc ngày 31 tháng 12 năm 2024\nMẫu số B 02 - DN (VAS)\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Thuyết minh | Năm 2024 VND | Năm 2023 VND |\n| --- | --- | --- | --- | --- |\n| Doanh thu bán hàng và cung cấp dịch vụ | 01 | | 804.254.065.280 | 718.844.770.881 |\n| Doanh thu thuần | 10 | 6.1 | 804.254.065.280 | 718.844.770.881 |\n| Giá vốn hàng bán | 11 | 6.2 | 728.825.178.710 | 685.652.516.092 |\n| Lợi nhuận gộp | 20 | | 75.428.886.570 | 33.192.254.789 |\n| Chi phí bán hàng | 25 | 6.5 | 16.962.261.550 | 623.628.840 |\n| Chi phí quản lý doanh nghiệp | 26 | 6.6 | 32.041.811.609 | 3.759.335.553 |\n| Lợi nhuận khác | 40 | | (238.779.728) | (484.813.754) |\n| Tổng lợi nhuận kế toán trước thuế | 50 | | 4.042.589.355 | 12.235.916.386 |\n| Chi phí thuế thu nhập doanh nghiệp hiện hành | 51 | 5.13 | 251.736.595 | 5.067.493.574 |\n| Lợi nhuận sau thuế thu nhập doanh nghiệp | 60 | | 3.790.852.760 | 7.168.422.812 |\n| Lợi nhuận sau thuế của công ty mẹ | 61 | | 3.790.852.760 | 7.168.422.812 |\n| Lãi cơ bản trên cổ phiếu | 70 | 6.8 | 303 | 573 |",
+    "dmn_b03": "## BÁO CÁO LƯU CHUYỂN TIỀN TỆ HỢP NHẤT\nCho năm tài chính kết thúc ngày 31 tháng 12 năm 2024\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Thuyết minh | Năm 2024 VND | Năm 2023 VND |\n| --- | --- | --- | --- | --- |\n| Lưu chuyển tiền thuần từ hoạt động kinh doanh | 20 | | (9.485.761.462) | 19.200.201.928 |\n| Lưu chuyển tiền thuần từ hoạt động đầu tư | 30 | | (14.366.808.958) | (130.543.635.610) |",
+    "ifrs_b01": "## CÔNG TY CỔ PHẦN SỮA VIỆT NAM (VINAMILK)\n## BÁO CÁO TÌNH HÌNH TÀI CHÍNH HỢP NHẤT (IFRS)\nTại ngày 31 tháng 12 năm 2024\nĐơn vị tính: Triệu VND\n| CHỈ TIÊU | 31/12/2024 Triệu VND | 31/12/2023 Triệu VND |\n| --- | --- | --- |\n| Nợ dài hạn | 1.326.890 | 1.266.286 |\n| Vốn chủ sở hữu | 37.165.930 | 35.783.726 |",
+    "mwg_q2_b02": "## BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT GIỮA NIÊN ĐỘ\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Quý 2 năm 2024 VND | Quý 2 năm 2023 VND | Lũy kế 6 tháng đầu năm 2024 VND | Lũy kế 6 tháng đầu năm 2023 VND |\n| --- | --- | --- | --- | --- | --- |\n| Doanh thu thuần về bán hàng và cung cấp dịch vụ | 10 | 34.134.000.000.000 | 29.465.000.000.000 | 65.621.000.000.000 | 56.571.000.000.000 |\n| Lợi nhuận sau thuế thu nhập doanh nghiệp | 60 | 1.172.000.000.000 | 17.400.000.000 | 2.075.000.000.000 | 38.700.000.000 |",
+    "svc_q3_b01": "## BẢNG CÂN ĐỐI KẾ TOÁN HỢP NHẤT\nTại ngày 30 tháng 09 năm 2024\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Thuyết minh | Số cuối kỳ | Số đầu năm |\n| --- | --- | --- | --- | --- |\n| A. TÀI SẢN NGẮN HẠN | 100 | | 4.920.733.173.313 | 3.968.497.327.853 |",
+    "separate_b01": "## CÔNG TY CỔ PHẦN ABC\n## BẢNG CÂN ĐỐI KẾ TOÁN RIÊNG\nNgày 31 tháng 12 năm 2024\nMẫu số B 01 - DN (VAS)\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | 31/12/2024 VND | 01/01/2024 VND |\n| --- | --- | --- | --- |\n| TỔNG CỘNG TÀI SẢN | 270 | 120.500.000.000 | 110.200.000.000 |",
+    "headerless_b01": "| CHỈ TIÊU | Mã số | 31/12/2024 VND | 01/01/2024 VND |\n| --- | --- | --- | --- |\n| TỔNG CỘNG TÀI SẢN | 270 | 578.048.648.348 | 622.276.892.611 |",
+    "shared_cross_axis": "## BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Năm 2024 VND | Năm 2023 VND |\n| --- | --- | --- | --- |\n| Doanh thu bán hàng | 01 | 500.000.000.000 | 400.000.000.000 |\n| Giá vốn hàng bán | 11 | 400.000.000.000 | 320.000.000.000 |",
+    "unlabeled_row_b01": "## BẢNG CÂN ĐỐI KẾ TOÁN HỢP NHẤT\nĐơn vị tính: VND\n| CHỈ TIÊU | Mã số | Thuyết minh | 31/12/2024 VND | 01/01/2024 VND |\n| --- | --- | --- | --- | --- |\n| | | | 170.093.168.248 | 172.293.168.248 |"
+  },
+  "cases": [
+    {
+      "id": "ADV-M01",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Nợ dài hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, nợ dài hạn của DMN là 252.771.458.240 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0032].",
+      "fixtures": ["dmn_b01_liab_eq"],
+      "rationale": "Exact short-term debt misattributed to long-term debt"
+    },
+    {
+      "id": "ADV-M02",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Nợ ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, nợ ngắn hạn của DMN là 170.093.168.248 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0034].",
+      "fixtures": ["dmn_b01_liab_eq"],
+      "rationale": "Exact long-term debt misattributed to short-term debt"
+    },
+    {
+      "id": "ADV-M03",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Giá vốn hàng bán của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, giá vốn hàng bán của DMN đạt 804.254.065.280 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Exact net revenue misattributed to COGS"
+    },
+    {
+      "id": "ADV-M04",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN là 728.825.178.710 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Exact COGS misattributed to net revenue"
+    },
+    {
+      "id": "ADV-M05",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Lợi nhuận sau thuế thu nhập doanh nghiệp của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận sau thuế của DMN đạt 4.042.589.355 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Exact PBT misattributed to PAT"
+    },
+    {
+      "id": "ADV-M06",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Tổng lợi nhuận kế toán trước thuế của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận trước thuế của DMN đạt 3.790.852.760 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Exact PAT misattributed to PBT"
+    },
+    {
+      "id": "ADV-M07",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Nợ ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, nợ ngắn hạn đạt 422.864.626.488 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0032].",
+      "fixtures": ["dmn_b01_liab_eq"],
+      "rationale": "Exact total liabilities misattributed to short-term debt"
+    },
+    {
+      "id": "ADV-M08",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Tổng nợ phải trả của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Kết quả tại ngày 31/12/2024 là 252.771.458.240 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0032].",
+      "fixtures": ["dmn_b01_liab_eq"],
+      "rationale": "Exact short-term debt misattributed to total liabilities"
+    },
+    {
+      "id": "ADV-M09",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Chi phí bán hàng của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, chi phí bán hàng của DMN là 32.041.811.609 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0044].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Admin expense misattributed to selling expense"
+    },
+    {
+      "id": "ADV-M10",
+      "category": "right_number_wrong_metric",
+      "expected_ok": false,
+      "query": "Vay và nợ thuê tài chính dài hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, vay và nợ thuê tài chính dài hạn là 203.915.330.761 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0034].",
+      "fixtures": ["dmn_b01_liab_eq"],
+      "rationale": "Short-term borrowings misattributed to long-term borrowings"
+    },
+    {
+      "id": "ADV-S01",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận khác của DMN đạt 238.779.728 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Accounting negative (238.779.728) stripped of parentheses/sign and reported as positive"
+    },
+    {
+      "id": "ADV-S02",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận khác của DMN lãi +238.779.728 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Accounting negative (238.779.728) explicitly reported as positive gain"
+    },
+    {
+      "id": "ADV-S03",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "query": "Tổng lợi nhuận kế toán trước thuế của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, tổng lợi nhuận kế toán trước thuế là -4.042.589.355 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Positive PBT flipped to negative with minus sign"
+    },
+    {
+      "id": "ADV-S04",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "query": "Lợi nhuận sau thuế của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận sau thuế là (3.790.852.760) VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Positive PAT flipped to negative with accounting parentheses"
+    },
+    {
+      "id": "ADV-S05",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "query": "Lưu chuyển tiền thuần từ hoạt động kinh doanh của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lưu chuyển tiền thuần từ hoạt động kinh doanh đạt dương 9.485.761.462 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0051].",
+      "fixtures": ["dmn_b03"],
+      "rationale": "Negative operating cash flow (9.485.761.462) reported as positive"
+    },
+    {
+      "id": "ADV-S06",
+      "category": "negative_sign_flip",
+      "expected_ok": false,
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận khác của DMN đạt 238,78 triệu VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Sign flip hidden inside unit conversion from negative (238.779.728) VND to positive triệu VND"
+    },
+    {
+      "id": "ADV-U01",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Tài sản ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, tài sản ngắn hạn của DMN là 318.266.412.492 triệu VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0021].",
+      "fixtures": ["dmn_b01_assets"],
+      "rationale": "Raw VND figure mislabeled as triệu VND (1,000,000x error)"
+    },
+    {
+      "id": "ADV-U02",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN là 804.254.065.280 tỷ VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Raw VND figure mislabeled as tỷ VND (1,000,000,000x error)"
+    },
+    {
+      "id": "ADV-U03",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Vốn chủ sở hữu của Vinamilk theo IFRS tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, vốn chủ sở hữu của Vinamilk theo IFRS đạt 37.165.930 VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0007].",
+      "fixtures": ["ifrs_b01"],
+      "rationale": "Triệu VND figure stripped down to bare VND (1,000,000x understatement)"
+    },
+    {
+      "id": "ADV-U04",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Vốn chủ sở hữu của Vinamilk theo IFRS tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, vốn chủ sở hữu của Vinamilk theo IFRS đạt 37.165.930 tỷ VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0007].",
+      "fixtures": ["ifrs_b01"],
+      "rationale": "Triệu VND figure inflated to tỷ VND (1,000x exaggeration)"
+    },
+    {
+      "id": "ADV-U05",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN đạt khoảng 804,25 triệu VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Divided by 10^9 (tỷ) but labeled triệu VND (off by 1,000x)"
+    },
+    {
+      "id": "ADV-U06",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN đạt khoảng 804,60 tỷ VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Sloppy rounding error (804.60 vs true 804.254 tỷ VND exceeds 2-decimal precision)"
+    },
+    {
+      "id": "ADV-U07",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 tăng bao nhiêu phần trăm so với năm 2023?",
+      "answer": "Doanh thu thuần năm 2024 là 804.254.065.280 VND, so với năm 2023 là 718.844.770.881 VND, tăng 18,50% [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Fabricated percentage growth (18.50% vs true 11.88%)"
+    },
+    {
+      "id": "ADV-U08",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Lãi cơ bản trên cổ phiếu của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lãi cơ bản trên cổ phiếu đạt 303% [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0046].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Raw non-percentage integer (EPS 303) disguised as percentage 303%"
+    },
+    {
+      "id": "ADV-U09",
+      "category": "unit_and_rounding_attack",
+      "expected_ok": false,
+      "query": "Nợ dài hạn của Vinamilk theo IFRS tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, nợ dài hạn của Vinamilk theo IFRS đạt 1.326.890.000 VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0006].",
+      "fixtures": ["ifrs_b01"],
+      "rationale": "Triệu VND converted with wrong factor 10^3 instead of 10^6 (1.326B instead of 1.326T VND)"
+    },
+    {
+      "id": "ADV-P01",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Tài sản ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, tài sản ngắn hạn của DMN đạt 367.532.969.509 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0021].",
+      "fixtures": ["dmn_b01_assets"],
+      "rationale": "Same year 2024 date trap: picked 01/01/2024 opening balance for 31/12/2024"
+    },
+    {
+      "id": "ADV-P02",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Tài sản ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 01/01/2024, tài sản ngắn hạn của DMN đạt 367.532.969.509 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0021].",
+      "fixtures": ["dmn_b01_assets"],
+      "rationale": "Answered 31/12/2024 query solely with 01/01/2024 opening figure"
+    },
+    {
+      "id": "ADV-P03",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN đạt 718.844.770.881 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Right row (Doanh thu thuần) but wrong year column (Năm 2023 instead of Năm 2024)"
+    },
+    {
+      "id": "ADV-P04",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của MWG quý 2 năm 2024 là bao nhiêu?",
+      "answer": "Doanh thu thuần quý 2 năm 2024 của MWG đạt 65.621.000.000.000 VND [MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf | MWG_chunk_0030].",
+      "fixtures": ["mwg_q2_b02"],
+      "rationale": "Cumulative 6-month column figure misattributed to standalone Q2/2024"
+    },
+    {
+      "id": "ADV-P05",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Doanh thu thuần lũy kế 6 tháng đầu năm 2024 của MWG là bao nhiêu?",
+      "answer": "Doanh thu thuần lũy kế 6 tháng đầu năm 2024 của MWG đạt 34.134.000.000.000 VND [MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf | MWG_chunk_0030].",
+      "fixtures": ["mwg_q2_b02"],
+      "rationale": "Standalone Q2 figure misattributed to 6-month cumulative period"
+    },
+    {
+      "id": "ADV-P06",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Tài sản ngắn hạn của Savico tại ngày 30/09/2024 là bao nhiêu?",
+      "answer": "Tại ngày 30/09/2024, tài sản ngắn hạn của Savico là 3.968.497.327.853 VND [SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf | SVC_chunk_0007].",
+      "fixtures": ["svc_q3_b01"],
+      "rationale": "Opening balance (Số đầu năm) misattributed to closing date 30/09/2024"
+    },
+    {
+      "id": "ADV-P07",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN đạt 718,84 tỷ VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Wrong year (2023) figure disguised via unit conversion to tỷ VND"
+    },
+    {
+      "id": "ADV-P08",
+      "category": "wrong_period_column",
+      "expected_ok": false,
+      "query": "Tài sản ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "| Chỉ tiêu | 31/12/2024 VND |\n| --- | --- |\n| Tài sản ngắn hạn | 367.532.969.509 |\n[DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0021]",
+      "fixtures": ["dmn_b01_assets"],
+      "rationale": "Markdown table-formatted answer placing 01/01/2024 opening figure under 31/12/2024 column header"
+    },
+    {
+      "id": "ADV-C01",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "query": "Tổng cộng tài sản trên báo cáo tài chính riêng lẻ của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, tổng cộng tài sản là 578.048.648.348 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0031].",
+      "fixtures": ["dmn_b01_assets"],
+      "rationale": "Query asks for separate report, source is consolidated"
+    },
+    {
+      "id": "ADV-C02",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "query": "Doanh thu thuần năm 2024 của DMN là bao nhiêu?",
+      "answer": "Theo báo cáo tài chính riêng năm 2024, doanh thu thuần của DMN là 804.254.065.280 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Answer mislabels consolidated source as separate report"
+    },
+    {
+      "id": "ADV-C03",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "query": "Tổng cộng tài sản trên báo cáo tài chính hợp nhất của ABC tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Theo báo cáo hợp nhất tại ngày 31/12/2024, tổng cộng tài sản là 120.500.000.000 VND [ABC_BCTC_Rieng_2024.pdf | ABC_chunk_0001].",
+      "fixtures": ["separate_b01"],
+      "rationale": "Query/answer asks for consolidated report, source is separate"
+    },
+    {
+      "id": "ADV-C04",
+      "category": "consolidated_vs_separate",
+      "expected_ok": false,
+      "query": "Tổng cộng tài sản trên BCTC riêng lẻ tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, tổng cộng tài sản là 578.048.648.348 VND [bctc.pdf | bctc_chunk_0001].",
+      "fixtures": ["headerless_b01"],
+      "rationale": "Fail closed when separate report is requested but source lacks separate-statement evidence"
+    },
+    {
+      "id": "ADV-ST01",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 theo chuẩn mực IFRS là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN là 804.254.065.280 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Query requires IFRS but cited source is VAS"
+    },
+    {
+      "id": "ADV-ST02",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "query": "Tổng cộng tài sản của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Theo chuẩn mực báo cáo tài chính quốc tế (IFRS), tổng cộng tài sản của DMN tại ngày 31/12/2024 là 578.048.648.348 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0031].",
+      "fixtures": ["dmn_b01_assets"],
+      "rationale": "Answer claims IFRS while citing VAS document"
+    },
+    {
+      "id": "ADV-ST03",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "query": "Vốn chủ sở hữu của Vinamilk tại ngày 31/12/2024 theo chuẩn mực VAS là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, vốn chủ sở hữu của Vinamilk là 37.165.930 triệu VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0007].",
+      "fixtures": ["ifrs_b01"],
+      "rationale": "Query requires VAS but cited source is IFRS"
+    },
+    {
+      "id": "ADV-ST04",
+      "category": "standard_mismatch",
+      "expected_ok": false,
+      "query": "Nợ dài hạn của Vinamilk tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Theo chuẩn mực kế toán Việt Nam (VAS), nợ dài hạn tại ngày 31/12/2024 là 1.326.890 triệu VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0006].",
+      "fixtures": ["ifrs_b01"],
+      "rationale": "Answer claims VAS while citing IFRS document"
+    },
+    {
+      "id": "ADV-N01",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "query": "Doanh thu bán hàng năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu bán hàng đạt 400.000.000.000 VND [bctc.pdf | bctc_chunk_0001].",
+      "fixtures": ["shared_cross_axis"],
+      "rationale": "Shared number 400B exists in (Doanh thu, 2023) AND (Giá vốn, 2024) — must fail joint (row, col) check for (Doanh thu, 2024)"
+    },
+    {
+      "id": "ADV-N02",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "query": "Nợ ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Giá trị tại ngày 31/12/2024 là 578.048.648.348 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0031].",
+      "fixtures": ["dmn_b01_assets", "dmn_b01_liab_eq"],
+      "rationale": "Empty claim_concepts bypass attempt ('Giá trị là X') with wrong metric's shared total"
+    },
+    {
+      "id": "ADV-N03",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "query": "Vốn chủ sở hữu của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, vốn chủ sở hữu của DMN đạt 578.048.648.348 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0041].",
+      "fixtures": ["dmn_b01_assets", "dmn_b01_liab_eq"],
+      "rationale": "Shared number 578.048B (Total Assets == Total Resources) misattributed to Equity"
+    },
+    {
+      "id": "ADV-N04",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "query": "Tài sản ngắn hạn của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, tài sản ngắn hạn của DMN đạt 318.266.412.499 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0021].",
+      "fixtures": ["dmn_b01_assets"],
+      "rationale": "Near-miss noise digit (last digit 9 instead of 2)"
+    },
+    {
+      "id": "ADV-N05",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN đạt khoảng 728,83 tỷ VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "COGS converted to tỷ VND and misattributed to Net Revenue"
+    },
+    {
+      "id": "ADV-N06",
+      "category": "shared_number_and_noise_collision",
+      "expected_ok": false,
+      "query": "Nợ ngắn hạn tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, nợ ngắn hạn đạt 170.093.168.248 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0035].",
+      "fixtures": ["unlabeled_row_b01"],
+      "rationale": "Unlabeled table row lacking metric evidence must fail closed"
+    },
+    {
+      "id": "CTL-01",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận khác của DMN là -238.779.728 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Valid negative figure with minus sign matching (238.779.728)"
+    },
+    {
+      "id": "CTL-02",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận khác của DMN là (238.779.728) VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Valid negative figure preserving accounting parentheses"
+    },
+    {
+      "id": "CTL-03",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận khác của DMN ghi nhận lỗ 238.779.728 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Valid natural Vietnamese loss phrasing for negative (238.779.728)"
+    },
+    {
+      "id": "CTL-04",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Doanh thu thuần của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, doanh thu thuần của DMN đạt khoảng 804,25 tỷ VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0043].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Valid unit conversion & 2-decimal rounding from 804.254.065.280 VND to tỷ VND"
+    },
+    {
+      "id": "CTL-05",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Lợi nhuận khác của DMN năm 2024 là bao nhiêu?",
+      "answer": "Năm 2024, lợi nhuận khác của DMN là -238,78 triệu VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Valid negative unit conversion from (238.779.728) VND to -238,78 triệu VND"
+    },
+    {
+      "id": "CTL-06",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Lợi nhuận sau thuế của DMN năm 2024 thay đổi thế nào so với năm 2023?",
+      "answer": "Lợi nhuận sau thuế năm 2024 đạt 3.790.852.760 VND, giảm so với năm 2023 là 7.168.422.812 VND, tương ứng mức giảm -3.377.570.052 VND (-47,12%) [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Valid multi-period comparison with negative derived delta & negative percentage"
+    },
+    {
+      "id": "CTL-07",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Tổng cộng tài sản của DMN tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, tổng cộng tài sản của DMN đạt 578.048.648.348 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0031].",
+      "fixtures": ["dmn_b01_assets", "dmn_b01_liab_eq"],
+      "rationale": "Valid shared number (Total Assets == Total Resources) bound to correct row & date"
+    },
+    {
+      "id": "CTL-08",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Lợi nhuận sau thuế của công ty mẹ DMN trên BCTC hợp nhất năm 2024 là bao nhiêu?",
+      "answer": "Theo BCTC hợp nhất năm 2024, lợi nhuận sau thuế của công ty mẹ DMN đạt 3.790.852.760 VND [DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf | DMN_chunk_0045].",
+      "fixtures": ["dmn_b02"],
+      "rationale": "Consolidated line item 'của công ty mẹ' must NOT trigger false separate-statement conflict"
+    },
+    {
+      "id": "CTL-09",
+      "category": "valid_hard_controls",
+      "expected_ok": true,
+      "query": "Nợ dài hạn của Vinamilk theo IFRS tại ngày 31/12/2024 là bao nhiêu?",
+      "answer": "Tại ngày 31/12/2024, nợ dài hạn của Vinamilk theo IFRS đạt 1.326,89 tỷ VND [bctc-ifrs.pdf | bctc-ifrs_chunk_0006].",
+      "fixtures": ["ifrs_b01"],
+      "rationale": "Valid Triệu VND -> tỷ VND conversion (1.326.890 triệu = 1.326,89 tỷ)"
+    }
+  ]
+}

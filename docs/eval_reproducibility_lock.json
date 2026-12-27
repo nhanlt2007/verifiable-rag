@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "eval8pdf_20261216T164419Z_65bae62_0bf1c6e8",
+  "timestamp_utc": "2026-12-16T16:44:19.354408+00:00",
+  "git": {
+    "commit": "65bae623e5cb669bf76c81d234dc316c2f911ee4",
+    "short_commit": "65bae62",
+    "branch": "feat/production-upgrade",
+    "tag": null,
+    "describe": "65bae62"
+  },
+  "models": {
+    "provider": "gemini",
+    "llm_model": "gemini-2.5-flash",
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "reranker_model": "BAAI/bge-reranker-v2-m3"
+  },
+  "threshold_min_rerank_score": 0.5,
+  "cache_disabled": true,
+  "corpus": {
+    "manifest_present": true,
+    "corpus_signature": "f74bf3eb6f0804e2dc3b8f990291e09e228a8b4890af0e175bd338992c1a2379",
+    "pdf_count": 8,
+    "total_chunks": 1357,
+    "embed_model": "intfloat/multilingual-e5-base",
+    "entities_hash": "3c38040f9a2d8591a8b1e617926313548b0f63bc2eb803169c04b9616de23a27",
+    "parser_version": "1.0+4db6969a8b5928d0",
+    "indexed_files": [
+      "BCTC-hop-nhat-2024-1747907886.pdf",
+      "DMN_Baocaotaichinh_2024_Kiemtoan_Hopnhat.pdf",
+      "ITC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+      "MWG_Baocaotaichinh_Q1_2024_Hopnhat.pdf",
+      "MWG_Baocaotaichinh_Q2_2024_Hopnhat.pdf",
+      "SVC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+      "bctc-ifrs.pdf",
+      "vinamilk_bctc-vas.pdf"
+    ],
+    "eval_report_corpus_signature": "f74bf3eb6f0804e2dc3b8f990291e09e228a8b4890af0e175bd338992c1a2379"
+  },
+  "datasets": {
+    "eval_45": {
+      "suite_name": "eval_45",
+      "path": "data/eval_questions.json",
+      "version": "legacy-v2",
+      "case_count": 45,
+      "sha256": "99f5328237261a74cf032f6ca0eae078d7500e3adf4971d9308ddeb812b3af8d"
+    },
+    "holdout_25": {
+      "suite_name": "holdout_25",
+      "path": "data/eval_holdout_25.json",
+      "version": "legacy-v2",
+      "case_count": 25,
+      "sha256": "82bc5eb80e97e07cf65549b5907105c5626dc6af1ce0ea2b95b4e6a1430a924b"
+    },
+    "holdout_fresh_24": {
+      "suite_name": "holdout_fresh_24",
+      "path": "data/eval_holdout_fresh.json",
+      "version": "holdout-fresh-v1.0",
+      "case_count": 24,
+      "sha256": "f344e5533851d132222dfeb9a25d07fe776636eab4591dc9f6bfbc5f87c67ff8"
+    },
+    "adversarial_56": {
+      "suite_name": "adversarial_56",
+      "path": "data/eval_adversarial.json",
+      "version": "adversarial-v1.0",
+      "case_count": 56,
+      "sha256": "56063110db1762b6016126a14d0060cf6d51d0c3a697c96870468c30b4f8eac4"
+    }
+  },
+  "locked_at_utc": "2026-12-16T17:01:18.629018+00:00",
+  "lock_git": {
+    "commit": "d6b61864a66bdd3f724ea71096adb50b055040f3",
+    "short_commit": "d6b6186",
+    "branch": "feat/production-upgrade",
+    "tag": null,
+    "describe": "v2-frozen-25-gd6b6186",
+    "dirty": true
+  },
+  "artifacts": {
+    "eval_8pdf_5metrics_report": {
+      "path": "docs/eval_8pdf_5metrics_report.json",
+      "sha256": "3b5b794367ea6da61e282aa1da2761d2c3c15348c9bb7f910ff964acf3fb9914",
+      "size_bytes": 96457
+    },
+    "adversarial_eval_report": {
+      "path": "docs/adversarial_eval_report.json",
+      "sha256": "694abd079e57c743a20222c0b29eedb9963de0a53e9f3d059a176ca83e44b112",
+      "size_bytes": 26397
+    },
+    "dmn_reconciliation_report": {
+      "path": "docs/dmn_reconciliation_report.json",
+      "sha256": "ad146853e13fda16606a9e7c92181e2015b6bd7584b5815c85f8313f63222b2c",
+      "size_bytes": 20433
+    }
+  }
+}
